@@ -1,0 +1,104 @@
+---
+import CategoryPage from '../../components/CategoryPage.astro';
+
+const products = [
+  { title: 'Cat Valentine Photo Frame', image: '/images/valentine-mothers-day/cat-valentine-photo-frame/cat-valentine-photo-frame-1.webp' },
+  { title: 'Flower Others Day Photo Magnets', image: '/images/valentine-mothers-day/flower-others-day-photo-magnets/flower-others-day-photo-magnets-1.webp' },
+  { title: 'Flowers Basket For Mom', image: '/images/valentine-mothers-day/flowers-basket-for-mom/flowers-basket-for-mom-1.webp' },
+  { title: 'Gift Basket For Mom', image: '/images/valentine-mothers-day/gift-basket-for-mom/gift-basket-for-mom-1.webp' },
+  { title: 'Gift Box For Mom', image: '/images/valentine-mothers-day/gift-box-for-mom/gift-box-for-mom-1.webp' },
+  { title: 'Happy Mothers Day Photo Frame', image: '/images/valentine-mothers-day/happy-mothers-day-photo-frame/happy-mothers-day-photo-frame-1.webp' },
+  { title: 'Heart', image: '/images/valentine-mothers-day/heart/heart-1.webp' },
+  { title: 'Heart Box', image: '/images/valentine-mothers-day/heart-box/heart-box-1.webp' },
+  { title: 'Heart Gift Box For Mom', image: '/images/valentine-mothers-day/heart-gift-box-for-mom/heart-gift-box-for-mom-1.webp' },
+  { title: 'Heart Love', image: '/images/valentine-mothers-day/heart-love/heart-love-1.webp' },
+  { title: 'Heart Others Day Photo Magnets', image: '/images/valentine-mothers-day/heart-others-day-photo-magnets/heart-others-day-photo-magnets-1.webp' },
+  { title: 'I Love You Valentines Day Perpetual Calendar', image: '/images/valentine-mothers-day/i-love-you-valentines-day-perpetual-calendar/i-love-you-valentines-day-perpetual-calendar-1.webp' },
+  { title: 'Jewelry Box', image: '/images/valentine-mothers-day/jewelry-box/jewelry-box-1.webp' },
+  { title: 'Jewelry Box Wooden', image: '/images/valentine-mothers-day/jewelry-box-wooden/jewelry-boxfile-1.webp' },
+  { title: 'Layered Valentine', image: '/images/valentine-mothers-day/layered-valentine/layered-valentine-1.webp' },
+  { title: 'Love Valentines Photo Frame', image: '/images/valentine-mothers-day/love-valentines-photo-frame/love-valentines-photo-frame-1.webp' },
+  { title: 'Mother Day', image: '/images/valentine-mothers-day/mother-day/mother-day-1.webp' },
+  { title: 'Mothers Day Lantern', image: '/images/valentine-mothers-day/mothers-day-lantern/mothers-day-lantern-1.webp' },
+  { title: 'Mothers Day Lantern E', image: '/images/valentine-mothers-day/mothers-day-lantern-e/mothers-day-lantern-e-1.webp' },
+  { title: 'Mothers Day Lantern V2', image: '/images/valentine-mothers-day/mothers-day-lantern-v2/mothers-day-lantern-webp-1.webp' },
+  { title: 'Mum Heart', image: '/images/valentine-mothers-day/mum-heart/mum-heart-1.webp' },
+  { title: 'Mum Heart L0000', image: '/images/valentine-mothers-day/mum-heart-l0000/mum-heart-l0000-1.webp' },
+  { title: 'Others Day Photo Magnets', image: '/images/valentine-mothers-day/others-day-photo-magnets/others-day-photo-magnets-1.webp' },
+  { title: 'Valentine Box', image: '/images/valentine-mothers-day/valentine-box/valentine-box-1.webp' },
+  { title: 'Valentine Gift Box', image: '/images/valentine-mothers-day/valentine-gift-box/valentine-boxfile-1.webp' },
+  { title: 'Valentine Light Box', image: '/images/valentine-mothers-day/valentine-light-box/valentine-light-box-1.webp' },
+  { title: 'Valentine Photo Frame', image: '/images/valentine-mothers-day/valentine-photo-frame/valentine-photo-frame-1.webp' },
+  { title: 'Valentine Rose', image: '/images/valentine-mothers-day/valentine-rose/valentine-rose-1.webp' },
+  { title: 'Valentine Round Sign', image: '/images/valentine-mothers-day/valentine-round-sign/valentine-round-sign-1.webp' },
+  { title: 'Valentine Stand', image: '/images/valentine-mothers-day/valentine-stand/valentine-stand-1.webp' },
+  { title: 'Valentine Tulip', image: '/images/valentine-mothers-day/valentine-tulip/valentine-tulip-1.webp' },
+  { title: 'Valentine Wine Box', image: '/images/valentine-mothers-day/valentine-wine-box/valentine-wine-box-1.webp' },
+  { title: 'Valentine Wine Box E0023', image: '/images/valentine-mothers-day/valentine-wine-box-e0023/valentine-wine-box-e0023-1.webp' },
+  { title: 'Valentines Day Perpetual Calen', image: '/images/valentine-mothers-day/valentines-day-perpetual-calen/valentines-day-perpetual-calen-1.webp' },
+  { title: 'Valentines Directional Sign', image: '/images/valentine-mothers-day/valentines-directional-sign/valentines-directional-sign-1.webp' },
+  { title: 'Valentines Mailbox', image: '/images/valentine-mothers-day/valentines-mailbox/valentines-mailbox-1.webp' },
+  { title: 'Vases Of Hearts', image: '/images/valentine-mothers-day/vases-of-hearts/vases-of-hearts-1.webp' },
+];
+
+const faqs = [
+  { q: "What Valentine and Mother's Day products can be customized?", a: "Examples include heart-shaped ornaments, engraved message signs, flower-shaped cut-outs, gift boxes, lanterns and tabletop pieces. Product safety and age grading must be discussed before any item is marketed as a children's craft kit." },
+  { q: "Can names or personalized messages be engraved?", a: 'Yes. Engraving and UV printing can be used for names, greetings, logos and artwork. For personalized variable text, confirm the file format, character limits, proof approval and packing method before production.' },
+  { q: "What is the minimum order for Valentine and Mother's Day decorations?", a: 'From 500 pieces per single product/design. Below 3,000 pieces, orders are single-product/design only. Mixed orders from 3,000 pieces total may be discussed after reviewing designs, finishes, packaging and production timing.' },
+  { q: "Can different Valentine or Mother's Day designs share one shipment?", a: 'Qualifying mixed orders may combine designs and categories from 3,000 pieces total, subject to compatibility and schedule. List each SKU, quantity, color, logo and packaging version separately in the RFQ.' },
+  { q: "How early should Valentine and Mother's Day ranges be developed?", a: "Start with the required retail or warehouse date and work backward through artwork, sampling, production, inspection and freight. Valentine's Day is a February retail window — buyers typically confirm designs by October for December container loading before January shelf arrival." },
+];
+
+const related = [
+  { title: 'Unfinished Craft Blanks', text: 'Need the unpainted version of this shape? Same laser-cut wooden part, delivered blank.', href: '/wooden-craft-blanks/' },
+  { title: 'Custom Design', text: "Turn sketches, reference photos or samples into a production-ready Valentine or Mother's Day decoration.", href: '/custom-manufacturing/' },
+  { title: 'Laser Cutting & Engraving', text: 'Understand artwork requirements, edge appearance and fine-detail limits for heart and flower cutouts.', href: '/laser-cutting-engraving/' },
+];
+---
+<CategoryPage
+  title="Wholesale Wooden Valentine And Mother's Day Decorations China Manufacturer"
+  description="Wholesale wooden Valentine and Mother's Day decorations — heart ornaments, engraved signs, flower cut-outs and gift boxes for retailers. MOQ 500 pcs; OEM logo and packaging."
+  eyebrow="Products · Valentine's & Mother's Day"
+  h1="Wholesale Wooden Valentine & Mother's Day Decorations"
+  intro="Wooden Valentine's Day and Mother's Day decorations for wholesale: heart-shaped ornaments, engraved message signs, flower-shaped cut-outs, gift boxes, lanterns and tabletop pieces customized to your collection. We support laser-cut shapes, engraved details, color printing and retail-ready packing."
+  image="/images/valentine-mothers-day/cat-valentine-photo-frame/cat-valentine-photo-frame-1.webp"
+  crumb="Valentine & Mother's Day Decorations"
+  productsTitle="Valentine & Mother's Day Product Examples"
+  products={products}
+  heroTags={[
+    'Heart-shaped ornaments with engraved messages',
+    'Flower and rose cut-outs for gift programs',
+    'Personalized gift boxes and lanterns',
+  ]}
+  overviewTitle="Valentine & Mother's Day Decorations for Wholesale Ranges"
+  disclaimerIntro="The images show Valentine's Day and Mother's Day decorations developed for previous or existing ranges — heart ornaments, engraved signs, flower cut-outs and gift boxes. They are construction and finishing examples, not ready-to-ship stock."
+  factoryStory="Luyi Crafts has been making wooden seasonal decorations at our Caoxian factory since 1988. Valentine's Day and Mother's Day are Q1 retail windows — buyers typically confirm designs by October for December container loading before January shelf arrival."
+  orderPlanningIntro="Use these as a starting point for your Valentine or Mother's Day RFQ. Final dimensions, heart hanger loop, floral print colors, engraving font and packaging depend on the approved design."
+  highlights={[
+    'Heart ornaments, engraved signs and gift tags',
+    'Flower and rose cut-outs for tabletop and hanging display',
+    'Personalized names, messages and brand artwork',
+    'Laser-cut plywood or MDF with print and finishing options',
+    'Set assembly, hangtags and individual gift packaging',
+    'ISO 9001 certified factory — BSCI, FSC, SEDEX, SCAN available on request',
+  ]}
+  specColumns={['Ornaments, signs & cut-outs', 'Gift boxes, lanterns & assembled sets']}
+  specRows={[
+    { parameter: 'Common uses', values: ["Valentine gifts, Mother's Day, home décor and seasonal promotions", 'Gift presentation, tabletop displays and gift sets'] },
+    { parameter: 'MOQ', values: ['From 500 pcs per design', 'From 500 pcs per design; multi-piece sets quoted by components and assembly'] },
+    { parameter: 'Materials', values: ['Plywood, MDF or suitable solid wood', 'Plywood, MDF, solid wood or approved mixed materials'] },
+    { parameter: 'Artwork', values: ['Vector text, names, logos, cut outlines and print files', 'Layer files, assembly drawing, colors and packaging artwork'] },
+    { parameter: 'Packaging', values: ['Bulk packs, OPP bags, hangtags or custom cards', 'Sets, boxes, protective inserts, labels and carton assortment'] },
+    { parameter: 'Lead time', values: ['Confirmed after design, finish and quantity review', 'Confirmed after component, assembly and packing review'] },
+  ]}
+  timeline={{ title: "Send us your Valentine or Mother's Day artwork, target quantity and delivery date.", text: 'We review material, finishing and freight requirements together and quote within 1–2 working days.' }}
+  faqs={faqs}
+  related={related}
+  priceTable={[
+    { product: 'Heart-Shaped Hanging Ornaments', unitPrice: 'US$0.45 – 1.90/pc', moq: '500 pcs', note: 'Flat plywood cut-out, printed or engraved' },
+    { product: 'Engraved Message Signs', unitPrice: 'US$1.20 – 3.50/pc', moq: '500 pcs', note: 'Personalized names or messages' },
+    { product: 'Flower & Rose Cut-Outs', unitPrice: 'US$0.80 – 2.50/pc', moq: '500 pcs', note: 'Multi-layer floral designs' },
+    { product: 'Wooden Gift Boxes', unitPrice: 'US$3.00 – 12.00/pc', moq: '300 pcs', note: 'Custom engraved lids and packaging' },
+    { product: "Valentine & Mother's Day Lanterns", unitPrice: 'US$4.00 – 15.00/pc', moq: '200 pcs', note: 'Assembled sets with candle or LED light' },
+  ]}
+/>
