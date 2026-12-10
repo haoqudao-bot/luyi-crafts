@@ -220,9 +220,8 @@ const faqSchema = {
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-4" id="product-grid">
         {productsWithGallery.map((product, index) => {
           const cat = product.category || 'all';
-          const hidden = index >= 12 ? 'hidden-product' : '';
           return (
-          <article class={`group bg-white rounded-xl overflow-hidden border border-[var(--color-border)] flex flex-col product-card ${hidden}`} data-category={cat} data-index={index}>
+          <article class={`group bg-white rounded-xl overflow-hidden border border-[var(--color-border)] flex flex-col product-card`} data-category={cat} data-index={index}>
             <div class="relative aspect-square overflow-hidden bg-[#eeeae2]">
               <img src={product.gallery[0]} alt={product.title} class="product-main-image w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading={index < 4 ? 'eager' : 'lazy'} width="600" height="600" />
               <div class="tap-toast hidden absolute left-1/2 -translate-x-1/2 top-3 bg-[var(--color-navy)] text-white text-xs px-3 py-1.5 rounded-lg shadow-lg w-[92%] max-w-[260px] text-center z-10 leading-snug"></div>
@@ -242,6 +241,20 @@ const faqSchema = {
           );
         })}
       </div>
+
+      <!-- 预隐藏：浏览器 paint 前按屏幕宽度藏多余卡片，避免"全部先显示再收起"的闪烁。复用 .hidden-product class -->
+      <script is:inline>
+        (function () {
+          var grid = document.getElementById('product-grid');
+          if (!grid) return;
+          var cards = grid.querySelectorAll('.product-card');
+          if (!cards.length) return;
+          var initial = window.innerWidth < 640 ? 8 : 12;
+          for (var i = initial; i < cards.length; i++) {
+            cards[i].classList.add('hidden-product');
+          }
+        })();
+      </script>
 
       <!-- 加载更多按钮 -->
       {productsWithGallery.length > 16 && (
@@ -367,7 +380,7 @@ const faqSchema = {
   <PageCta title="Send Your Product List or Design" description="Include reference images, dimensions, materials, logo requirements, quantities per design and target delivery date. We will review feasibility and quotation details." primary="Request a Wholesale Quote" />
 </BaseLayout>
 
-<dialog id="inquire-modal" class="modal-backdrop p-0 rounded-2xl max-w-md w-full border-0 shadow-2xl">
+<dialog id="inquire-modal" class="modal-backdrop p-0 rounded-2xl max-w-md w-full border-0 shadow-2xl overscroll-contain">
   <div class="bg-white rounded-2xl overflow-hidden">
     <div class="bg-[var(--color-navy)] text-white px-6 py-5">
       <h3 class="text-lg font-bold">Request a Quote</h3>
@@ -440,8 +453,22 @@ const faqSchema = {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const productCards = document.querySelectorAll('.product-card');
   const loadMoreBtn = document.getElementById('load-more');
-  const PAGE_SIZE = 12;
+
+  // 响应式：手机(2列)首屏4行=8个, 每次+6; 电脑(4列)首屏12个, 每次+12
+  function isMobile() { return window.innerWidth < 640; }
+  function getPageSize() { return isMobile() ? 6 : 12; }
+  function getInitialVisible() { return isMobile() ? 8 : 12; }
   let currentFilter = 'all';
+
+  // 初始化：根据屏幕宽度隐藏多余卡片
+  function applyInitialVisibility() {
+    const initial = getInitialVisible();
+    productCards.forEach((card, i) => {
+      if (i >= initial) card.classList.add('hidden-product');
+      else card.classList.remove('hidden-product');
+    });
+    updateLoadMore();
+  }
 
   // 判断卡片是否属于当前筛选
   function matchesFilter(card, filter) {
@@ -467,6 +494,9 @@ const faqSchema = {
     }
   }
 
+  // 启动时按屏幕宽度应用初始可见数
+  applyInitialVisibility();
+
   // 切换筛选
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -477,19 +507,19 @@ const faqSchema = {
       // 先隐藏所有卡片
       productCards.forEach(c => c.classList.add('hidden-product'));
 
-      // 再显示当前筛选下前 PAGE_SIZE 个
+      // 再显示当前筛选下前 N 个
       const filtered = getFilteredCards(currentFilter);
-      filtered.slice(0, PAGE_SIZE).forEach(c => c.classList.remove('hidden-product'));
+      filtered.slice(0, getInitialVisible()).forEach(c => c.classList.remove('hidden-product'));
 
       updateLoadMore();
     });
   });
 
-  // 加载更多：只展开当前筛选下的隐藏卡片，每次 PAGE_SIZE 个
+  // 加载更多：只展开当前筛选下的隐藏卡片
   loadMoreBtn?.addEventListener('click', () => {
     const filtered = getFilteredCards(currentFilter);
     const hidden = filtered.filter(c => c.classList.contains('hidden-product'));
-    hidden.slice(0, PAGE_SIZE).forEach(c => c.classList.remove('hidden-product'));
+    hidden.slice(0, getPageSize()).forEach(c => c.classList.remove('hidden-product'));
     updateLoadMore();
   });
 

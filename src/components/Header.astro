@@ -96,7 +96,7 @@ const navItems = [
 <div id="mobile-menu-overlay" class="xl:hidden fixed inset-0 bg-black/50 z-40 hidden" aria-hidden="true"></div>
 
 <!-- Mobile drawer (right slide-in) -->
-<aside id="mobile-menu" class="xl:hidden fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 overflow-y-auto" aria-label="Mobile navigation">
+<aside id="mobile-menu" class="xl:hidden fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 overflow-y-auto overscroll-contain" aria-label="Mobile navigation">
   <div class="flex items-center justify-between p-4 border-b border-[var(--color-border)]">
     <span class="text-base font-bold text-[var(--color-navy)]">Menu</span>
     <button id="mobile-menu-close" class="w-10 h-10 min-h-[44px] flex items-center justify-center rounded hover:bg-[var(--color-cream)]" aria-label="Close menu">
@@ -152,6 +152,13 @@ const navItems = [
   if (menuBtn) menuBtn.addEventListener('click', openMenu);
   if (closeBtn) closeBtn.addEventListener('click', closeMenu);
   if (overlay) overlay.addEventListener('click', closeMenu);
+
+  // Close mobile drawer on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileMenu.classList.contains('translate-x-full')) {
+      closeMenu();
+    }
+  });
 
   // Dropdown toggles inside mobile menu
   document.querySelectorAll('.mobile-sub-toggle').forEach((btn) => {
