@@ -1,0 +1,29 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InnerHero from '../../../components/InnerHero.astro';
+import PageCta from '../../../components/PageCta.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'MOQ & Mixed Orders for Wooden Crafts',
+  description: 'Understand 500-piece single-product MOQ and 3,000-piece mixed orders, per-design quantities, SKU counting, packaging variants and lead-time planning.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/workshop-production-line.webp',
+  datePublished: '2026-12-05',
+  dateModified: '2026-12-05',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout title="MOQ & Mixed Orders for Wooden Crafts" description="Understand 500-piece single-product MOQ and 3,000-piece mixed orders, per-design quantities, SKU counting, packaging variants and lead-time planning.">
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+<InnerHero eyebrow="Buyer guide · Order planning" title="MOQ & Mixed Orders for Wooden Crafts" description="How minimum order quantities work for custom designs, and what to prepare when combining products in one bulk order." crumbs={[{label:'Resources',href:'/resources/'},{label:'MOQ & Mixed Orders'}]} />
+<article class="py-16 bg-white"><div class="site-container max-w-4xl">
+<section class="mb-10 bg-[#e8f0e9] rounded-xl p-7"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-3">The short answer</h2><p class="text-[var(--color-muted)] leading-relaxed">Orders start from <strong>500 pieces per single product/design</strong>. Below 3,000 pieces, only a single product/design is allowed without mixing. At <strong>3,000 pieces total or more</strong>, different designs and categories may be combined, subject to compatibility and production review.</p></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Why MOQ changes between products</h2><p class="leading-relaxed text-[var(--color-muted)]">MOQ is not determined only by the final assembly. Material preparation, laser setup, printing colors, hand finishing, packaging and carton printing can each add minimum batch requirements. A multi-layer, full-color product with a custom box may therefore have a higher practical MOQ than a simple engraved tag.</p></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-5">What counts as a separate SKU?</h2><div class="overflow-x-auto"><table class="w-full text-sm min-w-[640px] border border-[var(--color-border)]"><thead class="bg-[var(--color-navy)] text-white"><tr><th class="px-5 py-4 text-left">Change</th><th class="px-5 py-4 text-left">Why it may affect the order</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]">{[['Different shape or design','Requires separate files, cutting and possibly separate samples.'],['Different size or thickness','May change material usage, production time and carton packing.'],['Different color or print artwork','May require separate setup, ink/color matching and approval.'],['Different logo or private label','May require separate printing, labels or packaging versions.'],['Different packaging or barcode','Changes packing instructions and retail identification even if the wooden product is the same.']].map(r=><tr>{r.map(c=><td class="px-5 py-4 text-[var(--color-muted)]">{c}</td>)}</tr>)}</tbody></table></div></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">How to build a workable mixed-order list</h2><ol class="list-decimal pl-6 space-y-3 text-[var(--color-muted)]"><li>List each design and version separately, including color and packaging.</li><li>Enter an estimated quantity for every line, not only the total order.</li><li>Identify which items share materials, finishes or carton specifications.</li><li>Confirm whether all products must ship together or can use staggered production.</li><li>Ask for a consolidated quotation and production schedule before confirming the order.</li></ol></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Common mistakes to avoid</h2><p class="leading-relaxed text-[var(--color-muted)]">Do not assume that reaching 3,000 total pieces guarantees every design can be made at the same per-unit quantity or lead time. Very small quantities of complex designs, custom-printed packaging and seasonal items may still need special review. The 3,000-piece threshold is the starting point for discussing a mixed order, not a substitute for line-item confirmation.</p></section>
+<div class="bg-[var(--color-cream)] rounded-xl p-7"><p class="text-sm text-[var(--color-muted)]">These are the MOQ rules we apply at Luyi for custom wooden crafts. For the full order policy, see the <a href="/faq/" class="text-[var(--color-wood)] font-semibold underline">FAQ</a> or <a href="/contact/" class="text-[var(--color-wood)] font-semibold underline">send us your product list</a> for a mixed-order quotation.</p></div>
+</div></article><PageCta title="Planning a Mixed Product Order?" description="Send every SKU and its estimated quantity so we can review mixing compatibility and quote the complete program." primary="Request a Quote"/>
+</BaseLayout>

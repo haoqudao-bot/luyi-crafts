@@ -1,0 +1,48 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InnerHero from '../../../components/InnerHero.astro';
+import PageCta from '../../../components/PageCta.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Christmas Decoration Sourcing Timeline for Wholesale Buyers',
+  description: 'Plan Christmas ornament sampling, bulk production, inspection and ocean shipping. A practical backward-planning guide for seasonal wholesale programs.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/container-loading-cosco.webp',
+  datePublished: '2026-12-05',
+  dateModified: '2026-12-05',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout title="Christmas Decoration Sourcing Timeline for Wholesale" description="Plan Christmas ornament sampling, bulk production, inspection and ocean shipping. A practical backward-planning guide for seasonal wholesale programs.">
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+<InnerHero eyebrow="Buyer guide · Seasonal planning" title="Christmas Decoration Sourcing Timeline" description="Plan backward from your retail delivery date rather than ordering after the selling season has already started." crumbs={[{label:'Resources',href:'/resources/'},{label:'Christmas Timeline'}]} />
+<article class="py-16 bg-white"><div class="site-container max-w-4xl">
+<section class="mb-10"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Build the schedule around three different dates</h2><p class="leading-relaxed text-[var(--color-muted)] mb-4">Your in-store or warehouse availability date is not the same as the factory completion date. Work backward from retail availability to include ocean freight, customs clearance, destination handling and any distribution-center appointments.</p><ul class="list-disc pl-6 space-y-2 text-[var(--color-muted)]"><li><strong>Retail availability:</strong> when stores, marketplaces or fulfillment centers need the goods.</li><li><strong>Arrival date:</strong> when goods must reach the destination port, warehouse or 3PL.</li><li><strong>Factory completion:</strong> when inspection, packing and export handover must be finished.</li></ul></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-5">Typical planning windows to discuss</h2>
+<div class="overflow-x-auto rounded-xl border border-[var(--color-border)] mb-6">
+<table class="w-full text-left text-sm min-w-[640px]">
+<thead class="bg-[var(--color-navy)] text-white"><tr><th class="px-5 py-3 font-semibold">Stage</th><th class="px-5 py-3 font-semibold">Typical timing*</th><th class="px-5 py-3 font-semibold">What happens</th></tr></thead>
+<tbody class="divide-y divide-[var(--color-border)] text-[var(--color-muted)]">
+<tr><td class="px-5 py-3 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">Design &amp; quotation</td><td class="px-5 py-3">Jan – Mar</td><td class="px-5 py-3">Confirm designs, quantities, packaging, target price</td></tr>
+<tr><td class="px-5 py-3 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">Sampling &amp; revisions</td><td class="px-5 py-3">Feb – Apr</td><td class="px-5 py-3">Physical sample, color approval, packaging proof</td></tr>
+<tr><td class="px-5 py-3 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">Bulk production</td><td class="px-5 py-3">May – Jul</td><td class="px-5 py-3">Material prep, cutting, printing, assembly, painting</td></tr>
+<tr><td class="px-5 py-3 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">Inspection &amp; export booking</td><td class="px-5 py-3">Jul – Aug</td><td class="px-5 py-3">QC checks, carton verification, container booking</td></tr>
+<tr><td class="px-5 py-3 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">Ocean freight &amp; arrival</td><td class="px-5 py-3">Aug – Oct</td><td class="px-5 py-3">Transit 20–40 days depending on route, customs, 3PL</td></tr>
+</tbody>
+</table>
+</div>
+<div class="space-y-4">{[
+['1. Range and quotation','Confirm designs, quantities, packaging, target price and compliance requirements.'],
+['2. Sampling and revisions','Allow enough time for multiple sample rounds, color approval and packaging proofs.'],
+['3. Production scheduling','Material preparation and production capacity are confirmed after sample approval and deposit terms.'],
+['4. Inspection and export booking','Reserve inspection time and freight space before the cargo is ready.'],
+['5. Ocean freight and receiving','Transit time varies by route, port congestion and destination handling; do not rely on a single estimate.'],
+].map(([t,d],i)=><div class="flex gap-5 bg-[var(--color-cream)] rounded-xl p-6"><span class="text-2xl font-extrabold text-[var(--color-wood)]/40">{String(i+1).padStart(2,'0')}</span><div><h3 class="font-bold text-[var(--color-navy)] mb-2">{t}</h3><p class="text-sm text-[var(--color-muted)] leading-relaxed">{d}</p></div></div>)}</div>
+<p class="text-xs text-[var(--color-muted)] mt-5">*Timeline above is a typical program for goods arriving in North American/European retail warehouses by early October. Exact timing depends on product complexity, order volume, sample approvals, shipping route and retailer deadlines. Confirm the schedule for your specific order.</p></section>
+<section class="mb-10"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Protect the schedule with clear approval deadlines</h2><p class="leading-relaxed text-[var(--color-muted)]">Delayed artwork, late color decisions and packaging revisions often affect delivery as much as production. Assign an internal decision owner and agree cutoff dates for final artwork, sample approval, packaging proof and shipping instructions.</p></section>
+<section class="mb-10"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">What to prepare before contacting the factory</h2><p class="leading-relaxed text-[var(--color-muted)]">Have your design list, quantities per SKU, target market, packaging needs, required arrival date and preferred shipping terms ready. If the range includes mixed designs, identify the total quantity and per-design estimates early so production can be scheduled realistically.</p></section>
+<div class="bg-[#e8f0e9] rounded-xl p-7"><p class="text-sm text-[var(--color-muted)]">At Luyi, seasonal production peaks between May and August. Book sampling and production early to secure capacity. Explore our <a href="/wooden-christmas-ornaments/" class="text-[var(--color-wood)] font-semibold underline">wooden Christmas ornaments</a> or review the <a href="/resources/moq-and-mixed-orders-guide/" class="text-[var(--color-wood)] font-semibold underline">mixed-order policy</a>.</p></div>
+</div></article><PageCta title="Planning Your Next Christmas Collection?" description="Send your product list and required arrival window. We will review sampling and production timing for your program." primary="Request a Quote"/>
+</BaseLayout>

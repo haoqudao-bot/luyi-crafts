@@ -1,0 +1,55 @@
+---
+const ga4Id = import.meta.env.PUBLIC_GA4_ID || '';
+const clarityId = import.meta.env.PUBLIC_CLARITY_ID || '';
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '';
+const hasAnalytics = Boolean(ga4Id || clarityId);
+---
+{googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+
+{hasAnalytics && (
+  <script is:inline define:vars={{ ga4Id, clarityId }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500,
+    });
+
+    let analyticsLoaded = false;
+    function loadAnalytics() {
+      if (analyticsLoaded) return;
+      analyticsLoaded = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+
+      if (ga4Id) {
+        const gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+        document.head.appendChild(gaScript);
+        gtag('js', new Date());
+        gtag('config', ga4Id, { anonymize_ip: true });
+      }
+
+      if (clarityId) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      }
+    }
+
+    window.luyiLoadAnalytics = loadAnalytics;
+    if (localStorage.getItem('luyi_cookie_consent') === 'accepted') loadAnalytics();
+    window.addEventListener('cookie-consent', function (event) {
+      if (event.detail === 'accepted') loadAnalytics();
+    });
+  </script>
+)}

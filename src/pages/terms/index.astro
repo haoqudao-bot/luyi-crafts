@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import { site } from '../../data/site';
+
+const lastUpdated = 'December 5, 2026';
+---
+<BaseLayout title="Terms & Conditions" description="Website terms of use for Caoxian Luyi Wood Industry Co., Ltd. and the Luyi Crafts B2B inquiry website." noindex={true}>
+  <InnerHero eyebrow="Legal" title="Terms & Conditions" description="The terms that govern your use of this website, the information it contains and the inquiry process." crumbs={[{ label: 'Terms & Conditions' }]} />
+
+  <section class="py-16 bg-white">
+    <div class="site-container max-w-4xl prose-legal">
+      <p><strong>Last updated:</strong> {lastUpdated}. These terms apply to the website operated by {site.legalName} under the Luyi Crafts brand. They should be reviewed by a qualified legal adviser before publication in regulated markets.</p>
+
+      <h2>1. Acceptance of terms</h2>
+      <p>By accessing or using this website, you agree to be bound by these terms and our Privacy Policy. If you do not agree, please do not use the site.</p>
+
+      <h2>2. Use of the website</h2>
+      <p>You may use this website for legitimate business purposes, including researching our products, requesting quotations and contacting our export sales team. You may not use the site to transmit unlawful material, spam, or content that infringes third-party rights, or attempt to disrupt the site's normal operation.</p>
+
+      <h2>3. Product and quotation information</h2>
+      <p>Product descriptions, dimensions, materials and lead times shown on this website are for general reference only. They do not form part of any contract. Firm specifications, pricing, packaging and delivery terms are confirmed in writing through the quotation, proforma invoice and sales contract exchanged between your company and {site.legalName}. Custom designs are quoted individually after reviewing your drawings or reference samples.</p>
+
+      <h2>4. Intellectual property</h2>
+      <p>Website content — including text, photography, layout and branding — is owned by {site.legalName} or used with permission. You may not republish, copy or reproduce it for commercial purposes without written consent. Product designs submitted by you remain your property and are handled under the confidentiality terms agreed for that project.</p>
+
+      <h2>5. Inquiries and contracts</h2>
+      <p>Submitting an inquiry through this website is a request for quotation, not an order. A binding contract is formed only after both parties sign the proforma invoice or sales contract. Payment terms, currency, shipping terms (FOB Qingdao or as agreed), inspection and after-sales responsibilities are defined in that document.</p>
+
+      <h2>6. Limitation of liability</h2>
+      <p>We aim to keep website information accurate and up to date. To the extent permitted by law, we are not liable for indirect or consequential loss arising from use of the website or reliance on general product information. Our liability for confirmed orders is governed by the signed sales contract and applicable law.</p>
+
+      <h2>7. Governing law</h2>
+      <p>These terms and any dispute relating to this website are governed by the laws of the People's Republic of China. Cross-border sales disputes are resolved according to the forum and governing law agreed in the individual sales contract.</p>
+
+      <h2>8. Contact</h2>
+      <p>Questions about these terms can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

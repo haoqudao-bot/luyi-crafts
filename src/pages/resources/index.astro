@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+
+const articles = [
+  { title: 'How to Source Wooden Crafts from China', date: '2026-12-05', excerpt: 'Specifications, factory verification, samples, quality control, compliance and quotation comparison for importers.', url: '/resources/sourcing-wooden-crafts-from-china/', topic: 'Sourcing Guide' },
+  { title: 'MOQ & Mixed Orders for Wooden Crafts', date: '2026-12-05', excerpt: 'How 500-piece single-design MOQ and 3,000-piece mixed orders work, and how to prepare a complete SKU list.', url: '/resources/moq-and-mixed-orders-guide/', topic: 'Order Planning' },
+  { title: 'Laser Engraving vs UV Printing on Wood', date: '2026-12-05', excerpt: 'Compare artwork, visual results, durability, surface preparation and sampling requirements for each process.', url: '/resources/laser-engraving-vs-uv-printing/', topic: 'Materials & Processes' },
+  { title: 'Christmas Decoration Sourcing Timeline', date: '2026-12-05', excerpt: 'Plan backward from retail availability through sampling, production, inspection, freight and destination receiving.', url: '/resources/christmas-sourcing-timeline/', topic: 'Seasonal Planning' },
+];
+
+// ItemList JSON-LD for Google rich snippets + AI citation
+const resourcesListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Wooden Craft Buyer Guides & Sourcing Resources',
+  numberOfItems: articles.length,
+  itemListElement: articles.map((article, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `https://www.woodcraftsfactory.com${article.url}`,
+    name: article.title,
+  })),
+};
+---
+<BaseLayout title="Wooden Craft Buyer Guides & Sourcing Resources" description="Practical guides to sourcing wooden crafts from China: MOQ and mixed orders, laser engraving vs UV printing, and Christmas decoration sourcing timelines.">
+  <script type="application/ld+json" set:html={JSON.stringify(resourcesListSchema)} />
+  <InnerHero eyebrow="Buyer resources" title="Guides for a Better Buying Decision" description="Clear, practical answers about sourcing, customization, materials, order planning and seasonal delivery — written for importers, wholesalers and retail brands." crumbs={[{label:'Resources'}]} />
+  <section class="py-8 lg:py-10 bg-white"><div class="site-container max-w-4xl"><p class="leading-relaxed text-[var(--color-muted)]">These guides are written for overseas buyers working with Chinese wooden craft manufacturers. Each one is based on our own sourcing process at Caoxian Luyi — from drawing review to export shipment. Use them to prepare your RFQ, compare suppliers, and plan your seasonal order timeline.</p></div></section>
+  <section class="py-12 lg:py-16 bg-white"><div class="site-container grid md:grid-cols-2 gap-6">
+    {articles.map((article) => (
+      <a href={article.url} class="group soft-card p-8 hover:-translate-y-1 transition-transform">
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-wood)] mb-4">{article.topic}</p>
+        <h2 class="text-2xl font-bold text-[var(--color-navy)] mb-3 group-hover:text-[var(--color-wood)] transition-colors">{article.title}</h2>
+        <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-5">{article.excerpt}</p>
+        <p class="text-sm font-bold text-[var(--color-wood)]">Read the guide →</p>
+      </a>
+    ))}
+  </div></section>
+  <PageCta title="Have a Specific Sourcing Question?" description="Contact our team with your product requirements. For order-specific rules, see our FAQ and mixed-order policy." primary="Request a Quote" />
+</BaseLayout>

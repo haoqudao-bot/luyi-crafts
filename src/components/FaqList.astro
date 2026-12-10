@@ -1,0 +1,32 @@
+---
+interface Faq { q: string; a: string }
+interface Props { items: Faq[]; title?: string; eyebrow?: string }
+const { items, title = 'Frequently Asked Questions', eyebrow = 'FAQ' } = Astro.props;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<section class="py-16 lg:py-20 bg-[var(--color-cream)]">
+  <div class="site-container max-w-4xl">
+    <p class="eyebrow mb-3">{eyebrow}</p>
+    <h2 class="section-heading !text-3xl mb-9">{title}</h2>
+    <div class="space-y-4">
+      {items.map((item) => (
+        <details class="group bg-white rounded-xl border border-[var(--color-border)] p-6">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-6 font-bold text-[var(--color-navy)]">
+            {item.q}<span class="text-[var(--color-wood)] text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)] mt-4">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

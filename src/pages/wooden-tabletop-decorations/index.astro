@@ -1,0 +1,93 @@
+﻿---
+import CategoryPage from '../../components/CategoryPage.astro';
+
+const products = [
+  { title: 'Baby Bear Photo Frame', image: '/images/homedecor/baby-bear-photo-frame/baby-bear-photo-frame-1.webp' },
+  { title: 'Baby Clothes Hanger Bear Shape', image: '/images/homedecor/baby-clothes-hanger-bear-shape/baby-clothes-hanger-bear-shape-1.webp' },
+  { title: 'Baby Milestone Discs Floral Handheld', image: '/images/homedecor/baby-milestone-discs-floral-handheld/baby-milestone-discs-floral-handheld-1.webp' },
+  { title: 'Baby Milestone Discs Floral Set', image: '/images/homedecor/baby-milestone-discs-floral-set/baby-milestone-discs-floral-set-1.webp' },
+  { title: 'Baby Milestone Discs Rainbow Set', image: '/images/homedecor/baby-milestone-discs-rainbow-set/baby-milestone-discs-rainbow-set-1.webp' },
+  { title: 'Gold Glitter One Cake Topper', image: '/images/homedecor/gold-glitter-one-cake-topper/gold-glitter-one-cake-topper-1.webp' },
+  { title: 'Happy Birthday Bamboo Card', image: '/images/homedecor/happy-birthday-bamboo-card/happy-birthday-bamboo-card-1.webp' },
+  { title: 'Happy Birthday Bamboo Card Balloon', image: '/images/homedecor/happy-birthday-bamboo-card-balloon/happy-birthday-bamboo-card-balloon-1.webp' },
+  { title: 'Happy Birthday Wooden Cake Topper', image: '/images/homedecor/happy-birthday-wooden-cake-topper/happy-birthday-wooden-cake-topper-1.webp' },
+  { title: 'Laser Cut Sacred Geometry Wall Decor', image: '/images/homedecor/laser-cut-sacred-geometry-wall-decor/laser-cut-sacred-geometry-wall-decor-1.webp' },
+  { title: 'Laser Cut Wooden Cupcake Topper', image: '/images/homedecor/laser-cut-wooden-cupcake-topper/laser-cut-wooden-cupcake-topper-1.webp' },
+  { title: 'Me You Wooden Wall Clock', image: '/images/homedecor/me-you-wooden-wall-clock/me-you-wooden-wall-clock-1.webp' },
+  { title: 'Moon Shape Perpetual Calendar', image: '/images/homedecor/moon-shape-perpetual-calendar/moon-shape-perpetual-calendar-1.webp' },
+  { title: 'Mosque Laser Cut Wall Decor', image: '/images/homedecor/mosque-laser-cut-wall-decor/mosque-laser-cut-wall-decor-1.webp' },
+  { title: 'Nature Tree Bamboo Wall Clock', image: '/images/homedecor/nature-tree-bamboo-wall-clock/nature-tree-bamboo-wall-clock-1.webp' },
+  { title: 'Newborn Baby Photo Frame Bamboo', image: '/images/homedecor/newborn-baby-photo-frame-bamboo/newborn-baby-photo-frame-bamboo-1.webp' },
+  { title: 'Perpetual Calendar House Shape', image: '/images/homedecor/perpetual-calendar-house-shape/perpetual-calendar-house-shape-1.webp' },
+  { title: 'Pineapple Notebook Cover', image: '/images/homedecor/pineapple-notebook-cover/pineapple-notebook-cover-1.webp' },
+  { title: 'Scandinavian Deer Bamboo Wall Clock', image: '/images/homedecor/scandinavian-deer-bamboo-wall-clock/scandinavian-deer-bamboo-wall-clock-1.webp' },
+  { title: 'Sheep Yarn Size Guide', image: '/images/homedecor/sheep-yarn-size-guide/sheep-yarn-size-guide-1.webp' },
+  { title: 'Star Shaped Led Light Lantern', image: '/images/homedecor/star-shaped-led-light-lantern/star-shaped-led-light-lantern-1.webp' },
+  { title: 'Usa Map Wooden Puzzle', image: '/images/homedecor/usa-map-wooden-puzzle/usa-map-wooden-puzzle-1.webp' },
+  { title: 'World Map Puzzle Wall Decor', image: '/images/homedecor/world-map-puzzle-wall-decor/world-map-puzzle-wall-decor-1.webp' },
+  { title: 'Yarn Size Ruler Wooden', image: '/images/homedecor/yarn-size-ruler-wooden/yarn-size-ruler-wooden-1.webp' },
+];
+
+const faqs = [
+  { q: 'What kinds of tabletop decorations can be developed?', a: 'Examples include freestanding cut-outs, layered scenes, small signs, display stands, holders, decorative figures and seasonal centerpieces. Function-specific products such as tableware, candle holders or food-contact items require a separate material, finish and compliance review.' },
+  { q: 'How do you make a freestanding wooden piece stable?', a: 'Stability depends on the base width, center of gravity, thickness, joints and any added components. We review the structure during sampling and test the approved display orientation before packaging.' },
+  { q: 'Can a tabletop design be packed as a retail gift set?', a: 'Yes. Multiple components can be packed as one set with inner trays, bags, sleeves, boxes and labels. Provide the required set composition, barcode and carton assortment so all components and packing labor are included in the quote.' },
+  { q: 'What is the MOQ?', a: 'From 500 pieces per single product/design. For a multi-component gift set, confirm whether the MOQ applies per set, component or design. Mixed orders from 3,000 pieces total may be reviewed.' },
+];
+
+const related = [
+  { title: 'Unfinished Craft Blanks', text: 'Need the unpainted version of this shape? Same laser-cut wooden part, delivered blank.', href: '/wooden-craft-blanks/' },
+  { title: 'Custom Design', text: 'Review stability, layering, assembly and material thickness before sampling.', href: '/custom-manufacturing/' },
+  { title: 'Laser Cutting & Engraving', text: 'Understand artwork requirements, edge appearance and fine-detail limits.', href: '/laser-cutting-engraving/' },
+  { title: 'FAQ', text: 'Common questions about dimensions, assembly, packaging and lead time before sampling.', href: '/faq/' },
+];
+---
+<CategoryPage
+  title="Wooden Tabletop Centerpieces Wholesale & Bulk"
+  description="Custom wooden tabletop decorations for wholesale: freestanding cut-outs, layered scenes, centerpieces and display stands. MOQ 500 pcs; OEM and custom gift sets."
+  eyebrow="Products · Tabletop décor"
+  h1="Wooden Tabletop Centerpieces Wholesale & Bulk"
+  intro="Wooden tabletop decorations for wholesale — baby milestone discs, birthday cake toppers, perpetual calendars, wall clocks, layered scenes and display pieces for seasonal ranges, home décor and gift programs. We review structure, stability, assembly, finish and set packaging before production."
+  image="/images/homedecor/newborn-baby-photo-frame-bamboo/newborn-baby-photo-frame-bamboo-1.webp"
+  crumb="Tabletop Decorations"
+  productsTitle="Tabletop Product Examples"
+  products={products}
+  heroTags={[
+    'Baby milestone discs — floral and rainbow sets',
+    'Perpetual calendars and wall clocks',
+    '3D puzzle maps and geometric wall art',
+  ]}
+  overviewTitle="Freestanding Tabletop Décor & Gift Pieces"
+  disclaimerIntro="The images show freestanding tabletop decorations developed for previous or existing ranges — baby milestone discs, bamboo photo frames, perpetual calendars, wall clocks and 3D puzzle maps. They are construction and finishing examples, not ready-to-ship stock."
+  factoryStory="Luyi Crafts has been making wooden tabletop décor and gift pieces at our Caoxian factory since 1988. Baby products are year-round with Q4 peak (baby shower gift season) — buyers typically confirm milestone disc designs 6–8 weeks before the Q4 retail window."
+  orderPlanningIntro="Use these as a starting point for your tabletop RFQ. Final disc diameter, font style, bamboo vs plywood choice, milestone icon set (floral/rainbow/handheld) and gift-box packaging depend on the approved design."
+  highlights={[
+    'Freestanding cut-outs, layered scenes and small signs',
+    'Display stands, holders and decorative gift pieces',
+    'Base, slot and assembly construction reviewed per design',
+    'Wood, acrylic and other approved material combinations',
+    'Single-piece or multi-component retail gift-set packing',
+    'Function-specific compliance reviewed for tableware or children’s items',
+    'ISO 9001 certified factory — BSCI, FSC, SEDEX, SCAN available on request',
+  ]}
+  specColumns={['Freestanding décor', 'Holders, stands & gift sets']}
+  specRows={[
+    { parameter: 'Structure', values: ['Flat cut-out, layered or assembled with a base', 'Slots, holders or multi-component assembly as confirmed'] },
+    { parameter: 'MOQ', values: ['From 500 pcs per design', 'From 500 sets; component-level MOQ confirmed during quotation'] },
+    { parameter: 'Materials', values: ['Plywood, MDF, solid wood or suitable combinations', 'Wood, acrylic, felt, paper or hardware where approved'] },
+    { parameter: 'Finish', values: ['Printed, engraved, painted or natural surface', 'Same options, plus edge finishing and component protection'] },
+    { parameter: 'Inspection focus', values: ['Dimensions, upright stability, layer alignment and appearance', 'Fit and function of slots or holders, complete set count and instructions'] },
+    { parameter: 'Packaging', values: ['Surface protection, inner cartons and export cartons', 'Set-wise bags, trays, boxes, labels, barcodes and assortment'] },
+  ]}
+  faqs={faqs}
+  related={related}
+  priceTable={[
+    { product: 'Freestanding Cut-out Figures', unitPrice: 'US$2.00 – 8.00/pc', moq: '200 pcs', note: 'Seasonal characters, layered scenes, mantel décor' },
+    { product: 'Display Stands & Holders', unitPrice: 'US$3.50 – 9.00/pc', moq: '200 pcs', note: 'Greeting card stands, postcard holders, tabletop racks' },
+    { product: 'Wooden Trays & Organizers', unitPrice: 'US$2.50 – 7.00/pc', moq: '200 pcs', note: 'Serving trays, vanity trays, cut-out handles' },
+    { product: 'Chandelier & Pendant Lights', unitPrice: 'US$8.00 – 20.00/pc', moq: '100 pcs', note: 'Laser-cut wooden lamp shades, lantern frames' },
+    { product: 'Wedding Place Cards & Table Numbers', unitPrice: 'US$1.50 – 6.00/pc', moq: '200 pcs', note: 'Engraved acrylic-wood mixed or all-wood pieces' },
+    { product: 'Multi-Component Gift Sets', unitPrice: 'US$3.00 – 12.00/set', moq: '200 sets', note: 'Set-wise packed, includes inner trays and boxes' },
+  ]}
+/>
+

@@ -1,0 +1,29 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InnerHero from '../../../components/InnerHero.astro';
+import PageCta from '../../../components/PageCta.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Laser Engraving vs UV Printing on Wood',
+  description: 'Compare laser engraving and UV printing on wood for logos, color artwork, durability, detail, surface preparation and sampling requirements.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/workshop-production-line.webp',
+  datePublished: '2026-12-05',
+  dateModified: '2026-12-05',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout title="Laser Engraving vs UV Printing on Wood" description="Compare laser engraving and UV printing on wood for logos, color artwork, durability, detail, surface preparation and sampling requirements.">
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+<InnerHero eyebrow="Buyer guide · Processes" title="Laser Engraving vs UV Printing on Wood" description="A practical comparison for choosing between permanent tonal marking and full-color graphics on wooden products." crumbs={[{label:'Resources',href:'/resources/'},{label:'Laser vs UV Printing'}]} />
+<article class="py-16 bg-white"><div class="site-container max-w-5xl">
+<div class="overflow-x-auto mb-12"><table class="w-full text-sm min-w-[760px] border border-[var(--color-border)]"><thead class="bg-[var(--color-navy)] text-white"><tr>{['Factor','Laser engraving','UV printing'].map(h=><th class="px-5 py-4 text-left">{h}</th>)}</tr></thead><tbody class="divide-y divide-[var(--color-border)]">{[['Visual result','Tonal, engraved lines and patterns with natural contrast','Full-color graphics, photos, illustrations and brand colors'],['Best artwork','Vector logos, line art, text and detailed patterns','Multi-color artwork and gradients with suitable resolution'],['Surface','Works on many wood surfaces; results vary by material and coating','Requires suitable smoothness, preparation and ink adhesion'],['Durability','Permanent surface marking; affected by wear and finishing','Depends on ink, coating, abrasion, sunlight and product use'],['Production check','Minimum text size, burn contrast and edge detail','Color match, print resolution, adhesion and curing'],['Typical products','Ornaments, tags, signs, plaques and gifts','Printed decorations, signs, gift ranges and promotional items']].map(r=><tr>{r.map(c=><td class="px-5 py-4 align-top text-[var(--color-muted)]">{c}</td>)}</tr>)}</tbody></table></div>
+<div class="max-w-4xl">
+<section class="mb-10"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Can a product use both?</h2><p class="leading-relaxed text-[var(--color-muted)]">Yes. Engraving can create outlines, texture or permanent details while UV printing adds color. The order of operations, alignment and finishing should be tested on a sample, especially for layered or small products.</p></section>
+<section class="mb-10"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">How to choose for a retail range</h2><p class="leading-relaxed text-[var(--color-muted)] mb-4">Start with the artwork and the expected use. A single-color logo on a natural wood gift often looks best engraved. A colorful seasonal illustration usually needs printing. For outdoor signs, do not assume either process is automatically weatherproof: protective coating and material selection are separate requirements.</p></section>
+<section class="mb-10"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">What to send for an accurate recommendation</h2><ul class="list-disc pl-6 space-y-2 text-[var(--color-muted)]"><li>Vector logo or high-resolution artwork;</li><li>Product dimensions and print/engraving area;</li><li>Preferred wood material and surface finish;</li><li>Reference photo of the desired effect;</li><li>Indoor or outdoor use and any abrasion expectations.</li></ul></section>
+<p class="text-sm text-[var(--color-muted)]">At Luyi, we use both laser engraving and UV printing in-house for custom wooden products. Related: <a href="/laser-cutting-engraving/" class="text-[var(--color-wood)] font-semibold underline">Laser cutting & engraving</a> · <a href="/custom-manufacturing/" class="text-[var(--color-wood)] font-semibold underline">Custom logo & printing</a> · <a href="/resources/sourcing-wooden-crafts-from-china/" class="text-[var(--color-wood)] font-semibold underline">Sourcing guide</a></p>
+</div></div></article><PageCta title="Not Sure Which Finish Fits Your Artwork?" description="Send your logo or illustration with the product material and intended use. We will recommend a sampling route." primary="Request a Quote"/>
+</BaseLayout>

@@ -1,0 +1,422 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Caoxian Luyi Wood Industry Co., Ltd.',
+  alternateName: 'Luyi Crafts',
+  url: 'https://www.woodcraftsfactory.com',
+  foundingDate: '1988',
+  numberOfEmployees: '2000+',
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Shandong',
+    addressCountry: 'CN',
+  },
+  knowsAbout: ['wooden crafts', 'laser cutting', 'Christmas decorations', 'custom wooden signs', 'OEM manufacturing'],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is your minimum order quantity?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'From 500 pieces per single product/design. Orders below 3,000 pieces are single-product/design only; mixed orders may be available from 3,000 pieces total, subject to compatibility and production scheduling.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can you manufacture from our drawings or samples?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Send your drawings, tech files, reference images or physical samples. We review structure, materials, processes and packaging before quotation and sampling, then send a design proof for your approval before tooling.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How long does sampling and production take?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sample and bulk lead times depend on complexity, material, quantity and packaging. We confirm the schedule per project after specification review and sample approval; no universal delivery period is promised.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What materials and customization options are available?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Plywood, MDF, bamboo, solid wood, acrylic, felt and paper where suitable, with laser cutting, engraving, UV printing, finishing, assembly and custom packaging.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you comply with US CPSIA and ASTM F963 requirements?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. For child-facing products sold in the US, we can provide material test reports covering CPSIA (lead and phthalates) and ASTM F963 (toy safety). Test scope and reporting depend on the specific product and materials — we confirm requirements per order before sampling.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I visit your factory?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Our Caoxian factory is about 2.5 hours by car from Qingdao port. We welcome buyer visits by appointment — and we also offer live video factory tours for buyers who cannot travel. Please contact us in advance to arrange a visit or video call.',
+      },
+    },
+  ],
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to develop a custom wooden crafts order with Luyi',
+  description: 'Five-step process from idea to export container for custom wooden decorations and OEM programs.',
+  step: [
+    {
+      '@type': 'HowToStep',
+      name: 'Share Your Idea',
+      text: 'Send drawings, reference images, target quantity and packaging requirements.',
+    },
+    {
+      '@type': 'HowToStep',
+      name: 'Review & Quote',
+      text: 'Our team checks structure, material and process, then confirms price and lead time.',
+    },
+    {
+      '@type': 'HowToStep',
+      name: 'Sample & Approve',
+      text: 'We make a physical sample for review and revise it until the details are right.',
+    },
+    {
+      '@type': 'HowToStep',
+      name: 'Production & QC',
+      text: 'Approved samples guide bulk production, in-line checks and final inspection.',
+    },
+    {
+      '@type': 'HowToStep',
+      name: 'Pack & Export',
+      text: 'Retail-ready packaging, labeling and export logistics arranged to your destination.',
+    },
+  ],
+};
+
+const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Luyi Crafts — Wholesale Wooden Crafts Manufacturer China',
+  alternateName: 'Caoxian Luyi Wood Industry Co., Ltd.',
+  url: 'https://www.woodcraftsfactory.com',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Caoxian Luyi Wood Industry Co., Ltd.',
+  },
+};
+
+const categories = [
+  { name: 'Christmas Decorations', image: '/images/christmas/led-arch-snow-village-scene/led-arch-snow-village-scene-1.webp', href: '/wooden-christmas-ornaments/', span: '', description: 'Ornaments, village scenes, advent calendars and tabletop pieces', alt: 'Wholesale wooden Christmas ornaments, LED village scenes and advent calendars — Luyi Crafts Caoxian factory' },
+  { name: 'Easter & Spring Decorations', image: '/images/easter/custom-name-easter-egg-hanging-floral/custom-name-easter-egg-hanging-floral-1.webp', href: '/wooden-easter-decorations/', span: '', description: 'Bunnies, eggs, baskets and spring tabletop decor', alt: 'Custom wooden Easter decorations, bunny figures and egg holders for wholesale — Luyi Crafts' },
+  { name: 'Halloween & Autumn', image: '/images/halloween/dark-haunted-house-crow-cat-table-decor/dark-haunted-house-crow-cat-table-decor-1.webp', href: '/wooden-halloween-autumn-decorations/', span: '', description: 'Pumpkins, ghosts, leaves and harvest decorations', alt: 'Wholesale wooden Halloween decorations, pumpkin cut-outs and autumn door hangers — Luyi Crafts' },
+  { name: 'Signs, Clocks & Photo Frames', image: '/images/signs-wall-art/laser-cut-rose-guest-book/laser-cut-rose-guest-book-1.webp', href: '/wooden-signs/', span: '', description: 'Wedding signs, wall clocks, photo frames and guest books', alt: 'Custom wooden signs, wall clocks and photo frames wholesale — Luyi Crafts Caoxian' },
+  { name: 'Tabletop Decor', image: '/images/homedecor/newborn-baby-photo-frame-bamboo/newborn-baby-photo-frame-bamboo-1.webp', href: '/wooden-tabletop-decorations/', span: '', description: 'Centerpieces, figurines and seasonal displays', alt: 'Wooden tabletop decorations, baby milestone discs and perpetual calendars wholesale — Luyi Crafts' },
+  { name: 'Unfinished Craft Blanks', image: '/images/craft-blanks/dinosaur-cutout.webp', href: '/wooden-craft-blanks/', span: '', description: 'Laser-cut unpainted shapes for craft studios, schools and DIY workshops', alt: 'Laser-cut unfinished wooden craft blanks and DIY shapes wholesale — Luyi Crafts' },
+  { name: 'Custom Manufacturing', image: '/images/homedecor/laser-cut-sacred-geometry-wall-decor/laser-cut-sacred-geometry-wall-decor-1.webp', href: '/custom-manufacturing/', span: 'lg:col-span-2', description: 'Laser cutting, engraving, UV printing and private label', alt: 'Custom OEM wooden crafts manufacturing, laser cutting and UV printing — Luyi Crafts Caoxian factory' },
+];
+
+const reasons = [
+  { icon: 'users', value: '1988', title: 'Years of Manufacturing', text: 'Three generations of the Liu family — founder Liu Zhenyi, now led by Liu Tao and Liu Zhaokun.' },
+  { icon: 'factory', value: '34', title: 'Consecutive Canton Fair Sessions', text: 'Invited in 2026 to design the official 70th-anniversary commemorative gift box.' },
+  { icon: 'shield', value: '50+', title: 'Patents & LY Trademark', text: '20-person R&D team releases 300+ new designs per year, with utility model and design patents in China and key export markets.' },
+  { icon: 'package', value: '200,000', title: 'Square Meters Factory', text: '27 specialized workshops, 10,000㎡ warehouse and 2,000+ workers across production, QC and export.' },
+  { icon: 'truck', value: 'USD 100M', title: 'Annual Export Value', text: '3,000+ containers shipped to 100+ countries each year — 90% export ratio, diversified across Europe, Americas and Asia.' },
+];
+
+const logos = [
+  'Disney', 'Walgreens', 'ALDI', 'bems 1916', 'Walmart', 'ROSS', 'Target'
+];
+---
+
+<BaseLayout
+  title="Wholesale Wooden Crafts Manufacturer China | Luyi"
+  description="Caoxian wooden crafts factory since 1988. Wholesale Christmas ornaments, Easter & Halloween decor, custom signs and gift boxes. OEM/ODM, MOQ 500 pcs, export to 100+ countries."
+>
+
+  <!-- HERO -->
+  <section class="relative bg-[#f3eadf] overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/images/hero-seasonal.webp" alt="Wooden Christmas, Halloween, Easter and spring decorations made by Luyi Crafts" class="w-full h-full object-cover object-center" fetchpriority="high" width="2400" height="960" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#f8f2e9] via-[#f8f2e9]/95 lg:via-[#f8f2e9]/85 to-transparent"></div>
+    </div>
+
+    <div class="site-container relative">
+      <div class="max-w-[650px] py-20 lg:py-28 xl:py-32">
+        <p class="eyebrow mb-5">Custom manufacturer · Est. 1988</p>
+        <h1 class="text-[2.65rem] leading-[1.08] sm:text-5xl lg:text-[4.1rem] font-extrabold text-[var(--color-navy)] mb-6">
+          Custom Wooden Crafts &amp; Seasonal Decorations <span class="text-[var(--color-wood)]">Manufacturer</span>
+        </h1>
+        <p class="text-lg leading-relaxed text-[#4f6056] mb-8 max-w-[570px]">
+          Wholesale <strong class="text-[var(--color-navy)]">Christmas ornaments, LED village scenes and advent calendars</strong> — plus Easter, Halloween and tabletop decor, with <strong class="text-[var(--color-navy)]">private label and OEM/ODM programs</strong>. From your drawing or sample to retail-ready production, shipped worldwide from our Caoxian, Shandong factory.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 mb-9">
+          <a href="/products/" class="btn-primary">Explore Our Products <Icon name="arrow" size={18} /></a>
+          <a href="/contact/" class="btn-outline">Start a Custom Project</a>
+          <a href="#factory-video" class="inline-flex items-center gap-2 text-sm font-bold text-[var(--color-navy)] hover:text-[var(--color-wood)] transition-colors">
+            <span class="w-9 h-9 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center"><Icon name="arrow" size={14} /></span>
+            Watch factory tour
+          </a>
+        </div>
+        <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[var(--color-navy)]/75">
+          <span class="inline-flex items-center gap-2"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> OEM &amp; ODM</span>
+          <span class="inline-flex items-center gap-2"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> MOQ 500 pcs per product</span>
+          <span class="inline-flex items-center gap-2"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> Reply within 1–2 business days</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY LUYI / NUMBERS (信任链前置) -->
+  <section class="py-20 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <p class="eyebrow mb-3">01 — Why Luyi</p>
+        <h2 class="section-heading mb-5">A Manufacturing Partner Built for Long-Term Orders</h2>
+        <p class="body-large">The scale, systems and production experience to handle seasonal programs, private label ranges and repeat orders.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        {reasons.map((item) => (
+          <article class="soft-card p-7 hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-full bg-[#eaf2ec] flex items-center justify-center mb-6">
+              <Icon name={item.icon} size={25} class="text-[var(--color-wood)]" />
+            </div>
+            <p class="text-4xl font-extrabold text-[var(--color-wood)] tracking-tight mb-2">{item.value}</p>
+            <h3 class="text-base font-bold text-[var(--color-navy)] mb-3">{item.title}</h3>
+            <p class="text-sm leading-relaxed text-[var(--color-muted)]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER LOGOS — 自动滚动 marquee (信任链前置) -->
+  <section class="py-14 bg-white border-y border-[var(--color-border)] overflow-hidden">
+    <div class="site-container">
+      <p class="text-center text-sm font-semibold text-[var(--color-muted)] mb-3">Retail brands and retailers we supply worldwide</p>
+      <p class="text-center text-sm mb-9"><a href="/customer-stories/" class="text-[var(--color-navy)] underline hover:no-underline">See more customer stories →</a></p>
+    </div>
+    <div class="logo-marquee relative overflow-hidden">
+      <div class="logo-marquee-track whitespace-nowrap">
+        {[...logos, ...logos, ...logos].map((name, i) => (
+          <span key={i} class="inline-block text-3xl font-extrabold text-[var(--color-navy)]/70 hover:text-[var(--color-navy)] transition-colors tracking-tight mr-20">
+            {name}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS & HONORS (信任链前置) -->
+  <section class="py-20 lg:py-24 bg-[var(--color-cream)]">
+    <div class="site-container">
+      <div class="max-w-2xl mb-12">
+        <p class="eyebrow mb-3">02 — Credentials</p>
+        <h2 class="section-heading mb-5">Certifications &amp; Industry Honors</h2>
+        <p class="body-large">Audited by international inspection bodies and recognized as a leading export enterprise in China's wooden products industry. Full reports available on request.</p>
+      </div>
+
+      {/* 国际认证 */}
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+        {[
+          { img: '/images/certifications/iso-9001-en.webp', name: 'ISO 9001', desc: 'Quality Management System' },
+          { img: '/images/certifications/iso-14001-en.webp', name: 'ISO 14001', desc: 'Environmental Management System' },
+          { img: '/images/certifications/iso-45001-en.webp', name: 'ISO 45001', desc: 'Occupational Health & Safety' },
+          { img: '/images/certifications/iso-50001-en.webp', name: 'ISO 50001', desc: 'Energy Management System' },
+        ].map((cert) => (
+          <figure class="group bg-white rounded-xl border border-[var(--color-border)] overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src={cert.img} alt={cert.name + ' certification — ' + cert.desc} width="600" height="450" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+            </div>
+            <figcaption class="p-4 text-center">
+              <p class="font-bold text-[var(--color-navy)]">{cert.name}</p>
+              <p class="text-xs text-[var(--color-muted)] mt-0.5">{cert.desc}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="mt-8">
+        <a href="/about/" class="text-sm font-semibold text-[var(--color-wood)] hover:underline">View all industry honors &amp; recognitions →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY BENTO (产品后置) -->
+  <section class="py-20 lg:py-24 bg-white">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-11">
+        <div>
+          <p class="eyebrow mb-3">03 — The Range</p>
+          <h2 class="section-heading">Explore Our Product Categories</h2>
+        </div>
+        <a href="/products/" class="inline-flex items-center gap-2 bg-[var(--color-wood)] text-white rounded-full px-6 py-3 font-bold text-sm hover:bg-[#6e4420] hover:gap-3 transition-all shadow-md">View all products <Icon name="arrow" size={17} /></a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-[260px]">
+        {categories.map((cat) => (
+          <a href={cat.href} class={`group relative overflow-hidden rounded-2xl image-zoom ${cat.span}`}>
+            <img src={cat.image} alt={cat.alt || cat.name} class="w-full h-full object-cover" loading="lazy" width="800" height="600" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#10291f]/90 via-[#10291f]/20 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-5 lg:p-6">
+              <h3 class="font-bold text-white mb-1.5 text-base lg:text-lg">{cat.name}</h3>
+              <p class="text-xs lg:text-sm text-white/75 leading-relaxed mb-2.5">{cat.description}</p>
+              <span class="inline-flex items-center gap-2 text-xs font-semibold text-white">Explore <Icon name="arrow" size={14} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTORY / REAL PHOTOS + VIDEO -->
+  <section id="factory-video" class="py-20 lg:py-24 bg-[var(--color-navy)] text-white overflow-hidden">
+    <div class="site-container grid lg:grid-cols-2 gap-14 items-center">
+      <div>
+        <p class="eyebrow !text-[#a9cfb7] mb-4">04 — Factory Direct</p>
+        <h2 class="text-3xl lg:text-5xl font-bold leading-tight mb-6">From Raw Wood to Export-Ready Packaging</h2>
+        <p class="text-white/70 text-lg leading-relaxed mb-6">
+          Our teams handle material preparation, laser cutting, engraving, printing, assembly, quality inspection and packing. This integrated process gives buyers more control over product details and delivery schedules.
+        </p>
+        <ul class="space-y-4 mb-9">
+          {['200,000 m² production and storage facilities', '2,000+ skilled workers and 20 R&D designers', '240+ containers exported each month — including to Walmart, Target and Walgreens', 'ISO 9001, BSCI, FSC, SEDEX and SCAN audits', 'US ASTM F963 / CPSIA compliance available for child-facing products'].map((text) => (
+            <li class="flex items-start gap-3 text-white/85">
+              <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-0.5"><Icon name="check" size={13} class="text-[#a9cfb7]" /></span>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+        <a href="/about/" class="inline-flex items-center gap-2 border border-white/30 rounded-full px-7 py-3.5 font-semibold hover:bg-white hover:text-[var(--color-navy)] transition-colors">Visit About the Factory <Icon name="arrow" size={17} /></a>
+      </div>
+      <div>
+        <video controls preload="metadata" poster="/images/factory/factory-grounds.webp" class="w-full rounded-xl aspect-video bg-black mb-4" width="800" height="450">
+          <source src="/videos/company-film.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div class="grid grid-cols-2 gap-4">
+          <img src="/images/factory/workshop-production-line.webp" alt="Luyi workshop production line" width="800" height="600" class="w-full h-full object-cover rounded-xl aspect-[4/3]" loading="lazy" />
+          <img src="/images/factory/about-factory-01.webp" alt="Luyi production floor — workers assembling wooden crafts" width="800" height="600" class="w-full h-full object-cover rounded-xl aspect-[4/3]" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER INFORMATION — subtle, per round-9 specification -->
+  <section class="py-12 bg-white border-y border-[var(--color-border)]">
+    <div class="site-container flex flex-col lg:flex-row lg:items-center gap-6 justify-between">
+      <div class="max-w-3xl">
+        <p class="eyebrow mb-3">05 — Order information</p>
+        <h2 class="text-xl lg:text-2xl font-bold text-[var(--color-navy)] mb-2">Orders start from 500 pieces per single product/design.</h2>
+        <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-3">Typical wholesale FOB Qingdao range: <strong class="text-[var(--color-navy)]">US$0.5–2.5 per hanging ornament</strong>, <strong class="text-[var(--color-navy)]">US$5–15 per LED village piece</strong> — final price depends on size, material, print method and quantity. Mixed designs may be discussed for qualifying bulk orders of 3,000 pieces or more, subject to compatibility and production scheduling.</p>
+      </div>
+      <a href="/resources/moq-and-mixed-orders-guide/" class="btn-outline whitespace-nowrap">Mixed-Order Rules <Icon name="arrow" size={17} /></a>
+    </div>
+  </section>
+
+  <!-- FAQ PREVIEW — 06 QUESTIONS -->
+  <section class="py-20 lg:py-24 bg-[var(--color-cream)]">
+    <div class="site-container grid lg:grid-cols-[0.8fr_1.2fr] gap-12">
+      <div>
+        <p class="eyebrow mb-3">06 — Questions</p>
+        <h2 class="section-heading mb-5">Frequently Asked Questions</h2>
+        <p class="body-large mb-7">Quick answers about MOQ, custom drawings, samples, materials, packaging and delivery.</p>
+        <a href="/faq/" class="btn-outline">View All FAQs <Icon name="arrow" size={17} /></a>
+      </div>
+      <div class="space-y-4">
+        {/* 前 2 个直接展开答案段（GEO 规则：AI 爬虫可引用） */}
+        <article class="bg-white rounded-xl border border-[var(--color-border)] p-6">
+          <h3 class="font-bold text-[var(--color-navy)] mb-3">What is your minimum order quantity?</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">From 500 pieces per single product/design. Orders below 3,000 pieces are single-product/design only; mixed orders may be available from 3,000 pieces total, subject to compatibility and production scheduling.</p>
+        </article>
+        <article class="bg-white rounded-xl border border-[var(--color-border)] p-6">
+          <h3 class="font-bold text-[var(--color-navy)] mb-3">Can you manufacture from our drawings or samples?</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">Yes. Send your drawings, tech files, reference images or physical samples. We review structure, materials, processes and packaging before quotation and sampling, then send a design proof for your approval before tooling.</p>
+        </article>
+        {/* 后 2 个折叠 */}
+        <details class="group bg-white rounded-xl border border-[var(--color-border)] p-6">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-6 font-bold text-[var(--color-navy)]">How long does sampling and production take?<span class="text-[var(--color-wood)] text-xl group-open:rotate-45 transition-transform">+</span></summary>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)] mt-4">Sample and bulk lead times depend on complexity, material, quantity and packaging. We confirm the schedule per project after specification review and sample approval; no universal delivery period is promised.</p>
+        </details>
+        <details class="group bg-white rounded-xl border border-[var(--color-border)] p-6">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-6 font-bold text-[var(--color-navy)]">What materials and customization options are available?<span class="text-[var(--color-wood)] text-xl group-open:rotate-45 transition-transform">+</span></summary>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)] mt-4">Plywood, MDF, bamboo, solid wood, acrylic, felt and paper where suitable, with laser cutting, engraving, UV printing, finishing, assembly and custom packaging.</p>
+        </details>
+        <details class="group bg-white rounded-xl border border-[var(--color-border)] p-6">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-6 font-bold text-[var(--color-navy)]">Do you comply with US CPSIA and ASTM F963 requirements?<span class="text-[var(--color-wood)] text-xl group-open:rotate-45 transition-transform">+</span></summary>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)] mt-4">Yes. For child-facing products sold in the US, we can provide material test reports covering CPSIA (lead and phthalates) and ASTM F963 (toy safety). Test scope and reporting depend on the specific product and materials — we confirm requirements per order before sampling.</p>
+        </details>
+        <details class="group bg-white rounded-xl border border-[var(--color-border)] p-6">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-6 font-bold text-[var(--color-navy)]">Can I visit your factory?<span class="text-[var(--color-wood)] text-xl group-open:rotate-45 transition-transform">+</span></summary>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)] mt-4">Yes. Our Caoxian factory is about 2.5 hours by car from Qingdao port. We welcome buyer visits by appointment — and we also offer live video factory tours for buyers who cannot travel. Please contact us in advance to arrange a visit or video call.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA — 07 GET A QUOTE -->
+  <section class="relative py-20 lg:py-24 bg-[#e8f0e9] overflow-hidden">
+    <div class="site-container grid lg:grid-cols-[1.4fr_1fr] gap-12 items-center">
+      <div>
+        <p class="eyebrow mb-4">07 — Get a Quote</p>
+        <h2 class="section-heading mb-5">Have a Design or Product Idea?</h2>
+        <p class="body-large max-w-2xl mb-7">Send your drawings, reference photos, target quantity and destination. Replies come from the factory, usually within 1–2 business days.</p>
+        <ul class="space-y-2.5 mb-8 text-sm leading-relaxed text-[var(--color-navy)]">
+          <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">1</span> Design proof or sample recommendation based on your drawing or reference photo</li>
+          <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">2</span> FOB Qingdao price and production lead time per quantity tier</li>
+          <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">3</span> Sample plan — what we make first, how it is shipped, and approval steps</li>
+          <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">4</span> Free consultation — no obligation, factory-direct pricing</li>
+        </ul>
+        <div class="flex flex-wrap gap-4">
+          <a href="/contact/" class="btn-primary">Request a Wholesale Quote <Icon name="arrow" size={18} /></a>
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold text-white" style="background-color:#25D366;" onmouseover="this.style.backgroundColor='#1ebe5d'" onmouseout="this.style.backgroundColor='#25D366'">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+            WhatsApp
+          </a>
+        </div>
+        <p class="text-sm text-[var(--color-muted)] mt-4">Phone: {site.phone} · Email: <a href={`mailto:${site.email}`} class="text-[var(--color-wood)] font-semibold">{site.email}</a></p>
+      </div>
+      <div class="relative hidden lg:block">
+        <img src="/images/factory/container-loading-cosco.webp" alt="COSCO shipping container being loaded at the Luyi export yard in Caoxian, Shandong" width="800" height="600" class="w-full aspect-[4/3] object-cover rounded-xl shadow-xl" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
+
+</BaseLayout>
+
+<style>
+  /* Logo marquee 自动滚动 */
+  @keyframes logo-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-33.333%); }
+  }
+  .logo-marquee-track {
+    animation: logo-scroll 30s linear infinite;
+    width: max-content;
+    display: inline-block;
+  }
+  .logo-marquee:hover .logo-marquee-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-marquee-track { animation: none; }
+  }
+</style>

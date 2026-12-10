@@ -1,0 +1,49 @@
+# robots.txt — Luyi Crafts (woodcraftsfactory.com)
+# AI 搜索爬虫全部放行（带引用与询盘），挡 Common Crawl（只训练不引流）
+
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+Disallow: /admin/
+Disallow: /wp-admin/
+
+# Google / Bing 通用
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI 搜索与爬虫（放行以获得引用和询盘流量）
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# 只训练不引流的爬虫，挡掉
+User-agent: CCBot
+Disallow: /
+
+User-agent: CommonCrawl
+Disallow: /
+
+Sitemap: https://www.woodcraftsfactory.com/sitemap-index.xml

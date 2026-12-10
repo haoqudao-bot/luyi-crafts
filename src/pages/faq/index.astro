@@ -1,0 +1,231 @@
+﻿---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import Icon from '../../components/Icon.astro';
+
+const sections = [
+  {
+    id: 'factory-payment',
+    category: 'Factory & Payment',
+    questions: [
+      { q: 'Are you a factory or a trading company?', a: 'Luyi is a factory — Caoxian Luyi Wood Industry Co., Ltd. We own 200,000 square meters of production facilities in Caoxian, Shandong Province, China. Caoxian is one of China’s well-known wood-processing clusters. No trading-company markup sits between your order and the workshop.' },
+      { q: 'Where is your factory located? Which port do you ship from?', a: 'Our factory is in Caoxian, Heze, Shandong, China. We ship FOB from Qingdao Port (Huangdao), roughly a four-hour road trip from the factory via the Jinan–Qingdao expressway. We also support CIF and DDP terms depending on your destination.' },
+      { q: 'What payment terms do you accept?', a: 'Standard terms are 30% deposit by T/T before production, balance against copy of B/L before container release. For orders above US$20,000, L/C at sight is acceptable. Escrow through Alibaba Trade Assurance is also available for first orders — this protects both sides until production, inspection and shipment are confirmed.' },
+      { q: 'Can I visit the factory or get a video tour?', a: 'Yes. The factory is about 2.5 hours by road from Qingdao Liuting airport. Visits are welcome by appointment — we can arrange airport pickup and a full walkthrough of production, QC and packing. If you cannot travel, we provide live video factory tours and send photos/videos from every stage of your order.' },
+    ],
+  },
+  {
+    id: 'order-moq',
+    category: 'Order & MOQ',
+    questions: [
+      { q: 'What is your minimum order quantity?', a: 'The starting minimum is 500 pieces per single product/design. Orders below 3,000 pieces are single-product/design only and cannot mix designs. For 3,000 pieces or more, different eligible designs and categories may be combined subject to product compatibility, packaging and production scheduling. Wedding, event and small decorative ranges may start at 200 pieces per design depending on construction complexity.' },
+      { q: 'Can I mix different products in one order?', a: 'Yes, mixed orders may be reviewed from 3,000 pieces total. Send the product list with quantity per design, color, logo and packaging version. The final per-design quantities and mixing eligibility are confirmed during quotation. More details in our mixed-order guide.' },
+      { q: 'What is the typical order process?', a: '1) Send specifications or reference images. 2) We review feasibility and quotation inputs. 3) Confirm sample terms and develop the sample. 4) Approve the production reference. 5) Confirm bulk schedule and inspection. 6) Produce, inspect, pack and arrange shipment. Timing for each stage is project-specific.' },
+    ],
+  },
+  {
+    id: 'customization-oem',
+    category: 'Customization & OEM',
+    questions: [
+      { q: 'Can you work with our custom drawings?', a: 'Yes. Send PDF, AI, EPS, DXF or other available files with dimensions and material notes. If you only have a concept or reference sample, we can discuss co-development and clarify what production information is missing.' },
+      { q: 'What customization options are available?', a: 'Custom shapes and sizes, laser cutting, engraving, UV color printing, selected painting and finishing, layered assembly, logo treatments, hangtags, labels and retail packaging. Options depend on material, artwork, structure and order quantity. See our laser cutting & engraving page for technical details.' },
+      { q: 'Do you offer private label services?', a: 'Yes. Your logo, brand artwork, hangtags, labels, barcode and packaging can be applied to eligible designs. Each version should be listed separately because artwork and packing changes may affect setup and unit cost.' },
+      { q: 'Can I get exclusive rights to a design?', a: 'Exclusivity, confidentiality and intellectual-property ownership should be agreed before development. We sign an NDA with every custom project, list your design under a project ID and PO number, and clarify tooling ownership in the quotation. Customers remain responsible for confirming they have the right to use supplied artwork.' },
+    ],
+  },
+  {
+    id: 'samples',
+    category: 'Samples',
+    questions: [
+      { q: 'Can I get samples before placing a bulk order?', a: 'Custom orders normally include a sample-approval stage before bulk production. Sample cost, lead time, freight and revision limits are quoted per project. Typical sample cost is US$30–80 per design and shipping by DHL/FedEx is US$25–40 — sample fee is refundable against a confirmed bulk order.' },
+      { q: 'How long does sampling take?', a: 'Usually 7–15 working days depending on complexity. Laser-cut simple shapes can be sampled in 3–5 days; 3D layered pieces with painting may take 15 days or more.' },
+    ],
+  },
+  {
+    id: 'materials-production',
+    category: 'Materials & Production',
+    questions: [
+      { q: 'What materials do you work with?', a: 'Plywood, MDF, bamboo, solid wood, acrylic, felt and paper can be considered depending on the product. Actual thickness, grade, finish and documentation are confirmed per order. FSC-certified plywood is available on request.' },
+      { q: 'What production processes do you use?', a: 'Possible processes include laser cutting and engraving, UV printing, selected painting and finishing, sanding, assembly and packing. The actual route and any outsourced specialized process are confirmed for the specific product rather than assumed.' },
+      { q: 'Can you produce 3D layered products?', a: 'Yes. Multi-layer scenes, maps, ornaments and display pieces can be developed where the layer files, alignment, thickness and assembly method are clear. A physical sample is important for checking fine details, fit and stability.' },
+    ],
+  },
+  {
+    id: 'packaging-delivery',
+    category: 'Packaging & Delivery',
+    questions: [
+      { q: 'What packaging options are available?', a: 'Options can include bulk packs, OPP or protective bags, hangtags, sleeve cards, inner boxes, custom color boxes, inserts, labels, barcodes and export cartons. Packaging is quoted against the product size, surface protection requirements and retail presentation.' },
+      { q: 'What is the production lead time?', a: 'Bulk production typically takes 30–45 days after sample approval and deposit. Seasonal ranges such as Christmas decorations may compress to 25–35 days when the artwork is approved early. Lead time depends on quantity, material, finishing, assembly, packaging and seasonal capacity. The sales team confirms the schedule after design review and sample approval.' },
+      { q: 'Do you ship by sea or air?', a: 'Bulk orders are commonly planned by sea freight (FOB Qingdao), while samples or urgent smaller shipments may use air or courier. Incoterms, destination port, freight responsibility and required export documents are agreed in the quotation. Production lead time and transit time are separate.' },
+    ],
+  },
+  {
+    id: 'quality-compliance',
+    category: 'Quality & Compliance',
+    questions: [
+      { q: 'How do you handle quality control?', a: 'Quality checks can cover material and specification review, dimensions, cut and print quality, color, assembly, quantity, labels, packaging and carton marks. Final AQL 2.5 inspection is standard, and third-party inspection by SGS, Bureau Veritas or Intertek is supported on request.' },
+      { q: 'What certifications does the company reference?', a: 'Published company references include ISO 9001, ISO 14001, ISO 45001, ISO 50001, BSCI, FSC, SEDEX and SCAN. We are the first ISO 9001 certified factory in Caoxian. Certificate validity, legal entity, site and scope must be verified for the exact order. A company audit is not the same as a product safety certificate.' },
+      { q: 'Are your products tested to EN71, ASTM F963 or food-contact rules?', a: 'Testing depends on the product, intended user, destination and sales channel. General wooden decorations are not automatically certified as children’s toys, food-contact items or outdoor products. Tell us the classification and destination market so applicable material and test requirements can be reviewed and quoted.' },
+    ],
+  },
+];
+
+const flatFaqs = sections.flatMap((section) => section.questions);
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: flatFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="Wooden Crafts Manufacturer FAQ: MOQ, Samples, OEM & Shipping"
+  description="Luyi is a wooden crafts factory in Caoxian, Shandong, China. Answers on MOQ, mixed orders, OEM/private label, samples, payment terms, FOB Qingdao and certifications."
+  schema={faqSchema}
+>
+  <InnerHero eyebrow="Help center" title="Frequently Asked Questions" description="Straightforward answers about ordering, customization, samples, materials, packaging, payment, shipping and quality. Project-specific terms are confirmed in the quotation and order documents." crumbs={[{ label: 'FAQ' }]}>
+    <div class="mt-7 flex flex-wrap gap-4"><a href="/contact/" class="btn-primary">Ask a Specific Question <Icon name="arrow" size={17} /></a><a href="/resources/moq-and-mixed-orders-guide/" class="btn-outline">Mixed-Order Rules</a></div>
+  </InnerHero>
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container">
+      {/* Mobile: collapsible category dropdown (hidden on lg+) */}
+      <div class="lg:hidden mb-8" id="faq-mobile-nav">
+        <button
+          type="button"
+          id="faq-mobile-toggle"
+          class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--color-wood)]/30 bg-white text-sm font-bold text-[var(--color-navy)]"
+        >
+          <span class="flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-wood)">
+              <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/>
+            </svg>
+            Browse by category
+          </span>
+          <span class="text-[var(--color-wood)] transition-transform" id="faq-mobile-arrow">▾</span>
+        </button>
+        <nav
+          id="faq-mobile-menu"
+          class="hidden mt-2 p-2 rounded-xl bg-white border border-[var(--color-wood)]/20 space-y-1"
+        >
+          {sections.map((section, i) => (
+            <a
+              href={`#${section.id}`}
+              data-nav={section.id}
+              class="faq-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-[var(--color-navy)] hover:bg-[#e8f0e9] transition-colors"
+            >
+              <span class="text-xs text-[var(--color-wood)] font-bold">{String(i + 1).padStart(2, '0')}</span>
+              {section.category}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="lg:grid lg:grid-cols-[240px_1fr] lg:gap-12">
+        {/* PC: sticky left sidebar (hidden on mobile) */}
+        <aside class="hidden lg:block">
+          <div class="sticky top-24">
+            <p class="text-xs font-bold tracking-widest uppercase text-[var(--color-muted)] mb-4">Categories</p>
+            <nav class="space-y-1 border-l-2 border-[#e8f0e9]" id="faq-side-nav">
+              {sections.map((section, i) => (
+                <a
+                  href={`#${section.id}`}
+                  data-nav={section.id}
+                  class="faq-nav-item block pl-4 py-2.5 text-sm text-[var(--color-muted)] hover:text-[var(--color-wood)] transition-colors border-l-2 border-transparent -ml-0.5"
+                >
+                  <span class="text-xs text-[var(--color-wood)] font-bold mr-2">{String(i + 1).padStart(2, '0')}</span>
+                  {section.category}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </aside>
+
+        {/* Content */}
+        <div class="max-w-3xl">
+          {sections.map((section, sectionIndex) => (
+            <div
+              id={section.id}
+              data-section={section.id}
+              class={sectionIndex > 0 ? 'mt-12 scroll-mt-24' : 'scroll-mt-24'}
+            >
+              <h2 class="text-xl font-extrabold text-[var(--color-navy)] mb-5 flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-[#e8f0e9] text-xs flex items-center justify-center text-[var(--color-wood)]">{sectionIndex + 1}</span>{section.category}</h2>
+              <div class="space-y-3">
+                {section.questions.map((item) => (
+                  <details class="group soft-card p-6">
+                    <summary class="cursor-pointer list-none flex items-start justify-between gap-6 font-bold text-[var(--color-navy)]">
+                      <span>{item.q}</span><span class="text-[var(--color-wood)] text-xl group-open:rotate-45 transition-transform shrink-0">+</span>
+                    </summary>
+                    <p class="text-sm leading-relaxed text-[var(--color-muted)] mt-4">{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div class="mt-12 p-6 bg-[#e8f0e9] rounded-xl border-l-4 border-[var(--color-wood)]">
+            <p class="text-sm leading-relaxed text-[var(--color-muted)]"><strong class="text-[var(--color-navy)]">Need an exact answer for your project?</strong> Send the product, quantity, destination and required date. General FAQ answers do not replace the confirmed quotation, sample specification or sales contract.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .faq-nav-item.is-active {
+      color: var(--color-wood) !important;
+      border-left-color: var(--color-wood) !important;
+      background: #e8f0e9 !important;
+    }
+    #faq-mobile-menu .faq-nav-item.is-active {
+      background: #e8f0e9 !important;
+      color: var(--color-wood) !important;
+      font-weight: 800;
+    }
+    #faq-mobile-arrow.is-open {
+      transform: rotate(180deg);
+    }
+  </style>
+
+  <script>
+    const items = document.querySelectorAll<HTMLElement>('.faq-nav-item');
+    const sections = document.querySelectorAll<HTMLElement>('[data-section]');
+    const setActive = (id: string) => {
+      items.forEach((el) => {
+        const match = el.getAttribute('data-nav') === id;
+        el.classList.toggle('is-active', match);
+      });
+    };
+    const onScroll = () => {
+      const offset = window.scrollY + 160;
+      let current = sections[0]?.getAttribute('data-section') ?? '';
+      sections.forEach((s) => {
+        if (s.offsetTop <= offset) current = s.getAttribute('data-section') || current;
+      });
+      if (current) setActive(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile dropdown toggle
+    const toggle = document.getElementById('faq-mobile-toggle');
+    const menu = document.getElementById('faq-mobile-menu');
+    const arrow = document.getElementById('faq-mobile-arrow');
+    toggle?.addEventListener('click', () => {
+      const isHidden = menu?.classList.toggle('hidden');
+      arrow?.classList.toggle('is-open', !isHidden);
+    });
+    // Close menu after clicking a category
+    menu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu?.classList.add('hidden');
+        arrow?.classList.remove('is-open');
+      });
+    });
+  </script>
+
+  <PageCta title="Still Have a Question?" description="Tell us what you are developing and which details are unclear. Our sales team will respond with the information needed for feasibility and quotation." primary="Contact Our Team" />
+</BaseLayout>

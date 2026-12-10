@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import FaqList from '../../components/FaqList.astro';
+import Icon from '../../components/Icon.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const faqs = [
+  {
+    q: 'What is the difference between laser cutting and engraving?',
+    a: 'Laser cutting passes through the material to create the outer shape or internal cut-outs. Laser engraving removes or marks the surface to create text, lines, patterns or tonal contrast. Many products use both processes — for example, a Christmas ornament gets cut to shape, then engraved with a name or date.'
+  },
+  {
+    q: 'How fine can the cut-out details be?',
+    a: 'As a general guide, the minimum bridge width is about 1.5–2mm on 3mm plywood. Internal corners cannot be sharper than the laser beam radius. Very thin connections may burn, break or distort during cutting. We review your vector file and recommend practical adjustments before sampling.'
+  },
+  {
+    q: 'Can laser-cut wood be used outdoors?',
+    a: 'Cut wood itself is not automatically weatherproof. Outdoor use usually requires suitable material, sealing, paint or protective coating, plus consideration of moisture and direct sunlight. The intended use must be stated during quotation so we can recommend the right finish.'
+  },
+  {
+    q: 'Do you provide design file cleanup?',
+    a: 'Basic feasibility feedback is part of quotation review. Redrawing complex artwork, converting low-resolution logos or rebuilding production-ready vectors may require design support and can be quoted separately. Send us whatever you have — AI, PDF, JPG, even a hand sketch — and we tell you what we can work with.'
+  }
+];
+
+const capabilities = [
+  { title: 'Cutting', text: 'Outer silhouettes, internal openings, slots and interlocking structures. Clean edges with minimal burn marks on prepared plywood and MDF.' },
+  { title: 'Engraving', text: 'Logos, wording, decorative lines and surface patterns with permanent tonal contrast on wood. Fine text down to 2–3mm height is achievable on suitable materials.' },
+  { title: 'Layered assembly', text: 'Multiple cut layers aligned to create depth, shadows and 3D decorative scenes — village pieces, layered signs and dimensional ornaments.' },
+];
+
+const specs = [
+  ['Standard cutting area', 'Up to 1200 × 2400 mm per sheet'],
+  ['Typical cutting thickness', 'Plywood up to 6 mm · Solid wood up to 8 mm'],
+  ['Typical engraving depth', '0.1–0.5mm depending on material and power setting'],
+  ['Larger or thicker pieces', 'May require jointing, outsourcing or custom tooling — quoted per project'],
+];
+
+const checks = [
+  'Vector cut paths and correct line colors/layers',
+  'Material type and finished thickness',
+  'Minimum bridges and fragile internal details',
+  'Engraving area, font size and image resolution',
+  'Slot tolerances for assembly',
+  'Burn marks, edge finishing and coating requirements',
+];
+
+// FAQPage JSON-LD for Google rich snippets + AI citation
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+};
+
+// Service JSON-LD — marks this page as a laser cutting & engraving service
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Laser Cutting and Engraving for Wooden Crafts",
+  "provider": {
+    "@type": "Organization",
+    "name": "Caoxian Luyi Wood Industry Co., Ltd.",
+    "alternateName": "Luyi Crafts",
+    "foundingDate": "1988",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No. 001 Qinghe Middle Road",
+      "addressLocality": "Caoxian County",
+      "addressRegion": "Heze, Shandong",
+      "addressCountry": "CN"
+    },
+    "areaServed": "Worldwide",
+    "knowsAbout": ["Laser cutting plywood", "Laser engraving wood", "Layered wooden assembly", "Custom cut-out shapes", "Wooden ornaments manufacturing"]
+  },
+  "description": "Precision laser cutting up to 1200×2400mm sheet. Plywood up to 6mm, solid wood up to 8mm. Minimum bridge width 1.5–2mm. Feasibility review within 2–3 business days.",
+  "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Wholesale buyers, importers, retail brands and promotional product companies"
+  }
+};
+---
+
+<BaseLayout title="Laser Cutting & Engraving for Wooden Crafts Wholesale" description="Precision laser cutting and engraving for wooden ornaments, signs, layered crafts and custom logos. File review, material thickness checks, sampling and production.">
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+
+  <InnerHero eyebrow="Custom manufacturing" title="Laser Cutting & Engraving for Wooden Crafts" description="Precise shapes, fine cut-outs and permanent surface details for seasonal decorations, signs, gifts and layered wooden products." crumbs={[{ label: 'Custom Manufacturing', href: '/custom-manufacturing/' }, { label: 'Laser Cutting & Engraving' }]}>
+    <div class="mt-7">
+      <a href="/contact/" class="btn-primary">Send Your Drawing for Review <Icon name="arrow" size={17} /></a>
+    </div>
+  </InnerHero>
+
+  <!-- CAPABILITIES -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container">
+      <div class="grid md:grid-cols-3 gap-6">
+        {capabilities.map((cap) => (
+          <article class="soft-card p-7">
+            <h2 class="text-xl font-bold text-[var(--color-navy)] mb-3">{cap.title}</h2>
+            <p class="text-sm leading-relaxed text-[var(--color-muted)]">{cap.text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {specs.map(([title, text]) => (
+          <div class="soft-card p-5">
+            <h3 class="font-bold text-[var(--color-navy)] text-sm mb-1">{title}</h3>
+            <p class="text-xs leading-relaxed text-[var(--color-muted)]">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN FOR PRODUCTION -->
+  <section class="py-16 lg:py-20 bg-[var(--color-cream)]">
+    <div class="site-container grid lg:grid-cols-2 gap-12">
+      <div>
+        <p class="eyebrow mb-3">Design for production</p>
+        <h2 class="section-heading !text-3xl mb-5">Details We Check Before Cutting</h2>
+        <ul class="space-y-4 text-sm text-[var(--color-muted)]">
+          {checks.map((item) => (
+            <li class="flex gap-3">
+              <Icon name="check" size={17} class="text-[var(--color-wood)] shrink-0 mt-0.5" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <img src="/images/factory/workshop-production-line.webp" alt="CNC laser cutting and engraving production line at Luyi Crafts Caoxian factory" class="w-full h-56 object-cover rounded-2xl mb-4" loading="lazy" width="800" height="400" />
+        <div class="soft-card p-8">
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mb-4">Send Us Whatever You Have</h3>
+        <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-4">You don't need production-ready vector files to start. We accept AI, PDF, JPG, reference photos or even hand sketches. Our team reviews the artwork, recommends practical adjustments and tells you whether the project is feasible before any tooling cost.</p>
+        <p class="text-sm leading-relaxed text-[var(--color-muted)]">If your design needs redrawing or file conversion, we quote that separately as design support work. Most feasibility reviews take 2–3 business days.</p>
+        <a href="/contact/" class="btn-outline mt-6">Send Your File for Review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <RelatedLinks links={[
+    { title: 'Materials Comparison', href: '/custom-manufacturing/#materials', text: 'Compare plywood, MDF, bamboo and solid wood for laser-cut crafts.' },
+    { title: 'Logo & Printing Methods', href: '/custom-manufacturing/', text: 'Compare engraving with color printing and cut-through lettering.' },
+    { title: 'Laser vs UV Buyer Guide', href: '/resources/laser-engraving-vs-uv-printing/', text: 'Review artwork, durability and sampling considerations.' },
+  ]} />
+
+  <FaqList items={faqs} />
+
+  <PageCta title="Have a Laser-Cut Product in Mind?" description="Send a vector file or clear reference image with dimensions and material preferences. We will review cut feasibility and sample options." primary="Review My Drawing" />
+
+</BaseLayout>

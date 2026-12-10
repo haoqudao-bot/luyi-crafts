@@ -1,0 +1,72 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image?: string;
+  theme?: 'light' | 'dark';
+  compact?: boolean;
+  crumbs?: { label: string; href?: string }[];
+}
+const { eyebrow, title, description, image, theme = 'light', compact = false, crumbs = [] } = Astro.props;
+const dark = theme === 'dark';
+const siteUrl = Astro.site ?? 'https://www.woodcraftsfactory.com';
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', siteUrl).href },
+    ...crumbs.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 2,
+      name: item.label,
+      ...(item.href ? { item: new URL(item.href, siteUrl).href } : {}),
+    })),
+  ],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+{dark && (
+  <style>
+    section.dark-hero .btn-outline {
+      border-color: rgb(255 255 255 / 40%);
+      color: #fff;
+    }
+    section.dark-hero .btn-outline:hover {
+      border-color: #fff;
+      background: rgb(255 255 255 / 10%);
+    }
+  </style>
+)}
+
+<section class={`relative overflow-hidden ${dark ? 'dark-hero bg-[var(--color-navy)] text-white' : 'bg-[#e9f0e9] text-[var(--color-navy)]'}`}>
+  {image && (
+    <>
+      <img src={image} alt="" width="1600" height="900" class="absolute inset-0 w-full h-full object-cover object-top" loading="eager" />
+      {dark
+        ? <div class="absolute inset-0 bg-gradient-to-r from-[var(--color-navy)] via-[var(--color-navy)]/85 to-[var(--color-navy)]/30"></div>
+        : <div class="absolute inset-0 bg-gradient-to-r from-[#e9f0e9] via-[#e9f0e9]/85 to-[#e9f0e9]/30"></div>
+      }
+    </>
+  )}
+  <div class={`site-container relative ${compact ? 'py-8 lg:py-10' : 'py-14 lg:py-20'}`}>
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class={`flex flex-wrap items-center gap-2 text-xs mb-6 ${dark ? 'text-white/55' : 'text-[var(--color-muted)]'}`}>
+        <a href="/" class="hover:text-[var(--color-wood)]">Home</a>
+        {crumbs.map((item) => (
+          <span class="flex items-center gap-2">
+            <span>/</span>
+            {item.href ? <a href={item.href} class="hover:text-[var(--color-wood)]">{item.label}</a> : <span aria-current="page">{item.label}</span>}
+          </span>
+        ))}
+      </nav>
+    )}
+    <div class="max-w-4xl">
+      <p class={`eyebrow mb-4 ${dark ? '!text-[#a9cfb7]' : ''}`}>{eyebrow}</p>
+      <h1 class={`${compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl lg:text-[3.4rem]'} font-extrabold leading-[1.12] mb-5 ${dark ? 'text-white' : 'text-[var(--color-navy)]'}`}>{title}</h1>
+      <p class={`text-base lg:text-lg leading-relaxed max-w-3xl ${compact ? 'text-sm lg:text-base' : ''} ${dark ? 'text-white/70' : 'text-[var(--color-muted)]'}`}>{description}</p>
+      <slot />
+    </div>
+  </div>
+</section>

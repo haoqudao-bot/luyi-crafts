@@ -1,0 +1,104 @@
+---
+import CategoryPage from '../../components/CategoryPage.astro';
+
+// 33 个白胚形状（从鲁艺画册实拍裁剪，全部为成品页未出现的通用形状）
+const blanks = [
+  // 动物剪影
+  { title: 'Rocking Horse Cutout (Unpainted)', image: '/images/craft-blanks/rocking-horse-cutout.webp' },
+  { title: 'Elephant Cutout (Unpainted)', image: '/images/craft-blanks/elephant-cutout.webp' },
+  { title: 'Sitting Cat Cutout (Unpainted)', image: '/images/craft-blanks/sitting-cat-cutout.webp' },
+  { title: 'Bunny Cutout (Unpainted)', image: '/images/craft-blanks/bunny-cutout.webp' },
+  { title: 'Dinosaur Cutout (Unpainted)', image: '/images/craft-blanks/dinosaur-cutout.webp' },
+  { title: 'T-Rex Cutout (Unpainted)', image: '/images/craft-blanks/trex-cutout.webp' },
+  { title: 'Stegosaurus Cutout (Unpainted)', image: '/images/craft-blanks/stegosaurus-cutout.webp' },
+  { title: 'Turtle Cutout (Unpainted)', image: '/images/craft-blanks/turtle-cutout.webp' },
+  { title: 'Owl Cutout (Unpainted)', image: '/images/craft-blanks/owl-cutout.webp' },
+  { title: 'Butterfly Cutout (Unpainted)', image: '/images/craft-blanks/butterfly-cutout.webp' },
+  { title: 'Unicorn Cutout (Unpainted)', image: '/images/craft-blanks/unicorn-cutout.webp' },
+  // 木圆片/形状片
+  { title: 'Cloud Wood Shape', image: '/images/craft-blanks/cloud-wood-shape.webp' },
+  { title: 'Cloud Cutout', image: '/images/craft-blanks/cloud-cutout.webp' },
+  { title: 'Mountain Wood Shape', image: '/images/craft-blanks/mountain-wood-shape.webp' },
+  { title: 'Unfinished Round Plaque', image: '/images/craft-blanks/unfinished-round-plaque.webp' },
+  { title: 'Clover Wood Shape', image: '/images/craft-blanks/clover-wood-shape.webp' },
+  { title: 'Handprint Wood Shape', image: '/images/craft-blanks/handprint-wood-shape.webp' },
+  // 通用季节形状
+  { title: '3D Star Cutout', image: '/images/craft-blanks/3d-star-cutout.webp' },
+  { title: '3D Heart Cutout', image: '/images/craft-blanks/3d-heart-cutout.webp' },
+  { title: 'Plain Star Cutout', image: '/images/craft-blanks/plain-star-cutout.webp' },
+  { title: 'Mini Star Set', image: '/images/craft-blanks/mini-star-set.webp' },
+  { title: 'Reindeer Head Cutout', image: '/images/craft-blanks/reindeer-head-cutout.webp' },
+  { title: 'Layered Round Plaque', image: '/images/craft-blanks/layered-round-plaque.webp' },
+  { title: 'Layered Star Plaque', image: '/images/craft-blanks/layered-star-plaque.webp' },
+  // 字母/词句块
+  { title: '"Sweet" Wooden Word Sign', image: '/images/craft-blanks/sweet-wooden-word-sign.webp' },
+  { title: '"Merci" Wooden Word Sign', image: '/images/craft-blanks/merci-wooden-word-sign.webp' },
+  { title: '"Home" Wooden Word Sign', image: '/images/craft-blanks/home-wooden-word-sign.webp' },
+  { title: '"HELLO" Wooden Word Sign', image: '/images/craft-blanks/hello-wooden-word-sign.webp' },
+  { title: '"Love" Wooden Word Sign', image: '/images/craft-blanks/love-wooden-word-sign.webp' },
+  { title: '"Welcome" Wooden Word Sign', image: '/images/craft-blanks/welcome-wooden-word-sign.webp' },
+  { title: 'Capital Letter "L"', image: '/images/craft-blanks/capital-letter-l.webp' },
+  { title: 'Capital Letter "Z"', image: '/images/craft-blanks/capital-letter-z.webp' },
+  { title: 'Unfinished Christmas Tree Cutout', image: '/images/craft-blanks/unfinished-xmas-tree-window.webp' },
+];
+
+const faqs = [
+  { q: 'Where can I buy unfinished wooden cutouts in bulk?', a: 'Luyi Crafts is a Caoxian, China wooden decoration factory. We supply laser-cut plywood and MDF shapes in unpainted form, MOQ 500 pieces per shape. Send us your shape list or artwork and we quote within 1–2 working days. Samples ship within about 7 days of artwork approval.' },
+  { q: 'Do you also supply the blanks for your finished Christmas, Easter and Halloween shapes?', a: 'Yes. Every finished shape you see in our Christmas, Easter, Halloween, wall-art and tabletop ranges can be supplied as an unpainted blank. If you want the blank version of a specific finished item, tell us the product name or send a reference — it is the same laser-cut wooden part, just delivered before painting. MOQ and lead time are the same as for finished items.' },
+  { q: 'What is the MOQ for blank wooden shapes?', a: '500 pieces per single shape/design. Orders below 3,000 pieces are for one shape only. Mixed shapes from our existing catalog can be combined for orders of 3,000 pieces or more, subject to compatibility and production scheduling.' },
+  { q: 'Can you cut custom shapes from my own artwork?', a: 'Yes. Send vector artwork (AI, EPS, PDF or DXF) or a dimensioned drawing. We quote tooling and unit price after reviewing fine cut-out detail and material thickness. Custom shape tooling is quoted separately; existing catalog shapes need no tooling charge.' },
+  { q: 'Do you pre-drill holes or bundle paint packs?', a: 'We can pre-drill hanging holes, add hanging ribbon, or bundle shapes with paint packs (6 colors + brush) on request. These are add-on options quoted per order.' },
+  { q: 'What materials and thicknesses are available?', a: 'Standard is 3mm–6mm plywood or MDF. Other thicknesses and solid wood options are available for specific shapes. Tell us the end use (craft, school, paint-your-own workshop) so we recommend the right material.' },
+];
+
+const related = [
+  { title: 'Christmas Ornaments', text: 'Finished painted Christmas ranges — the same shapes are available as blanks.', href: '/wooden-christmas-ornaments/' },
+  { title: 'Easter & Spring Decorations', text: 'Finished Easter and spring shapes — bunny, egg and spring cutouts also available unpainted.', href: '/wooden-easter-decorations/' },
+  { title: 'Custom Design Service', text: 'Send your own artwork — we turn it into a finished piece or an unpainted blank.', href: '/custom-manufacturing/' },
+];
+---
+<CategoryPage
+  title="Unfinished Wooden Craft Blanks Wholesale | Luyi Crafts"
+  description="Bulk unfinished wooden cutouts, animal shapes, letters and blanks for craft studios and schools. MOQ 500 pcs per shape; custom shapes from your artwork."
+  eyebrow="Products · Craft Blanks"
+  h1="Unfinished Wooden Craft Blanks — Laser-Cut Shapes in Bulk"
+  intro="We supply laser-cut plywood and MDF shapes delivered unpainted, for craft supply wholesalers, school art programs, paint-your-own workshop retailers and event buyers. The range includes animal silhouettes, plain rounds and squares, unfinished letters and word signs, and generic seasonal shapes. Every finished shape in our Christmas, Easter, Halloween, wall-art and tabletop ranges can also be supplied as an unpainted blank — it is the same laser-cut wooden part, just delivered before painting."
+  image="/images/craft-blanks/dinosaur-cutout.webp"
+  crumb="Wooden Craft Blanks"
+  productsTitle="Unfinished Shape Examples"
+  products={blanks}
+  heroTags={[
+    'Same laser-cut workshop as our finished decorations',
+    'Unpainted shapes for craft studios, schools and DIY events',
+    'MOQ 500 pcs per shape; custom shapes from your artwork',
+  ]}
+  overviewTitle="What We Supply as Unpainted Wooden Blanks"
+  disclaimerIntro="The images show laser-cut shapes from our product catalog, photographed in unfinished form. They are examples of cut-out style and material, not ready-to-ship stock."
+  factoryStory="Luyi Crafts has been laser-cutting wooden decorations at our Caoxian factory since 1988. Craft-blank buyers often order the same shapes our decoration customers buy finished — many run paint-your-own workshops or supply craft stores. Sample approval within about 7 days, bulk production 25–35 days after sign-off."
+  orderPlanningIntro="Use these shapes as a starting point for your blank order. Final dimensions, material thickness, pre-drilled holes, paint-pack bundling and lead time depend on the approved shape list."
+  highlights={[
+    'Plywood or MDF, 3mm–6mm standard thickness',
+    'Animal silhouettes, rounds, squares, letters and word signs',
+    'Every finished decoration shape available as a blank',
+    'Pre-drilled hanging holes and bundled paint packs on request',
+    'Custom shapes from your vector artwork — tooling quoted separately',
+    'MOQ 500 pcs per shape',
+  ]}
+  specColumns={['Catalog blanks (existing shapes)', 'Custom shapes (your artwork)']}
+  specRows={[
+    { parameter: 'MOQ', values: ['500 pcs per shape', '500 pcs per shape; tooling quoted separately'] },
+    { parameter: 'Materials', values: ['Plywood, MDF', 'Plywood, MDF, or suitable board per design'] },
+    { parameter: 'Thickness', values: ['3mm–6mm standard', 'Quoted after artwork review'] },
+    { parameter: 'Customization', values: ['Pre-drilled holes, hanging ribbon, paint-pack bundling', 'Shape, size, thickness, holes, packaging'] },
+    { parameter: 'Sample & lead time', values: ['Sample about 7 days; bulk 25–35 days', 'Sample after artwork approval; bulk quoted'] },
+  ]}
+  timeline={{ title: 'Send us your shape list, target quantity and delivery date.', text: 'We review material, thickness and cut-detail requirements together and quote within 1–2 working days.' }}
+  priceTable={[
+    { product: 'Unfinished cut-out shapes (per shape)', unitPrice: 'US$0.15 – 0.60/pc', moq: '500 pcs', note: 'Single-layer plywood/MDF cut-out, unpainted' },
+    { product: 'Pre-drilled hanging holes', unitPrice: '+US$0.02/pc', moq: '500 pcs', note: 'Hole position specified per shape' },
+    { product: 'Bundled paint pack (6 colors + brush)', unitPrice: '+US$0.35/pc', moq: '500 pcs', note: 'Shape bundled with acrylic paint pack' },
+    { product: 'Custom shape from your artwork', unitPrice: 'Quoted', moq: '500 pcs', note: 'Tooling quoted separately after artwork review' },
+  ]}
+  faqs={faqs}
+  related={related}
+/>

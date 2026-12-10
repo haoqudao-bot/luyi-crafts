@@ -1,0 +1,219 @@
+﻿---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+// Self-hosted inquiry API (Cloudflare Pages Function).
+const formAction = '/api/inquiry';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Luyi Crafts',
+  url: 'https://www.woodcraftsfactory.com/contact/',
+  about: { '@id': 'https://www.woodcraftsfactory.com/#organization' },
+};
+---
+<BaseLayout
+  title="Request a Wooden Crafts Quote — Contact the Factory"
+  description="Request a quote for custom wooden crafts, seasonal decorations or OEM projects. Send specifications, quantities and target delivery date to our sales team."
+  schema={contactSchema}
+>
+  <InnerHero eyebrow="Contact us" title="Send Your Product Requirements" description="For wholesale, OEM/ODM and custom packaging projects, include as much specification detail as possible. Our sales team will review feasibility and quotation inputs." crumbs={[{ label: 'Contact Us' }]}>
+    <div class="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-sm text-[var(--color-navy)]/80">
+      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 font-semibold hover:text-[var(--color-wood)]"><Icon name="mail" size={17} />{site.email}</a>
+      {site.phone && <a href={site.phoneHref} class="inline-flex items-center gap-2 font-semibold hover:text-[var(--color-wood)]"><Icon name="phone" size={17} />{site.phone}</a>}
+      {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-semibold hover:text-[var(--color-wood)]"><Icon name="whatsapp" size={17} />WhatsApp</a>}
+    </div>
+  </InnerHero>
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container grid lg:grid-cols-[0.72fr_1.28fr] gap-10 lg:gap-14 items-start">
+      <aside class="space-y-5">
+        <div class="soft-card p-7">
+          <h2 class="text-lg font-bold text-[var(--color-navy)] mb-5">Company &amp; Sales Office</h2>
+          <dl class="space-y-5 text-sm">
+            <div class="flex gap-3 items-start">
+              <Icon name="building" size={18} class="text-[var(--color-wood)] mt-0.5 shrink-0" />
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-[var(--color-muted)] mb-1">Legal entity</dt>
+                <dd class="font-semibold leading-relaxed text-[var(--color-charcoal)]">{site.legalName}</dd>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <Icon name="mail" size={18} class="text-[var(--color-wood)] mt-0.5 shrink-0" />
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-[var(--color-muted)] mb-1">Email</dt>
+                <dd><a href={`mailto:${site.email}`} class="text-[var(--color-wood)] font-semibold break-all">{site.email}</a></dd>
+              </div>
+            </div>
+            {site.phone && (
+              <div class="flex gap-3 items-start">
+                <Icon name="phone" size={18} class="text-[var(--color-wood)] mt-0.5 shrink-0" />
+                <div>
+                  <dt class="text-xs uppercase tracking-wider text-[var(--color-muted)] mb-1">Phone</dt>
+                  <dd><a href={site.phoneHref} class="text-[var(--color-charcoal)] hover:text-[var(--color-wood)]">{site.phone}</a></dd>
+                </div>
+              </div>
+            )}
+            {site.whatsapp && (
+              <div class="flex gap-3 items-start">
+                <Icon name="whatsapp" size={18} class="text-[var(--color-wood)] mt-0.5 shrink-0" />
+                <div>
+                  <dt class="text-xs uppercase tracking-wider text-[var(--color-muted)] mb-1">WhatsApp</dt>
+                  <dd><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="text-[var(--color-wood)] font-semibold">{site.whatsappDisplay}</a></dd>
+                </div>
+              </div>
+            )}
+            <div class="flex gap-3 items-start">
+              <Icon name="location" size={18} class="text-[var(--color-wood)] mt-0.5 shrink-0" />
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-[var(--color-muted)] mb-1">Location</dt>
+                <dd class="leading-relaxed text-[var(--color-muted)]">{site.address}</dd>
+              </div>
+            </div>
+          </dl>
+        </div>
+
+        <div class="bg-[var(--color-navy)] text-white rounded-xl p-7">
+          <h2 class="text-lg font-bold mb-4">What Happens Next</h2>
+          <ol class="space-y-4 text-sm text-white/70">
+            <li class="flex gap-3"><span class="text-[#a9cfb7] font-bold">1</span><span>We review your product, quantity, customization and destination.</span></li>
+            <li class="flex gap-3"><span class="text-[#a9cfb7] font-bold">2</span><span>We clarify missing specifications and confirm sample or quotation details.</span></li>
+            <li class="flex gap-3"><span class="text-[#a9cfb7] font-bold">3</span><span>Commercial terms, lead time and inspection requirements are agreed in writing.</span></li>
+          </ol>
+          <p class="text-xs text-white/50 mt-6">{site.responseTime}</p>
+        </div>
+
+      </aside>
+
+      <div class="soft-card p-6 sm:p-9">
+        <div class="mb-7">
+          <p class="eyebrow mb-2">RFQ form</p>
+          <h2 class="text-2xl font-bold text-[var(--color-navy)]">Send Us Your Inquiry</h2>
+          <p class="text-sm text-[var(--color-muted)] mt-2">Only your email and a short message are required. Everything else is optional — fill in what you know.</p>
+        </div>
+
+        <form id="rfq-form" class="space-y-5" action={formAction} method="POST">
+          <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="form-label">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" class="form-input" placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email" class="form-label">Email *</label>
+              <input type="email" id="email" name="email" required autocomplete="email" class="form-input" placeholder="you@company.com" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="phone" class="form-label">Phone / WhatsApp</label>
+              <input type="text" id="phone" name="phone" autocomplete="tel" class="form-input" placeholder="Country code + number" />
+            </div>
+            <div>
+              <label for="company" class="form-label">Company</label>
+              <input type="text" id="company" name="company" autocomplete="organization" class="form-input" placeholder="Your company" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="country" class="form-label">Country / city</label>
+              <input type="text" id="country" name="country" autocomplete="country-name" class="form-input" placeholder="Where are you based?" />
+            </div>
+            <div>
+              <label for="quantity" class="form-label">Quantity</label>
+              <input type="text" id="quantity" name="quantity" class="form-input" placeholder="e.g. 3,000 pcs" />
+            </div>
+          </div>
+
+          <div>
+            <label for="notes" class="form-label">Message *</label>
+            <textarea id="notes" name="message" rows="6" required class="form-input" placeholder="Tell us what you need: product type, size/material/logo, target delivery date, destination port — whatever you know."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full !min-h-[3.5rem] text-base">Send Inquiry <Icon name="arrow" size={18} /></button>
+          <p id="form-status" class="text-sm text-center text-[var(--color-muted)]" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="form-success" class="hidden text-center py-10" role="status">
+          <span class="w-14 h-14 rounded-full bg-[#e8f0e9] text-[var(--color-wood)] flex items-center justify-center mx-auto mb-5"><Icon name="check" size={28} /></span>
+          <h2 class="text-2xl font-bold text-[var(--color-navy)] mb-3">Inquiry Submitted</h2>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">Thank you. Our sales team will review your requirements and reply by email.</p>
+        </div>
+
+        <div id="form-error" class="hidden text-center py-10" role="alert">
+          <h2 class="text-2xl font-bold text-[var(--color-navy)] mb-3">Submission Did Not Complete</h2>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-5">Please try again or send your requirements directly to <a href={`mailto:${site.email}`} class="text-[var(--color-wood)] font-semibold underline">{site.email}</a>.</p>
+          <button id="form-retry" type="button" class="btn-outline">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+  .form-input {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.75rem 1rem;
+    color: var(--color-charcoal);
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--color-wood);
+    box-shadow: 0 0 0 3px rgb(139 90 43 / 12%);
+  }
+</style>
+
+<script>
+  const form = document.getElementById('rfq-form');
+
+  function showError() {
+    form?.classList.add('hidden');
+    document.getElementById('form-error')?.classList.remove('hidden');
+  }
+
+  document.getElementById('form-retry')?.addEventListener('click', () => {
+    document.getElementById('form-error')?.classList.add('hidden');
+    form?.classList.remove('hidden');
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Please wait...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error('Form submission failed');
+      form.classList.add('hidden');
+      document.getElementById('form-success')?.classList.remove('hidden');
+    } catch (error) {
+      showError();
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send Inquiry';
+    }
+  });
+</script>

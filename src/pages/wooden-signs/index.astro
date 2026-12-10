@@ -1,0 +1,90 @@
+﻿---
+import CategoryPage from '../../components/CategoryPage.astro';
+
+const products = [
+  { title: 'Clear Wedding Card Box Custom Name', image: '/images/signs-wall-art/clear-wedding-card-box-custom-name/clear-wedding-card-box-custom-name-1.webp' },
+  { title: 'Custom Luggage Tags Engraved', image: '/images/signs-wall-art/custom-luggage-tags-engraved/custom-luggage-tags-engraved-1.webp' },
+  { title: 'Dark Green Round Wedding Card Box', image: '/images/signs-wall-art/dark-green-round-wedding-card-box/dark-green-round-wedding-card-box-1.webp' },
+  { title: 'Dark Wood Heart Card Box', image: '/images/signs-wall-art/dark-wood-heart-card-box/dark-wood-heart-card-box-1.webp' },
+  { title: 'Gold Acrylic Cake Topper Custom Name', image: '/images/signs-wall-art/gold-acrylic-cake-topper-custom-name/gold-acrylic-cake-topper-custom-name-1.webp' },
+  { title: 'Her Vows Book Set Wedding', image: '/images/signs-wall-art/her-vows-book-set-wedding/her-vows-book-set-wedding-1.webp' },
+  { title: 'Her Vows Book Wooden', image: '/images/signs-wall-art/her-vows-book-wooden/her-vows-book-wooden-1.webp' },
+  { title: 'In Loving Memory Guest Book Set', image: '/images/signs-wall-art/in-loving-memory-guest-book-set/in-loving-memory-guest-book-set-1.webp' },
+  { title: 'Laser Cut Floral Wishing Well Box', image: '/images/signs-wall-art/laser-cut-floral-wishing-well-box/laser-cut-floral-wishing-well-box-1.webp' },
+  { title: 'Laser Cut Rose Guest Book', image: '/images/signs-wall-art/laser-cut-rose-guest-book/laser-cut-rose-guest-book-1.webp' },
+  { title: 'Love Arrow Wedding Guest Book', image: '/images/signs-wall-art/love-arrow-wedding-guest-book/love-arrow-wedding-guest-book-1.webp' },
+  { title: 'Mirror Mosaic Table Number 1', image: '/images/signs-wall-art/mirror-mosaic-table-number-1/mirror-mosaic-table-number-1-1.webp' },
+  { title: 'Mountain Shape Wedding Table Numbers', image: '/images/signs-wall-art/mountain-shape-wedding-table-numbers/mountain-shape-wedding-table-numbers-1.webp' },
+  { title: 'Rattan Arched Table Numbers Set', image: '/images/signs-wall-art/rattan-arched-table-numbers-set/rattan-arched-table-numbers-set-1.webp' },
+  { title: 'Rattan Arched Wedding Table Number', image: '/images/signs-wall-art/rattan-arched-wedding-table-number/rattan-arched-wedding-table-number-1.webp' },
+  { title: 'Rattan Number 15 Stand', image: '/images/signs-wall-art/rattan-number-15-stand/rattan-number-15-stand-1.webp' },
+  { title: 'Reindeer Heart Guest Book Frame', image: '/images/signs-wall-art/reindeer-heart-guest-book-frame/reindeer-heart-guest-book-frame-1.webp' },
+  { title: 'Wedding Guest Book Heart Drop Frame', image: '/images/signs-wall-art/wedding-guest-book-heart-drop-frame/wedding-guest-book-heart-drop-frame-1.webp' },
+  { title: 'Wedding Table Numbers Arched Wood', image: '/images/signs-wall-art/wedding-table-numbers-arched-wood/wedding-table-numbers-arched-wood-1.webp' },
+  { title: 'Wedding Table Numbers Rustic Wood', image: '/images/signs-wall-art/wedding-table-numbers-rustic-wood/wedding-table-numbers-rustic-wood-1.webp' },
+];
+
+const faqs = [
+  { q: 'Can you produce signs with our custom wording or fonts?', a: 'Yes, provided the artwork is supplied in an approved vector format or can be accurately reproduced. We review font sizes, stroke widths, cut-out areas and engraving detail. You retain responsibility for confirming that the wording, fonts and artwork are authorized for your market.' },
+  { q: 'Can signs be used outdoors?', a: 'A standard painted or printed wooden sign is not automatically weatherproof. If the sign is for exterior doors, gardens or permanent outdoor use, specify exposure conditions so material, adhesive, coating and hardware can be reviewed and sampled.' },
+  { q: 'Do you supply hanging hardware or display stands?', a: 'Hardware, hanging loops, slots, bases and display structures can be included when confirmed during quotation. The required hardware depends on size, weight, wall type and retail packing; it should be tested with the finished product.' },
+  { q: 'What is the MOQ for custom signs?', a: 'From 500 pieces per single product/design. Different wording, sizes, colors or packaging versions should be listed separately because they may affect setup and production. Mixed orders from 3,000 pieces total can be reviewed.' },
+  { q: 'Can acrylic be combined with wood?', a: 'Yes, acrylic and other decorative materials can be reviewed for mixed-material designs. Their thickness, color, fixing method, protective film and packaging requirements differ from wood and should be confirmed in the sample.' },
+];
+
+const related = [
+  { title: 'Unfinished Craft Blanks', text: 'Need unpainted letters and word signs? Same laser-cut letters, delivered blank.', href: '/wooden-craft-blanks/' },
+  { title: 'Custom Logo & Printing', text: 'Choose between engraving, UV printing and cut-through lettering for your artwork.', href: '/custom-manufacturing/' },
+  { title: 'Laser Cutting & Engraving', text: 'See how laser edge quality and engraving depth affect layered signs and guest books.', href: '/laser-cutting-engraving/' },
+  { title: 'Halloween & Autumn Decor', text: 'Door hangers, pumpkins and harvest signs — the seasonal counterpart of your wall-art range.', href: '/wooden-halloween-autumn-decorations/' },
+];
+---
+<CategoryPage
+  title="Custom Wooden Signs, Clocks & Photo Frames Wholesale"
+  description="Wholesale wooden signs, wall clocks, photo frames and guest books from Caoxian. Custom wording, laser cutting and UV printing for wedding, home and business buyers."
+  eyebrow="Products · Signs, Clocks & Photo Frames"
+  h1="Wooden Signs, Clocks & Photo Frames"
+  intro="Custom wooden signs, wall clocks, photo frames and guest books for business brands, retail buyers and gift shops. We develop door hangers, wedding table numbers, guest books, photo frames and retail display stands to your specifications — with laser cutting, engraving, UV printing and retail-ready packaging."
+  image="/images/signs-wall-art/laser-cut-rose-guest-book/laser-cut-rose-guest-book-1.webp"
+  crumb="Signs, Clocks & Photo Frames"
+  productsTitle="Signs, Clocks, Photo Frames & Display Examples"
+  products={products}
+  heroTags={[
+    'Laser-cut guest books and wedding signs',
+    'Table numbers and cake toppers — UV printed',
+    'Freestanding photo frames and wall clocks',
+  ]}
+  overviewTitle="Custom Wooden Signs & Wedding Décor"
+  disclaimerIntro="The images show wooden signs, wall art and wedding pieces developed for previous or existing ranges — guest books, table numbers, cake toppers, photo frames and door hangers. They are construction and finishing examples, not ready-to-ship stock."
+  factoryStory="Luyi Crafts has been making wooden signs and wedding décor at our Caoxian factory since 1988. Wedding and event products are year-round — buyers typically place custom sign orders 8–12 weeks before retail wedding season (May–October)."
+  orderPlanningIntro="Use these as a starting point for your signs RFQ. Final lettering font, wood finish, mounting hardware (stand/hanger/rope), wedding date customization and packaging depend on the approved design."
+  highlights={[
+    'Custom wording, monograms, logos and graphic artwork',
+    'Flat, layered, cut-out and mixed-material constructions',
+    'Wall hanging, door display, tabletop and stand formats',
+    'Natural, stained, painted or printed surface options',
+    'Corner and surface protection for individual retail packs',
+    'Outdoor durability only when separately specified and approved',
+    'ISO 9001 certified factory — BSCI, FSC, SEDEX, SCAN available on request',
+  ]}
+  specColumns={['Wall & door signs', 'Table numbers, wedding pieces & displays']}
+  specRows={[
+    { parameter: 'Dimensions', values: ['Custom; maximum size depends on board, cut design and shipping method', 'Custom; stable base or fixing method reviewed for freestanding items'] },
+    { parameter: 'MOQ', values: ['From 500 pcs per design and wording version', 'From 500 pcs per design; multi-piece sets quoted separately'] },
+    { parameter: 'Materials', values: ['Plywood, MDF, solid wood or suitable mixed materials', 'Plywood, MDF, acrylic, solid wood or approved combinations'] },
+    { parameter: 'Branding', values: ['Engraving, UV print, cut-through letters or layered elements', 'Engraving, print, foil or other finishes only where confirmed'] },
+    { parameter: 'Mounting', values: ['Slots, holes, ribbon, sawtooth or other hardware as agreed', 'Base, slot, stand or assembly structure confirmed by sample'] },
+    { parameter: 'Packaging', values: ['Surface protection, corner protection and carton planning', 'Scratch protection, component bags and set-wise packing'] },
+  ]}
+  faqs={faqs}
+  related={related}
+  priceTable={[
+    { product: 'Heart-Shaped Wedding Signs', unitPrice: 'US$1.80 – 7.50/pc', moq: '200 pcs', note: 'Laser-cut heart, double-sided engraving or print' },
+    { product: 'Welcome Door Hanger Signs', unitPrice: 'US$1.50 – 6.00/pc', moq: '200 pcs', note: 'Round/oval door hanger, layered or flat' },
+    { product: 'Map & Wall Art Panels', unitPrice: 'US$2.00 – 9.00/pc', moq: '200 pcs', note: 'Multi-layer wall art, engraved maps or graphic prints' },
+    { product: 'Display Stands & Postcard Holders', unitPrice: 'US$3.50 – 9.00/pc', moq: '200 pcs', note: 'Counter-top display stands, greeting card holders' },
+    { product: 'Engraved Business & Name Signs', unitPrice: 'US$1.50 – 6.00/pc', moq: '500 pcs', note: 'Engraved wording, custom fonts, logo plates' },
+    { product: 'Acrylic-Wood Mixed Wedding Pieces', unitPrice: 'US$2.50 – 8.00/pc', moq: '200 pcs', note: 'Acrylic table numbers combined with wooden base' },
+  ]}
+/>
+

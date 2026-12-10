@@ -1,0 +1,17 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page Not Found" description="The requested Luyi Crafts page is unavailable. Browse wooden product categories, custom manufacturing services and buyer resources, or contact our team." noindex={true}>
+  <section class="py-24 bg-[#e8f0e9]">
+    <div class="site-container max-w-2xl text-center">
+      <p class="text-7xl font-extrabold text-[var(--color-wood)]/25 mb-4">404</p>
+      <h1 class="section-heading mb-5">This Page Could Not Be Found</h1>
+      <p class="body-large mb-8">The page may have moved. Browse our product categories or send us your project requirements.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/" class="btn-primary">Back to Home</a>
+        <a href="/products/" class="btn-outline">View Products</a>
+        <a href="/contact/" class="btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

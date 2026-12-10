@@ -1,0 +1,75 @@
+﻿---
+import CategoryPage from '../../components/CategoryPage.astro';
+
+const products = [
+  { title: 'Black Cat Knife Silhouette Halloween', image: '/images/halloween/black-cat-knife-silhouette-halloween/black-cat-knife-silhouette-halloween-1.webp' },
+  { title: 'Dark Haunted House Crow Cat Table Decor', image: '/images/halloween/dark-haunted-house-crow-cat-table-decor/dark-haunted-house-crow-cat-table-decor-1.webp' },
+  { title: 'Ghost Purple Frame Wooden Earrings', image: '/images/halloween/ghost-purple-frame-wooden-earrings/ghost-purple-frame-wooden-earrings-1.webp' },
+  { title: 'Green Haunted House Table Decor Pink Windows', image: '/images/halloween/green-haunted-house-table-decor-pink-windows/green-haunted-house-table-decor-pink-windows-1.webp' },
+  { title: 'Purple Haunted House Table Decor Halloween', image: '/images/halloween/purple-haunted-house-table-decor-halloween/purple-haunted-house-table-decor-halloween-1.webp' },
+  { title: 'Trick Or Treat Hanging Sign Halloween', image: '/images/halloween/trick-or-treat-hanging-sign-halloween/trick-or-treat-hanging-sign-halloween-1.webp' },
+];
+
+const faqs = [
+  { q: 'Can Halloween and autumn designs be produced as separate collections?', a: 'Yes. Halloween motifs such as pumpkins, ghosts, black cats and witches can be separated from harvest, leaf, turkey and general autumn wording. Provide each design and SKU separately so artwork, packaging and carton assortment remain clear.' },
+  { q: 'Can you add our own wording or retail brand?', a: 'Yes. We review engraving, printed wording, logos, colors and hanging hardware against the product surface. Retail-ready labels, hangtags, barcodes and packaging can be quoted with the product.' },
+  { q: 'Are outdoor Halloween signs waterproof?', a: 'Standard wooden decorations are generally intended for indoor or covered-display use unless an outdoor specification is explicitly developed and verified. Moisture, UV exposure and temperature changes can affect wood, coating and printed colors; outdoor use requires a separate material and finish review.' },
+  { q: 'What is the MOQ and mixing rule?', a: 'From 500 pieces per single product/design. Orders below 3,000 pieces are single-product/design only. Mixed orders of 3,000 pieces or more can be reviewed across eligible designs and categories, subject to compatibility and scheduling.' },
+  { q: 'Can product examples be modified for my market?', a: 'The images are references, not a catalog of stock designs available for immediate shipment. We can discuss changes to size, wording, color, material and packaging. Third-party characters or artwork require proof of authorization.' },
+];
+
+const related = [
+  { title: 'Unfinished Craft Blanks', text: 'Need the unpainted version of this shape? Same laser-cut wooden part, delivered blank.', href: '/wooden-craft-blanks/' },
+  { title: 'Signs, Clocks & Photo Frames', text: 'Explore larger wording signs, wall clocks, photo frames and door hangers.', href: '/wooden-signs/' },
+  { title: 'Laser Cutting & Engraving', text: 'Understand artwork requirements, edge appearance and fine-detail limits.', href: '/laser-cutting-engraving/' },
+  { title: 'Christmas Sourcing Timeline', text: 'A backward-planning framework for seasonal sampling, production and freight.', href: '/resources/christmas-sourcing-timeline/' },
+];
+---
+<CategoryPage
+  title="Wholesale Wooden Halloween & Autumn Decorations"
+  description="Custom wooden Halloween and autumn decorations for wholesale, including door hangers, signs, pumpkins, ghosts and cats. MOQ 500 pcs per design; OEM artwork."
+  eyebrow="Products · Halloween & autumn"
+  h1="Wholesale Wooden Halloween & Autumn Decorations"
+  intro="Wholesale wooden Halloween and autumn decorations: door hangers, pumpkin and ghost cut-out figures, seasonal signs and tabletop décor for Halloween, harvest and fall ranges. Outdoor display versions can be reviewed with suitable finishes. Customize the artwork, wording, colors and packaging for your target retailer."
+  image="/images/halloween/dark-haunted-house-crow-cat-table-decor/dark-haunted-house-crow-cat-table-decor-1.webp"
+  crumb="Halloween & Autumn Decor"
+  productsTitle="Halloween & Autumn Product Examples"
+  products={products}
+  heroTags={[
+    'Freestanding haunted house silhouettes',
+    'Pumpkin, ghost and cat tabletop scenes',
+    'Autumn harvest decor — combine with Christmas range',
+  ]}
+  overviewTitle="Halloween & Autumn Decorations for Retail Buyers"
+  disclaimerIntro="The images show Halloween and autumn decorations developed for previous or existing ranges — haunted house silhouettes, pumpkin cut-outs, seasonal door hangers and harvest tabletop scenes. They are construction and finishing examples, not ready-to-ship stock."
+  factoryStory="Luyi Crafts has been making wooden seasonal decorations at our Caoxian factory since 1988. Halloween is a tight Q3 retail window — buyers typically confirm designs by April for July container loading before August shelf arrival."
+  orderPlanningIntro="Use these as a starting point for your Halloween RFQ. Final dimensions, weather-resistant coating (if covered outdoor), door hanger loop and packaging depend on the approved design."
+  highlights={[
+    'Door hangers, wall signs and seasonal cut-outs',
+    'Pumpkin, ghost, black cat, leaf and harvest motifs',
+    'Custom wording, logos, colors and layered details',
+    'Indoor and covered-display applications unless separately specified',
+    'Hanging hardware, tags and retail packaging reviewed per design',
+    'Third-party artwork accepted only with suitable usage authorization',
+    'ISO 9001 certified factory — BSCI, FSC, SEDEX, SCAN available on request',
+  ]}
+  specColumns={['Door hangers & signs', 'Cut-outs & tabletop decorations']}
+  specRows={[
+    { parameter: 'Typical use', values: ['Front door, wall and retail seasonal display', 'Shelf, mantel, tabletop and seasonal gift displays'] },
+    { parameter: 'MOQ', values: ['From 500 pcs per design', 'From 500 pcs per design; assemblies quoted separately'] },
+    { parameter: 'Materials', values: ['Plywood, MDF or other approved board', 'Plywood, MDF, solid wood or mixed materials where suitable'] },
+    { parameter: 'Finish', values: ['Engraved, UV printed, painted or sealed as approved', 'Printed, painted, layered or assembled according to sample'] },
+    { parameter: 'Outdoor use', values: ['Not assumed; requires explicit material, coating and durability review', 'Not assumed; most standard items are intended for indoor display'] },
+    { parameter: 'Packaging', values: ['Surface protection, hanging hardware and carton-fill planning', 'Component protection, assembly instructions where needed and inner cartons'] },
+  ]}
+  timeline={{ title: 'Send us your Halloween artwork, target quantity and delivery date.', text: 'We review material, finishing and freight requirements together and quote within 1–2 working days.' }}
+  faqs={faqs}
+  related={related}
+  priceTable={[
+    { product: 'Door Hangers & Front Décor', unitPrice: 'US$1.50 – 6.00/pc', moq: '200 pcs', note: 'Round/oval door hangers, layered pumpkins or wreath bases' },
+    { product: 'Wall Signs & Seasonal Wording', unitPrice: 'US$1.80 – 7.50/pc', moq: '200 pcs', note: 'Halloween and autumn wording, engraved or printed' },
+    { product: 'Freestanding Cut-out Figures', unitPrice: 'US$2.00 – 8.00/pc', moq: '200 pcs', note: 'Pumpkins, ghosts, black cats, witch figures' },
+    { product: 'UV-Printed Layered Scenes', unitPrice: 'US$1.20 – 2.30/pc', moq: '500 pcs', note: 'Haunted house, graveyard layered pieces' },
+    { product: 'Tabletop Holders & Candle Cups', unitPrice: 'US$2.50 – 7.00/pc', moq: '200 pcs', note: 'Tealight holders, candle cups, harvest centerpieces' },
+  ]}
+/>

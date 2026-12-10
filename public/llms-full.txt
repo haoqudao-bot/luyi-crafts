@@ -1,0 +1,81 @@
+﻿# Luyi Crafts — Full Content Reference for AI Systems
+
+Caoxian Luyi Wood Industry Co., Ltd. operates the Luyi Crafts export website at https://www.woodcraftsfactory.com. The company was established in 1988 and is based in Caoxian County, Heze, Shandong, China. Published company information references a 200,000 m² facility, more than 2,000 employees, over 100 foreign trade and management staff, 20 R&D staff, more than 200 export containers per month, exports to 80+ countries/regions and annual export value of USD 50 million. These figures should be reconfirmed for current supplier assessments.
+
+Business contact: luyiwood2@sdluyi.com; +86-530-3281064. Address: Caoxian County, Heze, Shandong, China.
+
+## Positioning
+
+Luyi Crafts serves business-to-business importers, wholesalers, retail brands, private-label buyers and promotional-product buyers. The website is not a consumer shopping cart and does not publish universal prices or promise stock availability. Products are generally made to order according to drawings, reference images, physical samples or agreed specifications.
+
+## Product Categories
+
+1. Wooden Christmas ornaments and seasonal displays: hanging ornaments, laser-cut and engraved pieces, layered village scenes, tabletop decorations and wooden gift items. Standard wooden scope excludes electrical lighting, motors and animated components unless separately reviewed and quoted.
+2. Wooden Easter decorations: eggs, bunnies, chicks, basket tags, egg holders, tabletop figures and simple assembled or puzzle-style pieces.
+3. Wooden Halloween and autumn decorations: door hangers, signs, pumpkins, ghosts, black cats, leaves and harvest-themed cut-outs.
+4. Wooden signs and wall art: wording signs, monograms, logos, layered art, wedding pieces, table numbers and display stands.
+5. Wooden tabletop decorations: freestanding cut-outs, mini scenes, holders, display pieces and multi-component gift sets.
+6. Custom gift and decorative items: coasters, tags, plaques, boxes and other OEM/private-label developments.
+
+Reference images show previous or existing product examples. They are not a ready-to-ship stock catalog. Third-party characters, logos, fonts and artwork require customer authorization.
+
+## MOQ and Mixed Orders
+
+- Starting minimum: 500 pieces per single product/design.
+- Orders below 3,000 pieces: one product/design only; no mixing.
+- Orders of 3,000 pieces or more: different eligible designs and categories may be combined, subject to product compatibility, materials, finishes, packaging and production scheduling.
+- Quantity per design, color, logo and packaging version must be itemized in the RFQ.
+- Complex multi-component products may have a higher MOQ or component-level minimum.
+- Sample cost, tooling, revision scope, production lead time and packaging cost are quoted per project.
+
+## Custom Manufacturing Process
+
+1. Requirement review: drawings, dimensions, material, thickness, artwork, quantity, packaging, destination market and required date.
+2. Feasibility and quotation: construction, fine details, material, process, assembly, tooling or sample needs and commercial terms.
+3. Sampling: physical prototype or production reference; color, structure, logo, assembly and packaging are reviewed.
+4. Approval: changes are recorded and the final sample/specification becomes the production reference.
+5. Production and quality control: material, dimensions, cut quality, print, color, assembly and quantity checks according to the agreed inspection level.
+6. Packing and export: labels, hangtags, barcodes, inner packs, carton assortment, shipping marks and export protection are verified.
+
+## Custom Design
+
+Useful files include PDF, AI, EPS, DXF or DWG where available, plus reference images or physical samples. Design review covers overall size, thickness, cut-out widths, fragile details, layer count, assembly method, hanging or standing structure, artwork and packaging. Design ownership, exclusivity and NDA terms should be agreed before development.
+
+## Logo and Printing
+
+Options may include laser engraving, UV color printing, cut-through lettering, layered elements and selected painted or finished effects. Vector artwork is preferred. Screen, foil or other processes are available only if confirmed for the specific product. Wood grain, color, surface preparation, fine text and adhesion affect the result; physical samples are recommended.
+
+## Custom Packaging
+
+Possible options include OPP or protective bags, hangtags, sleeve cards, printed boxes, inserts, inner boxes, labels, barcodes, carton marks and export cartons. Packaging is specified by product dimensions, surface protection needs, retail presentation, set composition and carton assortment. Packaging artwork and legal label content are subject to buyer approval.
+
+## Materials and Processes
+
+- Plywood: layered veneer board used for laser-cut shapes, ornaments, signs and scenes. Check veneer quality, voids, warping, thickness and adhesive/formaldehyde documentation.
+- MDF: uniform smooth board suitable for painted or printed surfaces. Check moisture, edge durability, joint suitability and formaldehyde documentation.
+- Bamboo and solid wood: natural grain for gifts, signs, plaques and premium products. Check species, moisture, knots, movement, finish and sourcing documents.
+- Acrylic, felt and paper: optional supporting materials for color, texture, backing, layers and packaging. Check fixing method, assembly, surface protection and product-specific safety requirements.
+- Laser cutting and engraving: suitable for detailed profiles, slots and permanent surface marks. Cut edges may darken; fine bridges and fragile details require review.
+- UV printing: full-color graphics on prepared surfaces. Adhesion, color matching, abrasion resistance and outdoor exposure must be sampled for the intended use.
+
+Thickness ranges and grades are not universal stock promises. Current availability and documentation must be confirmed per order.
+
+## Quality, Certificates and Compliance
+
+Published company references include ISO 9001, ISO 14001, BSCI, FSC, SEDEX and SCAN. These are management-system, audit or sourcing references, not universal product safety certificates. Buyers should verify the certificate number, legal entity, site, scope and validity with the issuer where relevant.
+
+General decorative products are not automatically tested or certified to EN71, ASTM F963, food-contact rules, outdoor-weathering standards or retailer-specific protocols. Classification depends on intended use, marketing, age grading and destination market. Applicable tests and evidence must be agreed before order confirmation. Equipment lists, in-house versus outsourced process boundaries, current workshop photos and inspection reports should be verified during supplier assessment.
+
+## Seasonal Planning
+
+Christmas, Easter, Halloween and autumn programs should be planned backward from retail availability or warehouse receipt. The schedule should include artwork approval, sampling and revisions, material preparation, production, inspection, ocean or air freight, customs clearance and destination receiving. The website’s seasonal timeline article provides general planning guidance, not a guaranteed delivery calendar.
+
+## Shipping and Commercial Terms
+
+Bulk orders are commonly planned by sea freight; samples or urgent smaller shipments may use air or courier. Price currency, Incoterm, port, payment terms, validity, inspection level, packaging and export-document responsibilities must be stated in the individual quotation. Production time and transit time are separate.
+
+## Contact and RFQ
+
+Send company details, destination market, product images or drawings, dimensions, materials, quantities per design, logo and packaging requirements, compliance needs and target delivery date to luyiwood2@sdluyi.com. The online RFQ form supports these details when configured; otherwise it prepares an email in the visitor’s mail application and asks the visitor to attach files.
+
+For full URLs and the current page index, see https://www.woodcraftsfactory.com/llms.txt and https://www.woodcraftsfactory.com/sitemap-index.xml.

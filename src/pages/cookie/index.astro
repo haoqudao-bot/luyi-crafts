@@ -1,0 +1,34 @@
+﻿---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import { site } from '../../data/site';
+
+const lastUpdated = 'December 5, 2026';
+---
+<BaseLayout title="Cookie Policy" description="What cookies and similar technologies this website uses, why, and how to manage your consent." noindex={true}>
+  <InnerHero eyebrow="Legal" title="Cookie Policy" description="A plain explanation of which cookies this website uses, what they do, and how you can manage them." crumbs={[{ label: 'Cookie Policy' }]} />
+
+  <section class="py-16 bg-white">
+    <div class="site-container max-w-4xl prose-legal">
+      <p><strong>Last updated:</strong> {lastUpdated}. This policy explains how {site.legalName} uses cookies and similar storage on the Luyi Crafts website.</p>
+
+      <h2>1. What we use cookies for</h2>
+      <p>This website is a static B2B inquiry site. We use a minimal number of technologies to remember your cookie consent preference and — only if you accept optional storage — to understand anonymous site usage. We do not use advertising trackers or sell your data.</p>
+
+      <h2>2. Strictly necessary storage</h2>
+      <p>A single local preference is stored to remember whether you accepted or rejected optional analytics. Without this, the cookie banner would reapprove on every page. This storage does not contain personal identifiers and cannot be disabled without clearing your browser data.</p>
+
+      <h2>3. Optional analytics (only with your consent)</h2>
+      <p>If you accept optional storage, privacy-respecting analytics may load to measure anonymized page views, device type and referral source. This helps us improve content for buyers. You can withdraw consent at any time by clearing this site's stored preference or contacting us.</p>
+
+      <h2>4. Third-party embeds</h2>
+      <p>WhatsApp contact links and social links open external services in a new tab. Those services set their own cookies under their own privacy policies; we do not control them.</p>
+
+      <h2>5. Managing cookies</h2>
+      <p>Most browsers let you block or delete cookies through their settings. Blocking strictly necessary preference storage will cause the cookie banner to reappear, but will not prevent you from browsing pages or submitting inquiries.</p>
+
+      <h2>6. Contact</h2>
+      <p>Questions about this policy can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+﻿---
+const privacyUrl = '/privacy/';
+---
+
+<div id="cookie-banner" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-50 bg-[var(--color-navy-deep)] text-white px-5 py-4 rounded-2xl shadow-2xl" role="dialog" aria-modal="true" aria-label="Cookie preferences">
+  <div class="flex flex-col gap-3">
+    <p class="text-xs leading-relaxed text-white/85">
+      We use necessary cookies for site function. Optional analytics load <strong class="text-white">only after you accept</strong>.
+      <a href={privacyUrl} class="underline underline-offset-2 ml-1 hover:text-white">Privacy policy</a>
+    </p>
+    <div class="flex gap-2">
+      <button id="cookie-reject" type="button" class="flex-1 min-h-[40px] px-4 py-2 border border-white/30 rounded-lg text-xs hover:bg-white/10 transition-colors">Reject</button>
+      <button id="cookie-accept" type="button" class="flex-1 min-h-[40px] px-4 py-2 bg-[var(--color-wood)] text-white rounded-lg text-xs font-medium hover:bg-[var(--color-wood-light)] transition-colors">Accept</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const banner = document.getElementById('cookie-banner');
+  const key = 'luyi_cookie_consent';
+
+  function save(value: string) {
+    localStorage.setItem(key, value);
+    banner?.classList.add('hidden');
+    window.dispatchEvent(new CustomEvent('cookie-consent', { detail: value }));
+  }
+
+  if (banner) {
+    if (!localStorage.getItem(key)) {
+      banner.classList.remove('hidden');
+
+      // 双轨制（v3.1 规范）：用户滚动到页面 20% 深度视为默许接受。
+      let autoAccepted = false;
+      window.addEventListener('scroll', function onScroll() {
+        if (autoAccepted) return;
+        const scrollDepth = (window.scrollY + window.innerHeight) / document.body.scrollHeight;
+        if (scrollDepth > 0.2) {
+          autoAccepted = true;
+          window.removeEventListener('scroll', onScroll);
+          save('accepted');
+        }
+      }, { passive: true });
+    }
+    document.getElementById('cookie-accept')?.addEventListener('click', () => save('accepted'));
+    document.getElementById('cookie-reject')?.addEventListener('click', () => save('rejected'));
+  }
+
+  // Let the privacy page reopen the banner so visitors can change their choice.
+  window.reopenCookiePreferences = function () {
+    banner?.classList.remove('hidden');
+  };
+</script>

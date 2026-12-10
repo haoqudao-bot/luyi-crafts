@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import Icon from '../../components/Icon.astro';
+
+const news = [
+  {
+    slug: 'luyi-canton-fair-commemorative-gift-box',
+    date: '2026-12-02',
+    category: 'Factory News',
+    title: 'Luyi Custom-Designed the Canton Fair Commemorative Wooden Gift Box',
+    excerpt: 'Invited by the Canton Fair organisers to produce an official commemorative wooden keepsake — a 40-year craft legacy in one box.',
+    image: '/images/factory/about-factory-01.webp',
+  },
+  {
+    slug: 'ai-design-canton-fair-third-generation',
+    date: '2026-11-24',
+    category: 'Innovation',
+    title: 'AI-Assisted Design on the Canton Fair Floor — Third-Generation Leadership',
+    excerpt: 'How the third generation is bringing AI design tools to product development, cutting idea-to-drawing time from weeks to days.',
+    image: '/images/factory/exhibition-hall.webp',
+  },
+  {
+    slug: '200-containers-per-month-caoxian-hub',
+    date: '2026-09-18',
+    category: 'Export Data',
+    title: '200 Containers per Month — Inside Caoxian\u2019s Wooden Craft Export Hub',
+    excerpt: 'First-half 2026 exports hit US$20 million; full-year forecast US$40 million. Peak season runs 200 containers to 50+ countries.',
+    image: '/images/factory/container-loading-cosco.webp',
+  },
+  {
+    slug: 'laser-engraving-uv-printing-smart-line',
+    date: '2026-08-10',
+    category: 'Production',
+    title: 'From Handmade to Smart Factory — Our Laser & UV Printing Line',
+    excerpt: 'New laser-engraving and UV-printing equipment turns small-batch customisation into stable mass production.',
+    image: '/images/factory/workshop-production-line.webp',
+  },
+  {
+    slug: 'pet-cremation-box-red-cedar-case-study',
+    date: '2026-06-15',
+    category: 'Case Study',
+    title: 'Case Study: How a Red Cedar Pet Cremation Box Became Our Canton Fair Bestseller',
+    excerpt: 'From a smell-control problem to the most-quoted, most-ordered product category at the 139th Canton Fair.',
+    image: '/images/factory/cleanroom-production-line.webp',
+  },
+  {
+    slug: 'three-generations-canton-fair-2026',
+    date: '2026-10-31',
+    category: 'Canton Fair',
+    title: 'Three Generations at the Canton Fair — From Two Baskets of Wicker to Global Export',
+    excerpt: '74-year-old Liu Zhenyi, 49-year-old Liu Tao, and 26-year-old Liu Zhaokun — a Caoxian family\u2019s 40-year journey from two baskets of wicker to shipping 200 containers a month.',
+    image: '/images/factory/liu-three-generation-booth-2026.webp',
+  },
+];
+
+// ItemList JSON-LD for Google rich snippets + AI citation
+const newsListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'News & Company Updates — Luyi Crafts',
+  numberOfItems: news.length,
+  itemListElement: news.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `https://www.woodcraftsfactory.com/news/${item.slug}/`,
+    name: item.title,
+  })),
+};
+---
+<BaseLayout
+  title="Wooden Crafts News & Company Updates | Luyi"
+  description="Latest company news, Canton Fair updates, export data and production milestones from Caoxian Luyi Wooden Craft Co., Ltd."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(newsListSchema)} />
+  <InnerHero eyebrow="News" title="News & Company Updates" description="Canton Fair appearances, export milestones, production upgrades and customer stories from our Caoxian factory." image="/images/factory/exhibition-hall.webp" theme="dark" crumbs={[{ label: 'News' }]}>
+    <div class="mt-7 flex flex-wrap gap-4">
+      <a href="/contact/" class="btn-primary">Meet Us in Person <Icon name="arrow" size={17} /></a>
+      <a href="/about/" class="btn-outline">About the Factory</a>
+    </div>
+  </InnerHero>
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container">
+      <div class="grid sm:grid-cols-2 gap-6">
+        {news.map((item) => (
+          <a href={`/news/${item.slug}/`} class="group soft-card overflow-hidden hover:-translate-y-1 transition-transform duration-300">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img src={item.image} alt={item.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="800" height="450" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-3 text-xs mb-3">
+                <span class="bg-[var(--color-cream)] text-[var(--color-navy)] px-2 py-1 rounded font-semibold">{item.category}</span>
+                <span class="text-[var(--color-muted)]">{item.date}</span>
+              </div>
+              <h2 class="text-xl font-bold text-[var(--color-navy)] mb-2 group-hover:text-[var(--color-wood)] transition-colors">{item.title}</h2>
+              <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-4">{item.excerpt}</p>
+              <span class="inline-flex items-center gap-2 text-sm font-bold text-[var(--color-wood)]">Read story <Icon name="arrow" size={16} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-12 -mt-8">
+    <div class="site-container">
+      <p class="text-sm text-[var(--color-muted)]">Looking for sourcing guides, MOQ rules and material comparisons? <a href="/resources/" class="font-semibold text-[var(--color-wood)] hover:underline">Visit the Buyer Resources library →</a></p>
+    </div>
+  </section>
+
+  <PageCta title="Planning Your Next Sourcing Trip?" description="We exhibit at every Canton Fair (April & October). Contact us ahead of time to book a meeting at our booth or arrange a factory visit in Caoxian." primary="Request a Quote" />
+</BaseLayout>

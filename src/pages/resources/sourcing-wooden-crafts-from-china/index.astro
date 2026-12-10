@@ -1,0 +1,53 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InnerHero from '../../../components/InnerHero.astro';
+import PageCta from '../../../components/PageCta.astro';
+const facts=[
+['Product specification','Drawing, dimensions, material, thickness, finish, artwork and packaging','A reference photo alone is not enough for consistent bulk production.'],
+['Order structure','Quantity per SKU/color, total quantity and whether mixing is required','A 500-piece single-design order and a 3,000-piece mixed program need different quotations.'],
+['Quality standard','Approved sample, AQL level, inspection points and retailer requirements','Define acceptance criteria before production, not after goods arrive.'],
+['Compliance','Destination market, age/use classification, material and coating requirements','General decorations are not automatically tested as children’s toys or food-contact products.'],
+['Logistics','Delivery date, port, Incoterms, carton data and destination warehouse','Production lead time and ocean freight are separate planning windows.'],
+];
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Source Wooden Crafts from China',
+  description: 'A practical 5-step process for importers to source custom wooden decorations from a Caoxian manufacturer — from drawing review to export shipment.',
+  totalTime: 'P35D',
+  step: [
+    { '@type': 'HowToStep', name: 'Review drawings and feasibility', text: 'Send drawings or reference images. The factory reviews construction, material and process feasibility.' },
+    { '@type': 'HowToStep', name: 'Confirm quotation and sample terms', text: 'Agree price, MOQ, sample fee and lead time in writing before tooling.' },
+    { '@type': 'HowToStep', name: 'Approve the physical sample and packaging', text: 'A pre-production sample confirms appearance, finish and retail packaging before bulk run.' },
+    { '@type': 'HowToStep', name: 'Confirm production schedule and inspection level', text: 'Lock line capacity and agree AQL inspection points with the approved sample as reference.' },
+    { '@type': 'HowToStep', name: 'Inspect, pack and arrange export shipment', text: 'Final inspection against the signed sample, retail packing, carton data and ocean freight to destination port.' },
+  ],
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'How to Source Wooden Crafts from China',
+  description: 'A practical checklist for sourcing wooden decorations from China: specifications, MOQ, samples, quality control, compliance, packaging, quotes and shipping.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/workshop-production-line.webp',
+  datePublished: '2026-12-05',
+  dateModified: '2026-12-05',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout title="How to Source Wooden Crafts from China" description="A practical checklist for sourcing wooden decorations from China: specifications, MOQ, samples, quality control, compliance, packaging, quotes and shipping." schema={howToSchema}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+<InnerHero eyebrow="Buyer guide · Sourcing" title="How to Source Wooden Crafts from China" description="A practical preparation guide for importers, wholesalers and retail brands — from the first drawing to sample approval, inspection and shipment." crumbs={[{label:'Resources',href:'/resources/'},{label:'Sourcing Guide'}]} />
+<article class="py-16 bg-white"><div class="site-container max-w-4xl">
+<p class="text-sm text-[var(--color-muted)] mb-8">Reviewed for buyer use · December 2026 · General sourcing guidance; project requirements should be confirmed with the supplier.</p>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Start with a specification, not just a product photo</h2><p class="leading-relaxed text-[var(--color-muted)] mb-4">The most useful RFQ includes the product name, reference image or drawing, dimensions, material, thickness, colors, logo, packaging and quantity. If a production drawing is unavailable, ask the supplier which details are needed before sampling.</p><p class="leading-relaxed text-[var(--color-muted)]">For seasonal programs, also state the target delivery date and retail channel. A decoration sold as a hanging ornament, tabletop gift or children’s craft may require different structures, packaging and compliance checks.</p></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-5">Five inputs to confirm before quotation</h2><div class="overflow-x-auto"><table class="w-full text-sm min-w-[680px] border border-[var(--color-border)]"><thead class="bg-[var(--color-navy)] text-white"><tr><th class="px-5 py-4 text-left">Input</th><th class="px-5 py-4 text-left">What to provide</th><th class="px-5 py-4 text-left">Why it matters</th></tr></thead><tbody class="divide-y divide-[var(--color-border)]">{facts.map(r=><tr>{r.map(c=><td class="px-5 py-4 align-top text-[var(--color-muted)]">{c}</td>)}</tr>)}</tbody></table></div></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Verify the factory beyond the homepage</h2><p class="leading-relaxed text-[var(--color-muted)] mb-4">Ask for the exact legal entity, address, current certificates and scope. If FSC, BSCI, ISO or other claims influence your buying decision, verify the certificate with the issuing body where possible and confirm it covers the products and site in question.</p><p class="leading-relaxed text-[var(--color-muted)]">Also ask which steps are in-house and which may be outsourced, such as specialized printing, painting or accessory production. A transparent answer is more useful than a generic claim that every process is under one roof.</p></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Approve a physical reference before bulk production</h2><p class="leading-relaxed text-[var(--color-muted)] mb-4">Check dimensions, material, color, engraving, assembly, hanging hardware, packaging and carton assortment against the approved sample. Keep a signed reference sample and record any approved changes. Bulk inspection should compare production goods with that reference and the agreed specification.</p><ol class="list-decimal pl-6 space-y-2 text-[var(--color-muted)]"><li>Review drawings and feasibility.</li><li>Confirm quotation and sample terms.</li><li>Approve the physical sample and packaging.</li><li>Confirm production schedule and inspection level.</li><li>Inspect, pack and arrange export shipment.</li></ol></section>
+<section class="mb-12"><h2 class="text-2xl font-bold text-[var(--color-navy)] mb-4">Compare quotations on the same basis</h2><p class="leading-relaxed text-[var(--color-muted)]">A lower unit price may exclude custom packaging, labels, tooling, sample fees, inspection or freight. Confirm price currency, Incoterm, validity, payment terms, MOQ, lead time, carton data and what happens if the approved quality standard is not met.</p></section>
+<div class="bg-[#e8f0e9] rounded-xl p-7"><h2 class="text-xl font-bold text-[var(--color-navy)] mb-3">Ready to send an RFQ?</h2><p class="text-sm text-[var(--color-muted)] mb-4">At Luyi, we have been helping importers and brands source wooden crafts from Caoxian since 1988. Our 200,000 sqm facility handles 240+ containers per month to 100+ countries. Use our <a href="/contact/" class="text-[var(--color-wood)] font-semibold underline">contact and quote form</a>, or review <a href="/resources/moq-and-mixed-orders-guide/" class="text-[var(--color-wood)] font-semibold underline">mixed-order rules</a> and <a href="/about/" class="text-[var(--color-wood)] font-semibold underline">manufacturing and quality controls</a>.</p></div>
+</div></article>
+<PageCta title="Sourcing a Custom Wooden Product?" description="Send your specification, quantity and target market for an initial feasibility review." primary="Request a Quote"/>
+</BaseLayout>

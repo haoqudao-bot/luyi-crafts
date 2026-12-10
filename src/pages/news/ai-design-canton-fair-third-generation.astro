@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'AI-Assisted Design on the Canton Fair Floor — Third-Generation Leadership',
+  description: 'How the third generation at Luyi is bringing AI design tools to product development, cutting idea-to-drawing time from weeks to days.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/exhibition-hall.webp',
+  datePublished: '2026-11-24',
+  dateModified: '2026-11-24',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout
+  title="AI-Assisted Design at the Canton Fair | Luyi"
+  description="How the third generation at Luyi is bringing AI design tools to product development, cutting idea-to-drawing time from weeks to days."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <InnerHero eyebrow="Innovation · 2026-11-24" title="AI-Assisted Design on the Canton Fair Floor" description="How the third generation is bringing AI design tools into product development — cutting idea-to-drawing time from weeks to days." image="/images/factory/exhibition-hall.webp" theme="dark" crumbs={[{ label: 'News', href: '/news/' }, { label: 'AI Design Innovation' }]} />
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container max-w-3xl">
+      <p class="eyebrow mb-3">The shift</p>
+      <h2 class="section-heading !text-3xl mb-6">From Hand Sketches to AI-Assisted Drawings</h2>
+
+      <img src="/images/factory/exhibition-hall.webp" alt="Luyi stand at the Canton Fair exhibition hall" class="w-full rounded-xl mb-8" loading="lazy" width="1200" height="675" />
+
+      <div class="prose-sm text-[var(--color-muted)] leading-relaxed space-y-5">
+        <p>At the 140th Canton Fair in November 2026, Luyi&rsquo;s third-generation sales manager brought something new to the stand: AI-assisted product design running live on the showroom floor. A buyer&rsquo;s rough idea — a new Christmas silhouette, a themed pet urn, a wedding sign concept — could be turned into a production-ready drawing in minutes, not the days a traditional hand-sketch-and-CAD cycle would take.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">Why we brought AI onto the fair floor</h3>
+        <p>Buyers at the Canton Fair do not want to wait two weeks for a concept drawing. They want to see &ldquo;if I change this shape, this colour, this engraving&rdquo; while they are still standing on the stand. AI-assisted design lets us respond to that in the moment — and hand the resulting file straight to our 20-person R&D team for feasibility review.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">AI is a tool, not a replacement</h3>
+        <p>What AI speeds up is the <strong class="text-[var(--color-navy)]">drawing and iteration</strong> step. What it cannot replace is the material choice, the laser-cutting feasibility, the finishing process, the carton packing — all the craft decisions that 38 years of Caoxian wooden manufacturing have taught us. The drawing gets faster; the craftsmanship stays the same.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">What this means for buyers</h3>
+        <p>If you have a product idea but no engineering drawings, you can now send us a reference image, a Pinterest board, or even a description. We will run it through our design workflow, come back to you with a digital draft within days, and move to physical sampling once the shape is approved — shorter development cycles for your seasonal launches.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <RelatedLinks links={[
+    { title: 'Custom Manufacturing', href: '/custom-manufacturing/', text: 'Send your artwork or reference image — our R&D team turns it into a production-ready drawing.' },
+    { title: 'Laser Cutting & Engraving', href: '/laser-cutting-engraving/', text: 'Precision shapes, fine cut-outs and permanent surface details for wooden crafts.' },
+    { title: 'Three Generations at Canton Fair', href: '/news/three-generations-canton-fair-2026/', text: 'The 40-year family story behind Luyi\u2019s third-generation digital sampling capability.' },
+  ]} />
+
+  <PageCta title="Have an Idea? Let's Design It Together" description="Send us your reference images or rough concept — our R&D team will turn it into a feasibility-checked drawing and a physical sample." primary="Request a Quote" />
+</BaseLayout>

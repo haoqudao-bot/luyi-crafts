@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Luyi Custom-Designed the Canton Fair Commemorative Wooden Gift Box',
+  description: 'Luyi Crafts was invited by Canton Fair organisers to design and produce an official commemorative wooden gift box — a 40-year craft legacy in one box.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/about-factory-01.webp',
+  datePublished: '2026-12-02',
+  dateModified: '2026-12-02',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout
+  title="Canton Fair Commemorative Wooden Gift Box | Luyi"
+  description="Luyi Crafts was invited by Canton Fair organisers to design and produce an official commemorative wooden gift box — a 40-year craft legacy in one box."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <InnerHero eyebrow="Factory News · 2026-12-02" title="The Wooden Gift Box Inside the Canton Fair" description="When the Canton Fair organisers needed a commemorative keepsake, they turned to a Caoxian wooden craft factory with 40 years of history." image="/images/factory/about-factory-01.webp" theme="dark" crumbs={[{ label: 'News', href: '/news/' }, { label: 'Canton Fair Gift Box' }]} />
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container max-w-3xl">
+      <p class="eyebrow mb-3">The story</p>
+      <h2 class="section-heading !text-3xl mb-6">A Small Box, Chosen by China’s Largest Trade Show</h2>
+
+      <img src="/images/factory/about-factory-01.webp" alt="Luyi wooden gift box custom-designed for the Canton Fair commemorative collection" class="w-full rounded-xl mb-8" loading="lazy" width="1200" height="675" />
+
+      <div class="prose-sm text-[var(--color-muted)] leading-relaxed space-y-5">
+        <p>Earlier this year, the Canton Fair organisers approached Luyi Crafts with a specific request: design and produce an official commemorative wooden gift box that would represent 40 years of wooden craft tradition.</p>
+
+        <p>For a Caoxian factory that started by selling raw paulownia planks and semi-finished carvings to trading companies, being chosen by the Canton Fair itself is a milestone. It confirms what our buyers already know: small-batch custom wooden gifts, once a handmade niche, are now a stable mass-production capability.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">What changed in Caoxian’s wooden industry</h3>
+        <p>For many years, Caoxian’s wood industry was labelled low-value: raw boards and outsourced cutting work. That is no longer the case.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>New laser-engraving, UV printing and marking equipment on the production line</li>
+          <li>Small-batch custom designs that used to be handmade are now repeatable at scale</li>
+          <li>Laser cutting, engraving and colour printing integrated into one production flow</li>
+        </ul>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">What this means for your order</h3>
+        <p>If the Canton Fair organisers trust us with their official keepsake, your private-label gift line is in the same production environment. We handle design proof, laser cutting, engraving, colour printing, hand painting and retail-ready packaging in the same factory.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <RelatedLinks links={[
+    { title: 'Three Generations at Canton Fair', href: '/news/three-generations-canton-fair-2026/', text: 'The 40-year family story behind Luyi\u2019s Canton Fair legacy.' },
+    { title: 'Laser & UV Printing Line', href: '/news/laser-engraving-uv-printing-smart-line/', text: 'How Luyi\u2019s production line handles small-batch custom wooden gift boxes.' },
+    { title: 'Custom Manufacturing', href: '/custom-manufacturing/', text: 'OEM and ODM wooden gift box development from your artwork.' },
+  ]} />
+
+  <PageCta title="Need a Custom Commemorative or Gift Box?" description="Send us your artwork or idea. We review feasibility, material, finishing and packaging, then send a physical sample within 7–15 days." primary="Request a Quote" />
+</BaseLayout>

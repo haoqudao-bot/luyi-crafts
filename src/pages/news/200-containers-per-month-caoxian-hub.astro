@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '200 Containers per Month — Caoxian Wooden Craft Export Hub',
+  description: 'First-half 2026 exports hit US$20 million; full-year forecast US$40 million. Peak season runs 200 containers monthly to 50+ countries.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/container-loading-cosco.webp',
+  datePublished: '2026-09-18',
+  dateModified: '2026-09-18',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout
+  title="200 Containers per Month: Caoxian Export Hub | Luyi"
+  description="First-half 2026 exports hit US$20 million; full-year forecast US$40 million. Peak season runs 200 containers monthly to 50+ countries."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <InnerHero eyebrow="Export Data · 2026-09-18" title="200 Containers per Month" description="Inside Caoxian\u2019s wooden craft export hub — scale data from Luyi\u2019s 2026 production year." image="/images/factory/container-loading-cosco.webp" theme="dark" crumbs={[{ label: 'News', href: '/news/' }, { label: 'Export Data' }]} />
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container max-w-3xl">
+      <p class="eyebrow mb-3">The numbers</p>
+      <h2 class="section-heading !text-3xl mb-6">What “Scale” Looks Like at Our Factory</h2>
+
+      <img src="/images/factory/container-loading-cosco.webp" alt="COSCO container being loaded at Luyi Caoxian factory for export" class="w-full rounded-xl mb-8" loading="lazy" width="1200" height="675" />
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="soft-card p-5 text-center">
+          <p class="text-3xl font-extrabold text-[var(--color-wood)]">US$20M</p>
+          <p class="text-xs text-[var(--color-muted)] mt-1">Exports, H1 2026</p>
+        </div>
+        <div class="soft-card p-5 text-center">
+          <p class="text-3xl font-extrabold text-[var(--color-wood)]">US$40M</p>
+          <p class="text-xs text-[var(--color-muted)] mt-1">Forecast, full year 2026</p>
+        </div>
+        <div class="soft-card p-5 text-center">
+          <p class="text-3xl font-extrabold text-[var(--color-wood)]">200</p>
+          <p class="text-xs text-[var(--color-muted)] mt-1">Containers per month, peak season</p>
+        </div>
+        <div class="soft-card p-5 text-center">
+          <p class="text-3xl font-extrabold text-[var(--color-wood)]">50+</p>
+          <p class="text-xs text-[var(--color-muted)] mt-1">Countries shipped to</p>
+        </div>
+      </div>
+
+      <div class="prose-sm text-[var(--color-muted)] leading-relaxed space-y-5">
+        <p>Caoxian is known inside the industry as one of China’s wooden craft export clusters. Luyi is one of the long-established factories in this cluster, and our numbers are a useful reference point for buyers planning their 2027 seasonal ranges.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">Why scale matters for your season</h3>
+        <p>Seasonal buyers — Christmas, Halloween, Easter — share one problem: the sales window is short, and any production slip pushes you past the retailer shelf date. Factories running 200 containers a month have the line capacity, QC teams and export logistics to absorb last-minute volume changes.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">Product categories we export at scale</h3>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Home &amp; decor</strong> — wall clocks, perpetual calendars, puzzles, wall art</li>
+          <li><strong>Seasonal</strong> — Christmas ornaments, village scenes, advent calendars, Halloween, Easter</li>
+          <li><strong>Packaging</strong> — wooden gift boxes, storage crates, display stands</li>
+          <li><strong>Pet products</strong> — thousands of SKUs, one long-term customer alone ships 30+ containers weekly</li>
+          <li><strong>Outdoor &amp; garden</strong> — wooden planters, markers, seasonal decor</li>
+        </ul>
+
+        <p class="text-sm text-[var(--color-muted)]/80 italic mt-8">Sources: Heze China Net (Dec 2026), Heze Broadcasting Network, Caoxian pet industry feature.</p>
+      </div>
+    </div>
+  </section>
+
+  <RelatedLinks links={[
+    { title: 'Christmas Sourcing Timeline', href: '/resources/christmas-sourcing-timeline/', text: 'Plan your seasonal order around peak production capacity and shipping windows.' },
+    { title: 'About the Factory', href: '/about/', text: '200,000 sqm Caoxian factory exporting to 100+ countries since 1988.' },
+    { title: 'Three Generations at Canton Fair', href: '/news/three-generations-canton-fair-2026/', text: 'The 40-year family story behind Caoxian\u2019s wooden craft export cluster.' },
+  ]} />
+
+  <PageCta title="Planning Your 2027 Seasonal Order?" description="Peak production runs July–October for Christmas. Confirm your spec by April to lock line capacity." primary="Request a Quote" />
+</BaseLayout>

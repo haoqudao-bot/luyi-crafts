@@ -1,0 +1,74 @@
+﻿---
+import CategoryPage from '../../components/CategoryPage.astro';
+
+const products = [
+  { title: 'Custom Baptism Cross Names Prayer', image: '/images/easter/custom-baptism-cross-names-prayer/custom-baptism-cross-names-prayer-1.webp' },
+  { title: 'Custom Name Easter Egg Hanging Floral', image: '/images/easter/custom-name-easter-egg-hanging-floral/custom-name-easter-egg-hanging-floral-1.webp' },
+  { title: 'Easter Bunny Candy Cup Glasses Set', image: '/images/easter/easter-bunny-candy-cup-glasses-set/easter-bunny-candy-cup-glasses-set-1.webp' },
+  { title: 'Resurrection Eggs Puzzle Board Religious', image: '/images/easter/resurrection-eggs-puzzle-board-religious/resurrection-eggs-puzzle-board-religious-1.webp' },
+  { title: 'Wooden Standing Crosses Set Religious', image: '/images/easter/wooden-standing-crosses-set-religious/wooden-standing-crosses-set-religious-1.webp' },
+];
+
+const faqs = [
+  { q: 'What Easter products can be customized?', a: 'Examples include hanging eggs, bunny and chick cut-outs, basket tags, egg holders, tabletop figures, layered scenes and simple puzzle-style pieces. Product safety and age grading must be discussed before any item is marketed as a children’s toy or craft kit.' },
+  { q: 'Can names or seasonal wording be engraved?', a: 'Yes. Engraving and UV printing can be used for names, greetings, logos and artwork. For personalized variable text, confirm the file format, character limits, proof approval and packing method before production.' },
+  { q: 'What is the minimum order for Easter decorations?', a: 'From 500 pieces per single product/design. Below 3,000 pieces, orders are single-product/design only. Mixed orders from 3,000 pieces total may be discussed after reviewing designs, finishes, packaging and production timing.' },
+  { q: 'Can different Easter designs share one shipment?', a: 'Qualifying mixed orders may combine designs and categories from 3,000 pieces total, subject to compatibility and schedule. List each SKU, quantity, color, logo and packaging version separately in the RFQ.' },
+  { q: 'How early should Easter ranges be developed?', a: 'Start with the required retail or warehouse date and work backward through artwork, sampling, production, inspection and freight. Easter programs often share production planning with other seasonal ranges, so the schedule should be confirmed per order.' },
+];
+
+const related = [
+  { title: 'Unfinished Craft Blanks', text: 'Need the unpainted version of this shape? Same laser-cut wooden part, delivered blank.', href: '/wooden-craft-blanks/' },
+  { title: 'Custom Design', text: 'Turn sketches, reference photos or samples into a production-ready Easter decoration.', href: '/custom-manufacturing/' },
+  { title: 'Laser Cutting & Engraving', text: 'Understand artwork requirements, edge appearance and fine-detail limits for bunny and egg cutouts.', href: '/laser-cutting-engraving/' },
+];
+---
+<CategoryPage
+  title="Wholesale Wooden Easter Decorations China Manufacturer"
+  description="Wholesale wooden Easter decorations — bunny figures, egg holders, basket tags and spring tabletop pieces for retailers. MOQ 500 pcs; OEM logo and packaging."
+  eyebrow="Products · Easter & spring"
+  h1="Wholesale Wooden Easter Decorations China Manufacturer"
+  intro="Wooden Easter decorations and spring range for wholesale: bunny figures and chick cut-outs, Easter egg holders, hanging Easter ornaments, basket tags and spring tabletop pieces customized to your collection. Indoor or covered outdoor display options are reviewed on request. We support laser-cut shapes, engraved details, color printing and retail-ready packing."
+  image="/images/easter/custom-name-easter-egg-hanging-floral/custom-name-easter-egg-hanging-floral-1.webp"
+  crumb="Easter & Spring Decorations"
+  productsTitle="Easter Product Examples"
+  products={products}
+  heroTags={[
+    'Hanging egg ornaments with floral prints',
+    'Freestanding bunny and chick tabletop pieces',
+    'Custom-name pieces for Easter gift programs',
+  ]}
+  overviewTitle="Easter & Spring Decorations for Wholesale Ranges"
+  disclaimerIntro="The images show Easter and spring decorations developed for previous or existing ranges — hanging egg ornaments, bunny figures, basket tags and spring tabletop scenes. They are construction and finishing examples, not ready-to-ship stock."
+  factoryStory="Luyi Crafts has been making wooden seasonal decorations at our Caoxian factory since 1988. Easter is a Q1 retail window — buyers typically confirm designs by November for February container loading before March shelf arrival."
+  orderPlanningIntro="Use these as a starting point for your Easter RFQ. Final dimensions, egg hanger loop, floral print colors, bunny ear finish and packaging depend on the approved design."
+  highlights={[
+    'Hanging ornaments, basket tags and place-name pieces',
+    'Freestanding bunny, egg and spring tabletop designs',
+    'Personalized names, messages and brand artwork',
+    'Laser-cut plywood or MDF with print and finishing options',
+    'Set assembly, hangtags and individual gift packaging',
+    'Age grading and compliance reviewed for toys or children’s craft kits',
+    'ISO 9001 certified factory — BSCI, FSC, SEDEX, SCAN available on request',
+  ]}
+  specColumns={['Tags, hanging eggs & cut-outs', 'Stands, holders & assembled sets']}
+  specRows={[
+    { parameter: 'Common uses', values: ['Easter baskets, gifts, home décor and seasonal promotions', 'Tabletop displays, egg presentation and gift sets'] },
+    { parameter: 'MOQ', values: ['From 500 pcs per design', 'From 500 pcs per design; multi-piece sets quoted by components and assembly'] },
+    { parameter: 'Materials', values: ['Plywood, MDF or suitable solid wood', 'Plywood, MDF, solid wood or approved mixed materials'] },
+    { parameter: 'Artwork', values: ['Vector text, names, logos, cut outlines and print files', 'Layer files, assembly drawing, colors and packaging artwork'] },
+    { parameter: 'Packaging', values: ['Bulk packs, OPP bags, hangtags or custom cards', 'Sets, boxes, protective inserts, labels and carton assortment'] },
+    { parameter: 'Lead time', values: ['Confirmed after design, finish and quantity review', 'Confirmed after component, assembly and packing review'] },
+  ]}
+  timeline={{ title: 'Send us your Easter artwork, target quantity and delivery date.', text: 'We review material, finishing and freight requirements together and quote within 1–2 working days.' }}
+  faqs={faqs}
+  related={related}
+  priceTable={[
+    { product: 'Hanging Easter Egg Ornaments', unitPrice: 'US$0.45 – 1.90/pc', moq: '500 pcs', note: 'Flat plywood cut-out, printed or engraved' },
+    { product: 'UV-Printed Layered Bunny Figures', unitPrice: 'US$1.20 – 2.30/pc', moq: '500 pcs', note: '2–3 layer stacked bunny or chick shapes' },
+    { product: 'Easter Bunny Tabletop Stands', unitPrice: 'US$2.00 – 8.00/pc', moq: '200 pcs', note: 'Freestanding figures, egg-holder stands' },
+    { product: 'Personalized Basket Tags', unitPrice: 'US$0.30 – 1.20/pc', moq: '500 pcs', note: 'Custom engraved names with hole and string' },
+    { product: 'Easter Puzzle & Craft Kits', unitPrice: 'US$2.50 – 7.00/kit', moq: '200 sets', note: 'Component sets; age grading and compliance to be confirmed' },
+    { product: 'DIY Easter Egg Boxes & Crates', unitPrice: 'US$3.00 – 12.00/pc', moq: '300 pcs', note: 'Bunny baskets, small storage crates' },
+  ]}
+/>

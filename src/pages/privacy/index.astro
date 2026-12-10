@@ -1,0 +1,69 @@
+﻿---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import { site } from '../../data/site';
+
+const lastUpdated = 'December 5, 2026';
+---
+<BaseLayout title="Privacy Policy" description="How Luyi Crafts handles RFQ details, uploaded drawings, business contact information, form delivery and optional analytics." noindex={false}>
+  <InnerHero eyebrow="Legal" title="Privacy Policy" description="This policy explains what information this website collects, why it is used and the choices available for optional analytics." crumbs={[{ label: 'Privacy Policy' }]} />
+
+  <section class="py-16 bg-white">
+    <div class="site-container max-w-4xl prose-legal">
+      <p><strong>Last updated:</strong> {lastUpdated}. This English policy is the website version for {site.legalName} and the Luyi Crafts website. It should be reviewed by a qualified legal adviser before publication in the EEA, UK, California or other regulated markets.</p>
+
+      <h2>1. Information we collect</h2>
+      <p>When you submit an inquiry or RFQ, we may collect your name, business email address, company name, country, product category, estimated quantity, target delivery date, project description and any drawings, reference images or other files you choose to upload. If you contact us by email or telephone, we receive the information contained in that communication.</p>
+      <p>If analytics are enabled and you accept optional storage, we may collect technical and usage information such as browser type, device category, approximate location derived from IP address, pages viewed, referral source and interaction data. We do not intentionally collect sensitive personal information through this website.</p>
+
+      <h2>2. How we use information</h2>
+      <ul>
+        <li>To respond to inquiries and provide product, sample or quotation information.</li>
+        <li>To evaluate feasibility, prepare pricing and manage sample or production requests.</li>
+        <li>To communicate about orders, packaging, inspection, shipment and after-sales issues.</li>
+        <li>To protect our business against spam, fraud and unauthorized use.</li>
+        <li>To understand website usage and improve content when optional analytics are accepted.</li>
+      </ul>
+      <p>We do not sell your personal information. Custom drawings, product designs and uploaded files are handled according to the confidentiality or NDA terms agreed with your company.</p>
+
+      <h2>3. Legal bases and consent</h2>
+      <p>Where applicable law requires a legal basis, inquiry and contract-related processing may be based on taking steps at your request before entering a contract, performing a contract, complying with legal obligations or pursuing legitimate business interests such as responding to a business inquiry. Optional analytics storage is based on your consent and is not loaded unless you accept it. You may withdraw consent by clearing this site’s stored cookie preference or contacting us.</p>
+
+      <h2>4. Form delivery and service providers</h2>
+      <p>When the inquiry form is configured, form submissions are processed by Cloudflare Pages Functions and delivered to our business email through the Resend email API. The website does not store submitted inquiry data on a public server.</p>
+      <p>If enabled after consent, Google Analytics 4 and Microsoft Clarity may use cookies or similar technologies to measure website use. Their privacy policies and data-processing terms apply. IP anonymization or equivalent settings may be used where supported. Advertising cookies are not enabled by this website.</p>
+      <p>Other providers may include our website host, email provider, IT service providers and logistics or inspection partners when necessary to handle an order. We share only the information needed for the relevant service and expect appropriate confidentiality and security measures.</p>
+
+      <h2>5. Cookie preferences</h2>
+      <p>You can change your optional analytics choice at any time using the button below. Necessary website storage used to remember this preference remains active.</p>
+      <button id="privacy-cookie-settings" type="button" class="btn-outline my-4">Cookie Preferences</button>
+
+      <h2>6. International transfers</h2>
+      <p>Our company and operational teams are located in China. Website, email, form and analytics providers may process data in other countries. Where required, appropriate safeguards for international transfers—such as standard contractual clauses or other legally recognized mechanisms—should be implemented with the relevant providers before launch.</p>
+
+      <h2>7. Data retention</h2>
+      <p>Inquiry records are retained for as long as needed to respond, maintain business records, resolve disputes and fulfill contractual, tax, customs or other legal obligations. Retention periods vary with the nature of the inquiry and the applicable requirements. Uploaded design files may be retained for project communication unless a shorter period or deletion is agreed.</p>
+
+      <h2>8. Your rights</h2>
+      <p>Depending on your location, you may have the right to request access, correction, export or deletion of your personal information, object to or restrict certain processing, withdraw consent for optional analytics and lodge a complaint with a data-protection authority. Rights related to an existing contract or legal record may be subject to exceptions. To make a request, contact us using the details below.</p>
+
+      <h2>9. Security</h2>
+      <p>We use reasonable administrative and technical measures intended to protect business information and inquiry records. No internet transmission or storage system can be guaranteed to be completely secure, so confidential designs should be shared only through agreed channels and under an NDA where appropriate.</p>
+
+      <h2>10. Business visitors and children</h2>
+      <p>This website is intended for business buyers and is not directed to children. It does not knowingly collect personal information from children. Products described on this site may be decorations or general-use crafts; any classification as a children’s product or toy requires separate specification and compliance review.</p>
+
+      <h2>11. Changes to this policy</h2>
+      <p>We may update this policy when website tools, business practices or legal requirements change. The “last updated” date shows the latest revision. Material changes should be reviewed before continued use of the website.</p>
+
+      <h2>12. Contact</h2>
+      <p>Privacy requests and questions about this policy should be sent to <a href={`mailto:${site.email}`}>{site.email}</a>, or by post to {site.address}. Please include enough information for us to identify the relevant inquiry or business record.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.getElementById('privacy-cookie-settings')?.addEventListener('click', () => {
+    window.reopenCookiePreferences?.();
+  });
+</script>

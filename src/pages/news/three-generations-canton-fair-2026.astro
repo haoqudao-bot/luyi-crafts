@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+// Article JSON-LD for Google rich snippets + AI citation
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Three Generations at the Canton Fair — From Two Baskets of Wicker to Global Export',
+  description: 'How a Caoxian farmer carried two baskets of wickerwork into the 1986 Canton Fair — and built a wooden craft export business run by his son and grandson for 40 years.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/liu-three-generation-booth-2026.webp',
+  datePublished: '2026-10-31',
+  dateModified: '2026-10-31',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout
+  title="Three Generations at the Canton Fair | Luyi"
+  description="How a Caoxian farmer carried two baskets of wickerwork into the 1986 Canton Fair — and built a wooden craft export business run by his son and grandson for 40 years."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <InnerHero eyebrow="Canton Fair Story · 2026-10-31" title="Three Generations, One Canton Fair Photo" description="74-year-old Liu Zhenyi, 49-year-old Liu Tao, and 26-year-old Liu Zhaokun — three generations of the Luyi family, photographed together at the 140th Canton Fair." image="/images/factory/liu-three-generation-booth-2026.webp" theme="dark" crumbs={[{ label: 'News', href: '/news/' }, { label: 'Three Generations at Canton Fair' }]} />
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container max-w-3xl">
+      <p class="eyebrow mb-3">The story</p>
+      <h2 class="section-heading !text-3xl mb-6">From Two Baskets of Wicker to a Global Wooden Craft Business</h2>
+
+      <img src="/images/factory/liu-three-generation-booth-2026.webp" alt="Three generations of the Liu family photographed together at the Luyi booth, 140th Canton Fair" class="w-full rounded-xl mb-4" loading="lazy" width="1200" height="675" />
+      <p class="text-xs text-[var(--color-muted)]/70 mb-8 -mt-4">At the 140th Canton Fair — Liu Zhenyi, Liu Tao and Liu Zhaokun, three generations of the family.</p>
+
+      <div class="prose-sm text-[var(--color-muted)] leading-relaxed space-y-5">
+        <p>In the Canton Fair 70th Anniversary exhibition cabinet, a few worn items are on display: a stack of yellowed entry passes — sessions 62, 63, 65 and onwards — preserved by a businessman from Shandong named <strong>Liu Zhenyi</strong>.</p>
+
+        <img src="/images/factory/liu-zhenyi-vintage-passes-stack.webp" alt="Stack of vintage Canton Fair entry passes kept by Liu Zhenyi from sessions 67 through 87" class="w-full rounded-xl my-6" loading="lazy" width="1200" height="675" />
+        <p class="text-xs text-[var(--color-muted)]/70 mb-8 -mt-4">Liu Zhenyi's original Canton Fair entry passes — sessions 67, 72, 75, 79, 82, 85, 86 and 87 — now displayed in the Canton Fair 70th Anniversary exhibition cabinet.</p>
+
+        <p>In 1986, a 32-year-old Liu Zhenyi carried a letter of introduction, two baskets and four wicker pieces into the Liuhua Pavilion for the first time. He was a farmer who felt he did not belong at a national trade show. His original reason for going into foreign trade was simple: he needed work he could do at home, to raise a young son who had lost his mother.</p>
+
+        <p>Forty years later, at the 140th Canton Fair in the Pazhou complex, Liu Zhenyi — now 74 — stood beside his 49-year-old son Liu Tao and 26-year-old grandson Liu Zhaokun in front of their own branded booth. What began as two baskets of wicker is now a Caoxian wooden craft exporter shipping 240+ containers a month to 100+ countries.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">First generation — breaking in with two baskets</h3>
+
+        <p>At 32, Liu Zhenyi had taken a job as a quality inspector at the Caoxian Foreign Trade Company. The letter of introduction got him an entry pass to the 62nd Canton Fair. He walked into Liuhua Pavilion and saw foreign buyers lining up, arriving in private cars. He carried two baskets and four wicker pieces, nervous, watching salesmen negotiate.</p>
+
+        <p>The wooden baskets he brought were bought by a German buyer — a relationship that lasted more than 20 years.</p>
+
+        <p>Liu Zhenyi's entry into foreign trade grew out of personal hardship. He had left school at 14 to make bricks in a kiln. At 24, his wife died of congenital heart disease, leaving him with a baby son. He learned to weave baskets at home so he could earn a living while raising the child.</p>
+
+        <p>His earliest partners — Yi Changzhong and Zhang Hongkui — remember the pioneer years: they made samples for state-owned foreign trade companies, which then showed them to overseas buyers. Buyers held all the bargaining power. It was only in 1996 that Liu Zhenyi secured his own booth at Liuhua Pavilion — a small step for him, but an early sign that Chinese private manufacturers could claim their own pricing power.</p>
+
+        <p>To absorb the volatility of export orders ("rush overtime one day, idle the next"), he developed a "factory plus rural households" model — sharing orders with nearby villages to keep delivery reliable while raising rural incomes. Today, Caoxian's wood-and-wicker industry employs over 100,000 people, with an output value exceeding RMB 50 billion. Liu Zhenyi set the company's allocation principle: "State first, then collective, then individual." At its peak, Luyi paid RMB 50 million a year in taxes, with annual exports reaching USD 100 million.</p>
+
+        <img src="/images/factory/liu-zhenyi-103rd-canton-fair.webp" alt="Liu Zhenyi and team photographed outside the Liuhua Pavilion at the 103rd Canton Fair" class="w-full rounded-xl my-6" loading="lazy" width="1200" height="675" />
+        <p class="text-xs text-[var(--color-muted)]/70 mb-8 -mt-4">Liu Zhenyi (second from left) and colleagues at the entrance of the old Liuhua Pavilion, 103rd Canton Fair. The glass facade and inflatable session balloons are still visible.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">Second generation — from sideways-in booth to green compliance</h3>
+
+        <p>Liu Tao grew up seeing his father leave for Guangzhou with samples. In 1987, still in middle school, he accompanied his father on a holiday trip to deliver samples. He decided then that he would carry the foreign trade business forward. Because his father could not speak English and had to rely on trading companies, Liu Tao deliberately studied English at a foreign trade school.</p>
+
+        <p>He still remembers Luyi's first booth: Room 12 at Liuhua Pavilion, one-third of a 3×3 metre stand — buyers had to turn sideways to step in. It was there that Liu Tao met a Canadian retailer with just 38 stores. That relationship grew over the years into a chain of more than 1,000 stores today.</p>
+
+        <p>When Liu Tao took over, the easy days were over. Buyers no longer walked in automatically. The industry faced internal price wars and rising trade barriers. His response was a "green moat": facing EU restrictions on wooden products, Luyi shifted to bamboo alternatives, pressed wood offcuts into recycled board, replaced chemical glue with corn-based edible adhesive, switched to recyclable packaging, installed solar power on factory roofs, and moved logistics onto China-Europe rail.</p>
+
+        <p>From competing on scale and price, the second generation is now competing on carbon footprint and environmental compliance.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">Third generation — four languages and digital sampling</h3>
+
+        <p>Liu Zhenyi sent his grandson abroad to study languages. Today, Liu Zhaokun — class of 2000 — speaks English, French, Spanish and Japanese. He first joined his grandfather and father at the Canton Fair in 2021, at age 21.</p>
+
+        <p>His way of working is different. Where the previous generations carried wooden samples on a table, Liu Zhaokun works with digital design and electronic sampling. He combines traditional craftsmanship with rapid digital rendering to bring wooden and garden products to market faster.</p>
+
+        <p>At the 140th Canton Fair, a buyer walked up with a concept for a wooden pet house — no drawings, just a verbal description of shape, size and style. Liu Zhaokun's AI design team built a 3D model on the spot, rendered it live, and produced a visual proposal within minutes. The buyer committed on the spot.</p>
+
+        <p>The family's worn Canton Fair passes have been borrowed by the organisers and placed in the Liuhua Pavilion display cabinet — a quiet timeline of a farmer's 40-year relationship with China's largest trade show.</p>
+
+        <p>Asked what he would say to his 32-year-old grandfather in 1986 if he could travel back, Liu Zhaokun did not outline a grand business plan. He simply said: "Thank you for your hard work, which created the good future of our factory."</p>
+
+      </div>
+    </div>
+  </section>
+
+  <RelatedLinks links={[
+    { title: 'Canton Fair Gift Box Story', href: '/news/luyi-canton-fair-commemorative-gift-box/', text: 'How Luyi was chosen to design the official Canton Fair commemorative wooden gift box.' },
+    { title: 'AI Design on the Fair Floor', href: '/news/ai-design-canton-fair-third-generation/', text: 'How the third generation brings AI design tools to product development.' },
+    { title: 'Export Scale Data', href: '/news/200-containers-per-month-caoxian-hub/', text: 'First-half 2026 exports hit US$20 million — inside Caoxian\u2019s wooden craft export hub.' },
+  ]} />
+
+  <PageCta title="Planning to Visit the Next Canton Fair?" description="We exhibit at every April and October session. Contact us ahead of time and we will reserve time at our booth for your team." primary="Request a Quote" />
+</BaseLayout>

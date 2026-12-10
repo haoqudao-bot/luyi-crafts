@@ -1,0 +1,75 @@
+﻿---
+import { site } from '../data/site';
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-[var(--color-navy-deep)] text-white">
+  <div class="site-container py-14 lg:py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div class="lg:col-span-1">
+        <a href="/" class="flex items-center gap-3 mb-5" aria-label="Luyi Crafts home">
+          <img src="/images/luyi-logo.svg" alt="Luyi Crafts logo" width="44" height="44" class="w-11 h-11 object-contain" />
+          <span class="text-lg font-bold text-white">Luyi Crafts</span>
+        </a>
+        <p class="text-sm leading-relaxed text-white/55">Custom wooden seasonal decorations, signs, tabletop pieces and gift products for wholesale buyers. OEM &amp; ODM since 1988.</p>
+        <a href="/contact/" class="inline-flex items-center gap-2 mt-5 text-sm font-bold text-[#c5a47d] hover:text-white">Request a quote →</a>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold mb-5 uppercase tracking-wider">Products</h2>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a href="/products/" class="hover:text-white">All Products</a></li>
+          <li><a href="/wooden-christmas-ornaments/" class="hover:text-white">Christmas</a></li>
+          <li><a href="/wooden-easter-decorations/" class="hover:text-white">Easter &amp; Spring</a></li>
+          <li><a href="/wooden-halloween-autumn-decorations/" class="hover:text-white">Halloween &amp; Autumn</a></li>
+          <li><a href="/wooden-signs/" class="hover:text-white">Signs, Clocks & Photo Frames</a></li>
+          <li><a href="/wooden-tabletop-decorations/" class="hover:text-white">Tabletop Decor</a></li>
+          <li><a href="/wooden-craft-blanks/" class="hover:text-white">Unfinished Blanks</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold mb-5 uppercase tracking-wider">Custom Manufacturing</h2>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a href="/custom-manufacturing/" class="hover:text-white">OEM &amp; ODM Process</a></li>
+          <li><a href="/laser-cutting-engraving/" class="hover:text-white">Laser Cutting &amp; Engraving</a></li>
+          <li><a href="/custom-manufacturing/#rfq-checklist" class="hover:text-white">RFQ Checklist</a></li>
+          <li><a href="/contact/" class="hover:text-white">Request a Quote</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold mb-5 uppercase tracking-wider">Company &amp; Resources</h2>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a href="/about/" class="hover:text-white">About Us</a></li>
+          <li><a href="/customer-stories/" class="hover:text-white">Customer Stories</a></li>
+          <li><a href="/resources/" class="hover:text-white">All Buyer Guides</a></li>
+          <li><a href="/resources/moq-and-mixed-orders-guide/" class="hover:text-white">MOQ &amp; Mixed Orders</a></li>
+          <li><a href="/resources/laser-engraving-vs-uv-printing/" class="hover:text-white">Laser vs UV Printing</a></li>
+          <li><a href="/resources/christmas-sourcing-timeline/" class="hover:text-white">Christmas Timeline</a></li>
+          <li><a href="/faq/" class="hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold mb-5 uppercase tracking-wider">Contact</h2>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a href={`mailto:${site.email}`} class="hover:text-white break-all">{site.email}</a></li>
+          {site.phone && <li><a href={site.phoneHref} class="hover:text-white">{site.phone}</a></li>}
+          <li class="leading-relaxed">{site.address}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 mt-12 pt-7 flex flex-col items-center gap-4">
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/45">
+        <a href="/privacy/" class="hover:text-white transition-colors">Privacy Policy</a>
+        <span class="text-white/20">·</span>
+        <a href="/terms/" class="hover:text-white transition-colors">Terms of Service</a>
+        <span class="text-white/20">·</span>
+        <a href="/cookie/" class="hover:text-white transition-colors">Cookie Policy</a>
+      </div>
+      <p class="text-xs text-white/35 text-center">© {currentYear} {site.legalName}. All rights reserved. &nbsp;|&nbsp; Luyi Crafts is an export product line of Caoxian Luyi Wood Industry Co., Ltd.</p>
+    </div>
+  </div>
+</footer>

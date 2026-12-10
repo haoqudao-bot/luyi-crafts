@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+
+// 16 verified customers — split into 2 rows for the logo wall
+const bigBrands = [
+  'Dollarama', 'Michaels', 'Walmart', 'Target', 'Daiso', 'Cotton On Group', 'Multicraft', 'Front Of The House'
+];
+const specialtyBrands = [
+  'Plaid Enterprises', 'Woodpeckers Crafts', 'Sierra Pacific Crafts', 'Midwest Design Imports',
+  'Seasonal Packaging', 'Jewish Educational Toys', 'Bucket Wonders', 'Grace Management'
+];
+
+// 6 deep-dive case studies
+const cases = [
+  {
+    client: 'Dollarama',
+    country: 'Canada',
+    scale: '504 containers · 3,348,078 kg total',
+    products: 'Wooden birdhouses, garden decorations, outdoor wood crafts',
+    evidence: 'US Customs records show 504 shipments from Caoxian Luyi to Dollarama since 2008, including a 2021 shipment of 1,954 cartons of wooden trailer-shaped birdhouses.',
+    role: 'OEM manufacturer — produced under Dollarama seasonal catalog specifications',
+    source: 'Can be verified through US Customs records (ImportGenius)',
+    link: { text: 'See outdoor & garden products', href: '/custom-manufacturing/' },
+  },
+  {
+    client: 'Michaels Stores',
+    country: 'USA',
+    scale: '194 orders on supply chain database',
+    products: 'Wooden craft blanks, seasonal ornaments, DIY supplies',
+    evidence: 'Supply chain database Matchory lists 194 orders from Michaels Stores Procurement to Caoxian Luyi, making us one of their wooden craft suppliers.',
+    role: 'OEM supplier — Michaels Stores Procurement direct sourcing',
+    source: 'Can be verified through supply chain database (Matchory)',
+    link: { text: 'See craft blanks & seasonal decor', href: '/wooden-craft-blanks/' },
+  },
+  {
+    client: 'Front Of The House',
+    country: 'Miami, FL, USA',
+    scale: '177 orders on supply chain database',
+    products: 'Wooden birdhouses, kitchen utensils, charcuterie boards',
+    evidence: 'Front Of The House is a leading US restaurant supply importer. Matchory lists 177 orders from Caoxian Luyi since 2006.',
+    role: 'Long-term custom manufacturer — 18+ years partnership',
+    source: 'Can be verified through supply chain database (Matchory)',
+    link: { text: 'See custom manufacturing', href: '/custom-manufacturing/' },
+  },
+  {
+    client: 'Multicraft Imports',
+    country: 'Ottawa, Canada',
+    scale: '425 import records',
+    products: 'Wooden crafts, home decor items',
+    evidence: 'Panjiva and ImportInfo list 425 import records from Caoxian Luyi to Multicraft Imports, a well-known Canadian gift wholesaler.',
+    role: 'Long-term OEM partner — multi-product categories',
+    source: 'Can be verified through US Customs records (Panjiva / ImportInfo)',
+    link: { text: 'See tabletop & home decor', href: '/wooden-tabletop-decorations/' },
+  },
+  {
+    client: 'Plaid Enterprises',
+    country: 'Norcross, GA, USA',
+    scale: '30 containers · 200,575 kg total',
+    products: 'Wooden craft surfaces, cut-outs, seasonal decoration blanks',
+    evidence: 'Pietra platform lists Caoxian Luyi Guangfa as a vetted supplier, with Plaid Enterprises Inc as a notable past client.',
+    role: 'Custom manufacturer — Plaid DIY wooden craft products',
+    source: 'Can be verified through Pietra platform supplier profile',
+    link: { text: 'See craft blanks & cut-outs', href: '/wooden-craft-blanks/' },
+  },
+  {
+    client: 'Cotton On Group',
+    country: 'Australia',
+    scale: '3 consecutive years on supplier list (2016–2018)',
+    products: 'Wooden home decor, gift items, seasonal accessories',
+    evidence: 'Cotton On Group publicly discloses its supplier list — Caoxian Luyiguangfa Art & Craft appears on the 2016, 2017 and 2018 official supplier disclosure PDFs.',
+    role: 'Custom OEM — seasonal home decor and gift items',
+    source: 'Can be verified through Cotton On Group public supplier disclosure',
+    link: { text: 'See seasonal & home decor', href: '/wooden-christmas-ornaments/' },
+  },
+];
+
+// Product category → customer mapping
+const categoryMap = [
+  { category: 'Seasonal Decorations & Holiday Gifts', customers: 'Michaels, Plaid, Dollarama, Cotton On, Seasonal Packaging' },
+  { category: 'DIY Craft Blanks & Cut-Outs', customers: 'Woodpeckers Crafts, Bucket Wonders, Plaid Enterprises, Sierra Pacific Crafts' },
+  { category: 'Outdoor Garden & Birdhouses', customers: 'Dollarama, Front Of The House, Midwest Design Imports' },
+  { category: 'Home Decor & Tabletop', customers: 'Walmart, Target, Daiso, Multicraft, Amby International' },
+  { category: 'Kitchenware & Charcuterie Boards', customers: 'Front Of The House, Packnwood' },
+];
+
+// Geographic distribution — no percentages, just country coverage
+const geoDistribution = [
+  { region: 'North America', detail: 'USA, Canada — Michaels, Dollarama, Multicraft, Front Of The House, Woodpeckers' },
+  { region: 'Europe', detail: 'UK, Germany, France, Netherlands, Spain — retail chains and gift importers' },
+  { region: 'Australia / Oceania', detail: 'Cotton On Group, Australian seasonal retailers' },
+  { region: 'Asia & Middle East', detail: 'Japan (Daiso), UAE, Saudi Arabia, Southeast Asia — specialty importers' },
+];
+
+// BreadcrumbList JSON-LD
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://woodcraftsfactory.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Customer Stories", "item": "https://woodcraftsfactory.com/customer-stories/" }
+  ]
+};
+---
+
+<BaseLayout
+  title="Customer Stories: Who Manufactures with Luyi Crafts"
+  description="Verified US Customs records and public supplier lists — see the retail chains, gift importers and DIY brands that manufacture with Caoxian Luyi: Michaels, Walmart, Target, Dollarama, Cotton On and more."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <InnerHero
+    eyebrow="Customer Stories"
+    title="Trusted by Retailers, Gift Importers and DIY Brands in 100+ Countries"
+    subtitle="Since 1988, Caoxian Luyi Wood Industry has manufactured wooden products for leading retail chains, gift importers, DIY craft brands and designers worldwide. The customers listed below can be verified through US Customs records, public supplier disclosures and our own factory records."
+    description="Since 1988, Caoxian Luyi Wood Industry has manufactured wooden products for leading retail chains, gift importers, DIY craft brands and designers worldwide."
+    crumbs={[{ label: 'Customer Stories' }]}
+    align="center"
+  />
+
+  {/* Logo Wall — 16 customers */}
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="eyebrow mb-3">Our Buyers</p>
+      <h2 class="text-3xl font-bold text-[var(--color-navy)] mb-2">Retail & Wholesale Brands</h2>
+      <p class="text-[var(--color-muted)] mb-10">A selection of verified customers — retail chains, gift importers and DIY brands who have placed repeat orders with us.</p>
+
+      {/* Row 1 — 8 big brands */}
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 mb-6">
+        {bigBrands.map(brand => (
+          <div class="bg-[var(--color-cream)] rounded-lg px-4 py-6 text-center">
+            <p class="font-semibold text-[var(--color-navy)] text-sm">{brand}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Row 2 — 8 specialty brands */}
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+        {specialtyBrands.map(brand => (
+          <div class="bg-[var(--color-cream)] rounded-lg px-4 py-6 text-center">
+            <p class="font-semibold text-[var(--color-navy)] text-sm">{brand}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 6 Deep-Dive Case Studies */}
+  <section class="py-16 bg-[var(--color-cream)]">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="eyebrow mb-3">Case Studies</p>
+      <h2 class="text-3xl font-bold text-[var(--color-navy)] mb-2">Deep-Dive Buyer Stories</h2>
+      <p class="text-[var(--color-muted)] mb-10">Six verified partnerships — with import volume, product categories and how we work together.</p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {cases.map(c => (
+          <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+            <h3 class="text-lg font-bold text-[var(--color-navy)] mb-1">{c.client}</h3>
+            <p class="text-xs text-[var(--color-muted)] mb-3">{c.country} · {c.scale}</p>
+            <p class="text-sm text-[var(--color-text)] mb-3"><strong class="text-[var(--color-navy)]">Products:</strong> {c.products}</p>
+            <p class="text-sm text-[var(--color-text)] mb-3">{c.evidence}</p>
+            <p class="text-sm text-[var(--color-text)] mb-3"><strong class="text-[var(--color-navy)]">Our role:</strong> {c.role}</p>
+            <p class="text-xs text-[var(--color-muted)] border-t border-[var(--color-border)] pt-3">{c.source}</p>
+            {c.link && <a href={c.link.href} class="inline-block mt-3 text-sm font-semibold text-[var(--color-wood)] hover:text-[var(--color-navy)]">{c.link.text} →</a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Category → Customer Mapping */}
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="eyebrow mb-3">Product Coverage</p>
+      <h2 class="text-3xl font-bold text-[var(--color-navy)] mb-2">Product Categories Our Buyers Source</h2>
+      <p class="text-[var(--color-muted)] mb-10">Our buyers span five product categories — see which brands source each category from us.</p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--color-border)]">
+              <th class="py-4 pr-4 font-semibold text-[var(--color-navy)]">Product Category</th>
+              <th class="py-4 font-semibold text-[var(--color-navy)]">Verified Customers</th>
+            </tr>
+          </thead>
+          <tbody>
+            {categoryMap.map(row => (
+              <tr class="border-b border-[var(--color-border)]">
+                <td class="py-4 pr-4 font-medium text-[var(--color-text)]">{row.category}</td>
+                <td class="py-4 text-[var(--color-muted)]">{row.customers}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* Geographic Distribution */}
+  <section class="py-16 bg-[var(--color-cream)]">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="eyebrow mb-3">Export Footprint</p>
+      <h2 class="text-3xl font-bold text-[var(--color-navy)] mb-2">Where Our Buyers Are</h2>
+      <p class="text-[var(--color-muted)] mb-10">100+ countries across five continents — from North America to Europe, Australia and Asia.</p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {geoDistribution.map(g => (
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <p class="font-semibold text-[var(--color-navy)] mb-2">{g.region}</p>
+            <p class="text-sm text-[var(--color-muted)]">{g.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PageCta
+    title="Want to Join These Brands?"
+    text="Whether you're a retail chain, a gift importer, or a DIY brand — our 35 years of export experience, ISO/BSCI/FSC certified factory, and 240+ containers per month capacity can support your wooden product line."
+    buttonText="Request a Quote Today"
+    href="/contact/"
+  />
+</BaseLayout>

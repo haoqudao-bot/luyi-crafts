@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'From Handmade to Smart Factory — Our Laser & UV Printing Line',
+  description: 'New laser-engraving and UV-printing equipment turns small-batch customisation into stable mass production at Luyi Crafts.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/workshop-production-line.webp',
+  datePublished: '2026-08-10',
+  dateModified: '2026-08-10',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout
+  title="Laser & UV Printing Line at Luyi Factory | Luyi"
+  description="New laser-engraving and UV-printing equipment turns small-batch customisation into stable mass production at Luyi Crafts."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <InnerHero eyebrow="Production · 2026-08-10" title="From Handmade to Smart Factory" description="How Caoxian\u2019s wooden craft industry upgraded from raw-board export to laser-cutting, engraving and colour-printing lines." image="/images/factory/workshop-production-line.webp" theme="dark" crumbs={[{ label: 'News', href: '/news/' }, { label: 'Production Upgrade' }]} />
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container max-w-3xl">
+      <p class="eyebrow mb-3">The upgrade</p>
+      <h2 class="section-heading !text-3xl mb-6">Three Machines That Changed What We Can Do</h2>
+
+      <img src="/images/factory/workshop-production-line.webp" alt="Luyi production line" class="w-full rounded-xl mb-8" loading="lazy" width="1200" height="675" />
+
+      <div class="prose-sm text-[var(--color-muted)] leading-relaxed space-y-5">
+        <p>For decades, Caoxian’s wooden industry was known for raw paulownia boards and rough semi-finished carvings shipped to trading companies. Today, Luyi’s production line is a different environment — and that matters to buyers who need custom engraving, colour printing or small-batch personalisation.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">Equipment we’ve added in the past two years</h3>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Laser cutting</strong> — shapes, silhouettes, fine details down to 0.5mm on plywood up to 12mm</li>
+          <li><strong>Laser engraving</strong> — permanent tonal marks for names, dates, logos and fonts</li>
+          <li><strong>UV colour printing</strong> — full-colour artwork on prepared wood surfaces</li>
+          <li><strong>Marking &amp; labelling</strong> — SKU, barcode, country-of-origin marks at the packing station</li>
+        </ul>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">What this means for buyers</h3>
+        <p>Small-batch customisation — once a manual, expensive, error-prone process — now runs on the same line as bulk production. Your personalised line, your engraved gift range or your colour-printed seasonal collection no longer requires a separate production run.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">What we still do by hand</h3>
+        <p>Hand painting, three-dimensional assembly, and final packing inspection. Machine-precise cutting and printing, human-finished surface detail — that combination is what buyers see on the sample table.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <RelatedLinks links={[
+    { title: 'Laser Cutting & Engraving', href: '/laser-cutting-engraving/', text: 'Precision laser cutting and engraving for wooden ornaments, signs and custom logos.' },
+    { title: 'Laser vs UV Buyer Guide', href: '/resources/laser-engraving-vs-uv-printing/', text: 'Compare engraving, UV printing and colour reproduction for wooden product ranges.' },
+    { title: 'Custom Manufacturing', href: '/custom-manufacturing/', text: 'OEM, ODM and private label wooden crafts with laser cutting and UV printing in-house.' },
+  ]} />
+
+  <PageCta title="Want to See the Line in Person?" description="We arrange live video factory tours for overseas buyers. Walk the laser cutting, UV printing and packing stations with our production team." primary="Request a Quote" />
+</BaseLayout>

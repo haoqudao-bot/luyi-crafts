@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  /* Luyi visual system — G2 direction: warm wood, deep navy, cream */
+  --color-wood: #8B5A2B;
+  --color-wood-light: #C89B6A;
+  --color-oak: #b7834d;
+  --color-navy: #123d2e;
+  --color-navy-deep: #0a2a1f;
+  --color-cream: #faf8f3;
+  --color-sand: #f1eadf;
+  --color-charcoal: #202923;
+  --color-muted: #626c65;
+  --color-border: #e3e2da;
+
+  --font-display: 'Manrope', 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-serif: 'Manrope', 'Segoe UI', sans-serif;
+  --font-sans: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-wood-light);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-wood);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-container { padding-inline: 1.5rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .site-container { padding-inline: 2rem; }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--color-wood);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 4px;
+    background: var(--color-wood);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-navy);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgb(27 58 92 / 16%);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.75rem;
+    border: 1px solid rgb(27 58 92 / 25%);
+    border-radius: 4px;
+    color: var(--color-navy);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-wood);
+    background: rgb(255 255 255 / 60%);
+  }
+
+  .section-heading {
+    color: var(--color-navy);
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.15;
+    font-weight: 500;
+  }
+
+  .body-large {
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .soft-card {
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgb(26 26 26 / 4%);
+  }
+
+  .image-zoom img {
+    transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+
+  .image-zoom:hover img {
+    transform: scale(1.045);
+  }
+
+  /* Form inputs: 16px on mobile to prevent auto-zoom */
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .prose-legal h2 {
+    color: var(--color-navy);
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .prose-legal p,
+  .prose-legal li {
+    color: var(--color-muted);
+    font-size: 0.925rem;
+    line-height: 1.85;
+  }
+
+  .prose-legal ul {
+    list-style: disc;
+    padding-left: 1.35rem;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .prose-legal a {
+    color: var(--color-wood);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Shared inner-page rhythm */
+main h2 {
+  text-wrap: balance;
+}
+
+main section {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 639px) {
+  main h1 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

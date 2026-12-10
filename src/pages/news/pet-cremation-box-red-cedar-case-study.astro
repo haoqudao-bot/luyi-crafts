@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import PageCta from '../../components/PageCta.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Case Study: Red Cedar Pet Cremation Box — Canton Fair Bestseller',
+  description: 'How a smell-control problem led to a US red cedar pet cremation box — the most-quoted, most-ordered product category at the 139th Canton Fair.',
+  image: 'https://www.woodcraftsfactory.com/images/factory/cleanroom-production-line.webp',
+  datePublished: '2026-06-15',
+  dateModified: '2026-06-15',
+  author: { '@type': 'Organization', name: 'Caoxian Luyi Wood Industry Co., Ltd.' },
+  publisher: { '@type': 'Organization', name: 'Luyi Crafts' },
+};
+---
+<BaseLayout
+  title="Red Cedar Pet Cremation Box Case Study | Luyi"
+  description="How a smell-control problem led to a US red cedar pet cremation box — the most-quoted, most-ordered product category at the 139th Canton Fair."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <InnerHero eyebrow="Case Study · 2026-06-15" title="How a Red Cedar Pet Cremation Box Became Our Canton Fair Bestseller" description="From a smell-control problem to the most-quoted, most-ordered product category at the 139th Canton Fair." image="/images/factory/cleanroom-production-line.webp" theme="dark" crumbs={[{ label: 'News', href: '/news/' }, { label: 'Pet Cremation Box Case Study' }]} />
+
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container max-w-3xl">
+      <p class="eyebrow mb-3">The problem</p>
+      <h2 class="section-heading !text-3xl mb-6">A Simple Wooden Box That Could Not Solve a Smell</h2>
+
+      <img src="/images/factory/cleanroom-production-line.webp" alt="Cleanroom production line at Luyi Caoxian factory used for pet cremation box finishing" class="w-full rounded-xl mb-8" loading="lazy" width="1200" height="675" />
+
+      <div class="prose-sm text-[var(--color-muted)] leading-relaxed space-y-5">
+        <p>Pet cremation is a growing category in US and European pet-retail. But traditional wooden urns had one problem buyers would not accept: they could not mask the smell of ashes. A plain plywood or pine box would store the ashes, but a family keeping an urn on a shelf would quickly notice the odour.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">The research: finding the right wood</h3>
+        <p>Our general manager led the product research. After comparing half a dozen candidate timbers, <strong class="text-[var(--color-navy)]">US-grown red cedar</strong> came out on top — fine grain, attractive figure, and a natural aromatic oil that masks residual organic smell. We started importing US red cedar billets as the core material.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">The 139th Canton Fair result</h3>
+        <p>We took the red cedar pet cremation box — together with a range of pet wooden photo frames and memorial keepsakes — to the 139th Canton Fair. It became the <strong class="text-[var(--color-navy)]">most-quoted and most-ordered product category on our stand</strong>. Around 80% of the intention orders were confirmed on-site, with the remaining orders closed in the weeks after the fair and shipped between May and July.</p>
+
+        <h3 class="text-xl font-bold text-[var(--color-navy)] mt-8 mb-3">Why this matters for pet-product buyers</h3>
+        <p>Pet memorial is a premium, emotional category — buyers want material authenticity (not painted plywood pretending to be cedar), clean finishing, and packaging that does not look cheap on a retail shelf. We now offer red cedar pet urns in several sizes, custom engraving on the lid, and coordinated pet frame sets — all export-packed to US retail standards.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <RelatedLinks links={[
+    { title: 'Custom Manufacturing', href: '/custom-manufacturing/', text: 'OEM, ODM and private label wooden crafts — MOQ 500 pcs, sample in 7–15 days.' },
+    { title: 'About the Factory', href: '/about/', text: '1988-founded Caoxian wooden craft factory with 240+ containers/month capacity.' },
+    { title: 'Canton Fair Gift Box Story', href: '/news/luyi-canton-fair-commemorative-gift-box/', text: 'How Luyi was chosen to design the official Canton Fair commemorative wooden gift box.' },
+  ]} />
+
+  <PageCta title="Develop Your Own Pet Memorial Range" description="We can produce red cedar pet cremation boxes, pet photo frames and memorial keepsakes with your brand engraving. Send us your size and artwork for a quotation." primary="Request a Quote" />
+</BaseLayout>

@@ -1,0 +1,141 @@
+﻿---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import Analytics from '../components/Analytics.astro';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  schema?: Record<string, any> | Record<string, any>[];
+  article?: { publishedTime?: string; modifiedTime?: string };
+}
+
+const {
+  title,
+  description = 'Custom wooden crafts and seasonal decorations manufacturer since 1988. OEM/ODM, laser cutting, printing and export-ready production.',
+  ogImage = '/images/og-luyi-crafts.webp',
+  noindex = false,
+  schema,
+  article,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? 'https://www.woodcraftsfactory.com';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ogType = article ? 'article' : 'website';
+const twitterSite = import.meta.env.PUBLIC_TWITTER_SITE || '';
+const ogImageUrl = new URL(ogImage, siteUrl).href;
+const organizationId = `${siteUrl}/#organization`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: 'Caoxian Luyi Wood Industry Co., Ltd.',
+  alternateName: 'Luyi Crafts',
+  url: siteUrl,
+  logo: new URL('/images/luyi-logo.webp', siteUrl).href,
+  image: ogImageUrl,
+  description: 'Custom wooden decorations, ornaments, signs and gift products manufacturer since 1988.',
+  foundingDate: '1988',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Qinghe Middle Road, Qinghe Subdistrict',
+    addressLocality: 'Caoxian County, Heze City',
+    addressRegion: 'Shandong Province',
+    postalCode: '274400',
+    addressCountry: 'CN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 34.82,
+    longitude: 115.55,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: site.email,
+    telephone: site.phone,
+    availableLanguage: ['English', 'Chinese'],
+  },
+};
+
+const webpageSchema = {
+  '@context': 'https://schema.org',
+  '@type': article ? 'Article' : 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  isPartOf: { '@type': 'WebSite', name: 'Luyi Crafts', url: siteUrl },
+  about: { '@id': organizationId },
+  ...(article ? {
+    headline: title,
+    image: ogImageUrl,
+    datePublished: article.publishedTime ?? '2026-12-05',
+    dateModified: article.modifiedTime ?? article.publishedTime ?? '2026-12-05',
+    author: { '@type': 'Organization', name: 'Luyi Crafts Sales & Sourcing Team' },
+    publisher: { '@id': organizationId },
+  } : {}),
+};
+
+const extraSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#123d2e" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Luyi Crafts" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {twitterSite && <meta name="twitter:site" content={twitterSite} />}
+    {article && <meta property="article:published_time" content={article.publishedTime ?? '2026-12-05'} />}
+    {article && <meta property="article:modified_time" content={article.modifiedTime ?? article.publishedTime ?? '2026-12-05'} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/images/luyi-logo.svg" />
+    <link rel="alternate icon" type="image/webp" href="/images/luyi-logo.webp" />
+    <link rel="apple-touch-icon" href="/images/luyi-logo.webp" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Analytics />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(webpageSchema)} />
+    {extraSchemas.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body class="bg-[var(--color-cream)] text-[var(--color-charcoal)]">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] bg-white text-[var(--color-navy)] px-4 py-2 rounded">Skip to content</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <CookieBanner />
+    <WhatsAppFab />
+  </body>
+</html>
