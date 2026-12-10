@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InnerHero from './InnerHero.astro';
 import PageCta from './PageCta.astro';
@@ -124,7 +124,7 @@ const faqSchema = {
       <span class="inline-flex items-center gap-2 font-semibold text-[var(--color-navy)]"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> Since 1988</span>
       <span class="inline-flex items-center gap-2 font-semibold text-[var(--color-navy)]"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> 200,000 sqm factory</span>
       <span class="inline-flex items-center gap-2 font-semibold text-[var(--color-navy)]"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> 2,000+ workers</span>
-      <span class="inline-flex items-center gap-2 font-semibold text-[var(--color-navy)]"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> 100+ countries exported</span>
+      <span class="inline-flex items-center gap-2 font-semibold text-[var(--color-navy)]"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> 80+ countries exported</span>
       <span class="inline-flex items-center gap-2 font-semibold text-[var(--color-navy)]"><Icon name="check" size={16} class="text-[var(--color-wood)]" /> 240+ containers / month</span>
     </div>
   </section>
@@ -193,6 +193,13 @@ const faqSchema = {
         <p class="text-xs text-[var(--color-muted)]">Reference images · custom production only</p>
       </div>
 
+      <div class="mb-6 p-5 lg:p-6 rounded-lg bg-[var(--color-navy)] text-white shadow-lg">
+        <p class="text-base lg:text-lg leading-relaxed font-semibold">
+          <span class="inline-block mr-2 text-[#ffd896]" aria-hidden="true">★</span>
+          All items below are reference samples. Every order is custom-made to your own design. Send us the reference photo you like or your own artwork — we'll build it for you.
+        </p>
+      </div>
+
       <!-- 筛选条：只有产品数 ≥30 且分类数 ≥2 才显示（小品类页一屏能看完，筛选条多余） -->
       {(() => {
         if (productsWithGallery.length < 30) return null;
@@ -213,11 +220,13 @@ const faqSchema = {
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-4" id="product-grid">
         {productsWithGallery.map((product, index) => {
           const cat = product.category || 'all';
-          const hidden = index >= 16 ? 'hidden-product' : '';
+          const hidden = index >= 12 ? 'hidden-product' : '';
           return (
           <article class={`group bg-white rounded-xl overflow-hidden border border-[var(--color-border)] flex flex-col product-card ${hidden}`} data-category={cat} data-index={index}>
-            <div class="relative aspect-[4/3] overflow-hidden bg-[#eeeae2]">
-              <img src={product.gallery[0]} alt={product.title} class="product-main-image w-full h-full object-cover" loading={index < 4 ? 'eager' : 'lazy'} width="600" height="450" />
+            <div class="relative aspect-square overflow-hidden bg-[#eeeae2]">
+              <img src={product.gallery[0]} alt={product.title} class="product-main-image w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading={index < 4 ? 'eager' : 'lazy'} width="600" height="600" />
+              <div class="tap-toast hidden absolute left-1/2 -translate-x-1/2 top-3 bg-[var(--color-navy)] text-white text-xs px-3 py-1.5 rounded-lg shadow-lg w-[92%] max-w-[260px] text-center z-10 leading-snug"></div>
+              <button type="button" class="inquire-btn absolute left-0 right-0 bottom-0 mx-auto w-[85%] py-2 px-4 rounded-lg bg-[var(--color-navy)] text-white text-sm font-semibold hover:bg-[var(--color-wood)] transition-all duration-300 opacity-100 sm:opacity-0 sm:translate-y-3 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 mb-2.5 shadow-lg" data-product={product.title}>Inquire</button>
             </div>
             {product.gallery.length > 1 && (
               <div class="grid grid-cols-6 gap-1 p-2 bg-[var(--color-cream)]/50">
@@ -227,13 +236,7 @@ const faqSchema = {
               </div>
             )}
             <div class="p-4 lg:p-5 flex flex-col flex-1">
-              <h3 class="text-sm font-bold leading-snug text-[var(--color-navy)] mb-3">{product.title}</h3>
-              <dl class="text-xs text-[var(--color-muted)] space-y-1 mb-4">
-                <div class="flex"><dt class="font-semibold text-[var(--color-navy)]/70 w-20 shrink-0">Material</dt><dd>{product.material ?? 'Plywood / Solid Wood / MDF / Bamboo'}</dd></div>
-                <div class="flex"><dt class="font-semibold text-[var(--color-navy)]/70 w-20 shrink-0">Size</dt><dd>{product.size ?? 'Custom per design'}</dd></div>
-                <div class="flex"><dt class="font-semibold text-[var(--color-navy)]/70 w-20 shrink-0">MOQ</dt><dd>{product.moq ?? '500 pcs'}</dd></div>
-              </dl>
-              <button type="button" class="inquire-btn mt-auto w-full py-2 px-4 rounded-lg bg-[var(--color-navy)] text-white text-sm font-semibold hover:bg-[var(--color-wood)] transition-colors" data-product={product.title}>Inquire</button>
+              <h3 class="text-sm font-bold leading-snug text-[var(--color-navy)]">{product.title}</h3>
             </div>
           </article>
           );
@@ -437,7 +440,7 @@ const faqSchema = {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const productCards = document.querySelectorAll('.product-card');
   const loadMoreBtn = document.getElementById('load-more');
-  const PAGE_SIZE = 16;
+  const PAGE_SIZE = 12;
   let currentFilter = 'all';
 
   // 判断卡片是否属于当前筛选
@@ -520,6 +523,19 @@ const faqSchema = {
       } else {
         modal.setAttribute('open', '');
       }
+    });
+  });
+
+  // 点击产品图 → 弹出提示（移动端 + 桌面端鼠标点击）
+  document.querySelectorAll('.product-main-image').forEach(img => {
+    img.addEventListener('click', () => {
+      const card = img.closest('.product-card');
+      const toast = card.querySelector('.tap-toast');
+      const title = card.querySelector('h3').textContent.trim();
+      toast.textContent = `Interested in ${title}? Tap the Inquire button below for details`;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2500);
     });
   });
 

@@ -20,7 +20,7 @@ export const companyFacts = {
   exportTeam: '200+',
   designers: '20 R&D staff',
   containersPerMonth: '240+',
-  exportCountries: '100+',
+  exportCountries: '80+',
   annualExport: 'USD 100 million',
 };
 

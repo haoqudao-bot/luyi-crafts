@@ -8,46 +8,44 @@ import RelatedLinks from '../../components/RelatedLinks.astro';
 
 const faqs = [
   {
-    q: 'What is the difference between laser cutting and engraving?',
-    a: 'Laser cutting passes through the material to create the outer shape or internal cut-outs. Laser engraving removes or marks the surface to create text, lines, patterns or tonal contrast. Many products use both processes — for example, a Christmas ornament gets cut to shape, then engraved with a name or date.'
+    q: 'I have a design but no vector file. Can you still work with it?',
+    a: 'Yes. Send us whatever you have — a photo, a sketch, a reference link, even a description. Our design team will redraw it into a production-ready vector file. You approve the proof before we cut anything.'
   },
   {
-    q: 'How fine can the cut-out details be?',
-    a: 'As a general guide, the minimum bridge width is about 1.5–2mm on 3mm plywood. Internal corners cannot be sharper than the laser beam radius. Very thin connections may burn, break or distort during cutting. We review your vector file and recommend practical adjustments before sampling.'
+    q: 'How fast can I get a sample?',
+    a: 'Simple cut-out shapes: 5–7 days. Layered or engraved pieces: 7–10 days. After you send the drawing, we review it in 2–3 days and tell you exactly what we can do and what it will cost.'
   },
   {
-    q: 'Can laser-cut wood be used outdoors?',
-    a: 'Cut wood itself is not automatically weatherproof. Outdoor use usually requires suitable material, sealing, paint or protective coating, plus consideration of moisture and direct sunlight. The intended use must be stated during quotation so we can recommend the right finish.'
+    q: 'What is the minimum order?',
+    a: '500 pieces per design for standard orders. If you want to mix different shapes on the same material, we can combine designs from 3,000 pieces total. Samples before bulk order are always available.'
   },
   {
-    q: 'Do you provide design file cleanup?',
-    a: 'Basic feasibility feedback is part of quotation review. Redrawing complex artwork, converting low-resolution logos or rebuilding production-ready vectors may require design support and can be quoted separately. Send us whatever you have — AI, PDF, JPG, even a hand sketch — and we tell you what we can work with.'
+    q: 'Do you charge for samples?',
+    a: 'Simple cut-out samples are free — you only pay shipping. Layered, engraved or custom-packaged samples carry a small design/tooling fee that is refunded against your first bulk order.'
+  },
+  {
+    q: 'Can you cut my design exactly like the sample?',
+    a: 'Yes. Once you approve the sample, every piece in the bulk order is cut from the same file on the same machine. The cut quality stays identical — we do not switch materials or processes between sample and production.'
+  },
+  {
+    q: 'What if my design is too detailed to cut?',
+    a: 'We tell you before cutting. If a bridge is too thin, a corner too sharp, or a detail too small for the material, we flag it in the feasibility review and suggest adjustments. You decide what to change — we never silently alter your design.'
+  },
+  {
+    q: 'Can laser-cut wood go outdoors?',
+    a: 'The wood itself can — but the cut edge needs sealing. Tell us the product will be used outdoors, and we will recommend the right material, paint or coating. We do not assume this from the design alone.'
+  },
+  {
+    q: 'What file formats do you accept?',
+    a: 'AI, EPS, DXF, SVG — production-ready. PDF, JPG, PNG — reference only (we redraw). Hand sketches — welcome. If you only have a picture of a similar product, send that too.'
+  },
+  {
+    q: 'Do your laser-cut products comply with US and EU safety standards?',
+    a: 'Yes. All wooden products we cut are manufactured in an ISO 9001 certified facility and comply with CPSC (US), EN71-3 (EU) and California Prop 65 requirements. We are also BSCI, FSC, SEDEX and SCAN audited. We can provide full compliance documentation with your order.'
   }
 ];
 
-const capabilities = [
-  { title: 'Cutting', text: 'Outer silhouettes, internal openings, slots and interlocking structures. Clean edges with minimal burn marks on prepared plywood and MDF.' },
-  { title: 'Engraving', text: 'Logos, wording, decorative lines and surface patterns with permanent tonal contrast on wood. Fine text down to 2–3mm height is achievable on suitable materials.' },
-  { title: 'Layered assembly', text: 'Multiple cut layers aligned to create depth, shadows and 3D decorative scenes — village pieces, layered signs and dimensional ornaments.' },
-];
-
-const specs = [
-  ['Standard cutting area', 'Up to 1200 × 2400 mm per sheet'],
-  ['Typical cutting thickness', 'Plywood up to 6 mm · Solid wood up to 8 mm'],
-  ['Typical engraving depth', '0.1–0.5mm depending on material and power setting'],
-  ['Larger or thicker pieces', 'May require jointing, outsourcing or custom tooling — quoted per project'],
-];
-
-const checks = [
-  'Vector cut paths and correct line colors/layers',
-  'Material type and finished thickness',
-  'Minimum bridges and fragile internal details',
-  'Engraving area, font size and image resolution',
-  'Slot tolerances for assembly',
-  'Burn marks, edge finishing and coating requirements',
-];
-
-// FAQPage JSON-LD for Google rich snippets + AI citation
+// FAQPage JSON-LD
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -58,7 +56,7 @@ const faqSchema = {
   }))
 };
 
-// Service JSON-LD — marks this page as a laser cutting & engraving service
+// Service JSON-LD
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -78,7 +76,7 @@ const serviceSchema = {
     "areaServed": "Worldwide",
     "knowsAbout": ["Laser cutting plywood", "Laser engraving wood", "Layered wooden assembly", "Custom cut-out shapes", "Wooden ornaments manufacturing"]
   },
-  "description": "Precision laser cutting up to 1200×2400mm sheet. Plywood up to 6mm, solid wood up to 8mm. Minimum bridge width 1.5–2mm. Feasibility review within 2–3 business days.",
+  "description": "Send us your drawing. We review it in 2–3 days, ship a sample in 5–10 days, and produce your order in 25–35 days. MOQ 500 pcs. We cut plywood up to 6mm and solid wood up to 8mm.",
   "audience": {
     "@type": "BusinessAudience",
     "audienceType": "Wholesale buyers, importers, retail brands and promotional product companies"
@@ -86,74 +84,196 @@ const serviceSchema = {
 };
 ---
 
-<BaseLayout title="Laser Cutting & Engraving for Wooden Crafts Wholesale" description="Precision laser cutting and engraving for wooden ornaments, signs, layered crafts and custom logos. File review, material thickness checks, sampling and production.">
+<BaseLayout title="Laser Cutting & Engraving for Wooden Crafts — Send Us Your Drawing" description="Have a design? We cut it in wood. Send us your drawing — feasibility review in 2–3 days, sample in 5–10 days, bulk production in 25–35 days. MOQ 500 pcs.">
 
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
 
-  <InnerHero eyebrow="Custom manufacturing" title="Laser Cutting & Engraving for Wooden Crafts" description="Precise shapes, fine cut-outs and permanent surface details for seasonal decorations, signs, gifts and layered wooden products." crumbs={[{ label: 'Custom Manufacturing', href: '/custom-manufacturing/' }, { label: 'Laser Cutting & Engraving' }]}>
-    <div class="mt-7">
+  <InnerHero eyebrow="Custom manufacturing" title="Laser Cutting & Engraving: Send Us Your Drawing" description="Send us your drawing, photo or sketch. We'll tell you in 2–3 days if it's doable, ship you a physical sample in 5–10 days, and produce your order in 25–35 days." crumbs={[{ label: 'Custom Manufacturing', href: '/custom-manufacturing/' }, { label: 'Laser Cutting & Engraving' }]}>
+    <div class="mt-7 flex flex-wrap gap-3">
       <a href="/contact/" class="btn-primary">Send Your Drawing for Review <Icon name="arrow" size={17} /></a>
+      <a href="/custom-manufacturing/" class="btn-outline">See Full OEM Process</a>
     </div>
   </InnerHero>
 
-  <!-- CAPABILITIES -->
+  <!-- WHAT WE CUT — placeholder images -->
   <section class="py-16 lg:py-20 bg-white">
     <div class="site-container">
+      <p class="eyebrow mb-3">What we actually cut</p>
+      <h2 class="section-heading !text-3xl mb-4">Laser Cutting Edge Quality — See It Yourself</h2>
+      <p class="text-sm text-[var(--color-muted)] mb-10 max-w-2xl">These are not product photos — they are close-ups of the cut edge, the machine in action, and the materials we work with. This is what your order will look like.</p>
       <div class="grid md:grid-cols-3 gap-6">
-        {capabilities.map((cap) => (
-          <article class="soft-card p-7">
-            <h2 class="text-xl font-bold text-[var(--color-navy)] mb-3">{cap.title}</h2>
-            <p class="text-sm leading-relaxed text-[var(--color-muted)]">{cap.text}</p>
-          </article>
-        ))}
-      </div>
-      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {specs.map(([title, text]) => (
-          <div class="soft-card p-5">
-            <h3 class="font-bold text-[var(--color-navy)] text-sm mb-1">{title}</h3>
-            <p class="text-xs leading-relaxed text-[var(--color-muted)]">{text}</p>
-          </div>
-        ))}
+        <figure class="soft-card overflow-hidden">
+          <img src="/images/factory/laser-head-cutting-plywood.png" alt="Laser head tracing a floral cut-out — beam with visible spark cutting through the board" class="w-full h-56 object-cover" loading="lazy" width="960" height="540" />
+          <figcaption class="p-4 text-xs text-[var(--color-muted)]">Laser head tracing your design — the beam cuts through in one pass, edge clean</figcaption>
+        </figure>
+        <figure class="soft-card overflow-hidden">
+          <img src="/images/factory/laser-cut-edge-closeup.png" alt="CNC carving detail in solid wood — visible wood shavings and fine grain" class="w-full h-56 object-cover" loading="lazy" width="960" height="540" />
+          <figcaption class="p-4 text-xs text-[var(--color-muted)]">CNC carving in solid wood — fine detail you can feel, not just see</figcaption>
+        </figure>
+        <figure class="soft-card overflow-hidden">
+          <img src="/images/factory/laser-cutting-machine-lineup.webp" alt="Multiple laser cutting machines running in parallel in our workshop" class="w-full h-56 object-cover" loading="lazy" width="1200" height="800" />
+          <figcaption class="p-4 text-xs text-[var(--color-muted)]">Multiple laser machines running in parallel — rush orders and large volumes are handled without queue delays</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- DESIGN FOR PRODUCTION -->
+  <!-- WHAT THIS MEANS FOR YOU — specs in plain language -->
   <section class="py-16 lg:py-20 bg-[var(--color-cream)]">
-    <div class="site-container grid lg:grid-cols-2 gap-12">
-      <div>
-        <p class="eyebrow mb-3">Design for production</p>
-        <h2 class="section-heading !text-3xl mb-5">Details We Check Before Cutting</h2>
-        <ul class="space-y-4 text-sm text-[var(--color-muted)]">
-          {checks.map((item) => (
-            <li class="flex gap-3">
-              <Icon name="check" size={17} class="text-[var(--color-wood)] shrink-0 mt-0.5" />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <img src="/images/factory/workshop-production-line.webp" alt="CNC laser cutting and engraving production line at Luyi Crafts Caoxian factory" class="w-full h-56 object-cover rounded-2xl mb-4" loading="lazy" width="800" height="400" />
-        <div class="soft-card p-8">
-        <h3 class="text-xl font-bold text-[var(--color-navy)] mb-4">Send Us Whatever You Have</h3>
-        <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-4">You don't need production-ready vector files to start. We accept AI, PDF, JPG, reference photos or even hand sketches. Our team reviews the artwork, recommends practical adjustments and tells you whether the project is feasible before any tooling cost.</p>
-        <p class="text-sm leading-relaxed text-[var(--color-muted)]">If your design needs redrawing or file conversion, we quote that separately as design support work. Most feasibility reviews take 2–3 business days.</p>
-        <a href="/contact/" class="btn-outline mt-6">Send Your File for Review</a>
+    <div class="site-container">
+      <p class="eyebrow mb-3">Capacity, in plain language</p>
+      <h2 class="section-heading !text-3xl mb-10">Laser Cutting Capacity — What You Can Actually Ask Us For</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="soft-card p-7">
+          <div class="text-3xl font-extrabold text-[var(--color-wood)] mb-2">1.2 × 2.4 m</div>
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">The biggest sheet we can cut in one pass</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">That is the standard plywood sheet size. If your design is larger than this, we can cut it in sections and join — but tell us before you finalize the artwork.</p>
+        </div>
+        <div class="soft-card p-7">
+          <div class="text-3xl font-extrabold text-[var(--color-wood)] mb-2">6 mm</div>
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">Thickest plywood we cut cleanly</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">Thicker than 6mm plywood, or up to 8mm solid wood, needs higher power and slower speed. We can do it — just expect a slightly longer lead time.</p>
+        </div>
+        <div class="soft-card p-7">
+          <div class="text-3xl font-extrabold text-[var(--color-wood)] mb-2">1.5 mm</div>
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">The thinnest connection we can hold</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">If your design has a bridge thinner than 1.5mm on 3mm plywood, it may break during cutting or shipping. We will flag this in the review and suggest you widen it.</p>
+        </div>
+        <div class="soft-card p-7">
+          <div class="text-3xl font-extrabold text-[var(--color-wood)] mb-2">0.5 mm</div>
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">Deepest engraving we can do</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">Shallow engraving (0.1mm) makes tonal texture. Deep engraving (0.5mm) makes a groove you can feel — used for fill-in paint or 3D effect. Tell us which you want.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <RelatedLinks links={[
-    { title: 'Materials Comparison', href: '/custom-manufacturing/#materials', text: 'Compare plywood, MDF, bamboo and solid wood for laser-cut crafts.' },
-    { title: 'Logo & Printing Methods', href: '/custom-manufacturing/', text: 'Compare engraving with color printing and cut-through lettering.' },
-    { title: 'Laser vs UV Buyer Guide', href: '/resources/laser-engraving-vs-uv-printing/', text: 'Review artwork, durability and sampling considerations.' },
-  ]} />
+  <!-- MATERIAL COMPARISON — plain language -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container">
+      <p class="eyebrow mb-3">Material guide</p>
+      <h2 class="section-heading !text-3xl mb-4">Laser Cutting Materials — Which Should You Choose?</h2>
+      <p class="text-sm text-[var(--color-muted)] mb-8 max-w-2xl">You do not need to decide this yourself. Tell us what the product is for, and we recommend the material. Here is what each option feels like:</p>
+      <div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
+        <table class="w-full text-left text-sm min-w-[640px]">
+          <thead class="bg-[var(--color-navy)] text-white">
+            <tr>
+              <th class="px-5 py-4 font-semibold">Material</th>
+              <th class="px-5 py-4 font-semibold">How it looks after cutting</th>
+              <th class="px-5 py-4 font-semibold">Best for</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--color-border)]">
+            <tr>
+              <td class="px-5 py-4 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">3 mm Plywood</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">Clean edge with a light brown burn mark. Natural wood color.</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">Hanging ornaments, flat cut-outs, layered signs. The most common choice.</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">5 mm Plywood</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">Thicker edge, stronger feel. Slightly darker burn mark.</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">3D layered scenes, lanterns, standing pieces that need to hold shape.</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">6 mm Plywood</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">Solid edge. Needs slower cutting — slightly longer lead time.</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">Functional boxes, thick door hangers, anything that needs to bear weight.</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">Solid Pine</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">Visible grain pattern. Edge is not perfectly smooth — has character.</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">Rustic decor, natural look products, country-style gifts.</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-bold text-[var(--color-navy)] bg-[var(--color-cream)]/60">MDF</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">White, clean edge. No grain. The smoothest cut we can produce.</td>
+              <td class="px-5 py-4 text-[var(--color-muted)]">White bases for paint, fine engraved detail, anything that will be fully painted.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
+  <!-- PROCESS TIMELINE -->
+  <section class="py-16 lg:py-20 bg-[var(--color-cream)]">
+    <div class="site-container">
+      <p class="eyebrow mb-3">How long does it take?</p>
+      <h2 class="section-heading !text-3xl mb-10">From Your Drawing to Your Door</h2>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="soft-card p-6">
+          <p class="text-xs font-bold text-[var(--color-wood)] mb-2">STEP 1 · 2–3 DAYS</p>
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">We Review Your Drawing</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">You send the file. We check if it is cuttable, what material works, and quote you. If your design has problems, we tell you before charging anything.</p>
+        </div>
+        <div class="soft-card p-6">
+          <p class="text-xs font-bold text-[var(--color-wood)] mb-2">STEP 2 · 5–10 DAYS</p>
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">You Get a Physical Sample</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">We cut one piece, ship it to you by DHL/FedEx. You hold it, check the edge, the size, the finish. You approve it — or tell us what to change.</p>
+        </div>
+        <div class="soft-card p-6">
+          <p class="text-xs font-bold text-[var(--color-wood)] mb-2">STEP 3 · 25–35 DAYS</p>
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">Bulk Production</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">Once the sample is approved, we cut your full order. Same file, same machine, same edge quality. We inspect every piece before packing.</p>
+        </div>
+        <div class="soft-card p-6">
+          <p class="text-xs font-bold text-[var(--color-wood)] mb-2">STEP 4 · SHIPPING</p>
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">Delivered to Your Port</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">We pack for export, handle customs documentation, and ship from Qingdao Port to your nearest port. You deal with one contact from drawing to delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section class="py-12 bg-[var(--color-navy)]">
+    <div class="site-container text-center">
+      <p class="text-white text-sm leading-relaxed max-w-2xl mx-auto">All laser-cut wooden products are manufactured in an <strong>ISO 9001 certified facility</strong> and comply with <strong>CPSC (US), EN71-3 (EU) and California Prop 65</strong> requirements. We are also <strong>BSCI, FSC, SEDEX and SCAN audited</strong>. Full compliance documentation available with every order.</p>
+    </div>
+  </section>
+
+  <!-- SEND US WHATEVER YOU HAVE -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="site-container">
+      <p class="eyebrow mb-3">Don't have a perfect file?</p>
+      <h2 class="section-heading !text-3xl mb-4">Send Us Whatever You Have</h2>
+      <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-10 max-w-2xl">You do not need a vector file. You do not need a technical drawing. You just need to know what you want.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="soft-card p-5">
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">Send a photo of a similar product</h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">"I want something like this, but in pine instead of plywood."</p>
+        </div>
+        <div class="soft-card p-5">
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">Send a hand sketch</h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">Paper, pen, phone photo. Our design team redraws it clean.</p>
+        </div>
+        <div class="soft-card p-5">
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">Send an AI / PDF / DXF file</h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">Production-ready. We review the cut paths and quote directly.</p>
+        </div>
+        <div class="soft-card p-5">
+          <h3 class="font-bold text-[var(--color-navy)] mb-2">Just describe it</h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">"A Christmas tree ornament with my logo, about 10cm, with a string hole."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ — FaqList component is already a full section -->
   <FaqList items={faqs} />
 
-  <PageCta title="Have a Laser-Cut Product in Mind?" description="Send a vector file or clear reference image with dimensions and material preferences. We will review cut feasibility and sample options." primary="Review My Drawing" />
+  <RelatedLinks links={[
+    { title: 'Custom Manufacturing', href: '/custom-manufacturing/', text: 'Full OEM/ODM process — from design to export shipping.' },
+    { title: 'Materials & Craft Capability', href: '/custom-manufacturing/#craft', text: 'Spray coating, painting, hot stamping, screen printing, laser engraving and ink-jet printing — all in-house.' },
+    { title: 'Laser Engraving vs UV Printing', href: '/resources/laser-engraving-vs-uv-printing/', text: 'Which surface process suits your product — permanent engraving or full-color print?' },
+  ]} />
 
+  <PageCta
+    title="Send Us Your Drawing Today"
+    description="2–3 day feasibility review. 5–10 day sample. 25–35 day bulk production. MOQ 500 pcs. We speak English, Spanish, French and German."
+    primary="Send Your Drawing"
+    secondaryText="Chat on WhatsApp"
+    secondaryHref="https://wa.me/8615854039618"
+  />
 </BaseLayout>

@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import InnerHero from '../../components/InnerHero.astro';
 import PageCta from '../../components/PageCta.astro';
@@ -107,7 +107,7 @@ const howToSchema = {
 ---
 <BaseLayout
   title="Custom Wooden Crafts Manufacturer China OEM, ODM & Private Label"
-  description="Custom wooden crafts manufacturer in China since 1988. OEM/ODM, private label, laser cutting & UV printing. MOQ 500 pcs, sample in 7-15 days, export to 100+ countries."
+  description="Custom wooden crafts manufacturer in China since 1988. OEM/ODM, private label, laser cutting & UV printing. MOQ 500 pcs, sample in 7-15 days, export to 80+ countries."
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
@@ -124,7 +124,7 @@ const howToSchema = {
         <div><p class="text-3xl font-extrabold text-[var(--color-wood)]">200,000<span class="text-lg">㎡</span></p><p class="text-xs text-[var(--color-muted)] mt-1">Factory area</p></div>
         <div><p class="text-3xl font-extrabold text-[var(--color-wood)]">2,000+</p><p class="text-xs text-[var(--color-muted)] mt-1">Employees</p></div>
         <div><p class="text-3xl font-extrabold text-[var(--color-wood)]">240+</p><p class="text-xs text-[var(--color-muted)] mt-1">Containers / month</p></div>
-        <div><p class="text-3xl font-extrabold text-[var(--color-wood)]">100+</p><p class="text-xs text-[var(--color-muted)] mt-1">Countries shipped</p></div>
+        <div><p class="text-3xl font-extrabold text-[var(--color-wood)]">80+</p><p class="text-xs text-[var(--color-muted)] mt-1">Countries shipped</p></div>
         <div><p class="text-3xl font-extrabold text-[var(--color-wood)]">US$100M</p><p class="text-xs text-[var(--color-muted)] mt-1">Annual export</p></div>
       </div>
     </div>
@@ -192,7 +192,45 @@ const howToSchema = {
   <section class="py-16 lg:py-20 bg-white">
     <div class="site-container">
       <p class="eyebrow mb-3">How we can work together</p><h2 class="section-heading !text-3xl mb-10">Choose the Development Route That Fits</h2>
-      <div class="grid sm:grid-cols-2 gap-6">{services.map((service) => <article class="soft-card p-8"><h2 class="text-xl font-bold text-[var(--color-navy)] mb-3">{service.title}</h2><p class="text-sm leading-relaxed text-[var(--color-muted)]">{service.text}</p></article>)}</div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="soft-card p-8 border-t-4 border-[var(--color-wood)] shadow-md">
+          <span class="inline-block text-xs font-extrabold text-white bg-[var(--color-wood)] px-3 py-1 rounded-full mb-3">OEM</span>
+          <h3 class="text-2xl font-bold text-[var(--color-navy)] mt-1 mb-1">You Send Us the Design</h3>
+          <p class="text-xs text-[var(--color-muted)] mb-4">Your design file → we produce exactly to spec</p>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-4">You provide drawings, dimensions, materials, artwork and packaging specs. We produce exactly to your approved sample.</p>
+          <ul class="text-sm text-[var(--color-muted)] space-y-2 mb-6">
+            <li class="flex gap-2"><Icon name="check" size={14} class="text-[var(--color-wood)] mt-0.5 shrink-0" /> Produce to your drawings, files and artwork</li>
+            <li class="flex gap-2"><Icon name="check" size={14} class="text-[var(--color-wood)] mt-0.5 shrink-0" /> Your approved sample becomes the production reference</li>
+            <li class="flex gap-2"><Icon name="check" size={14} class="text-[var(--color-wood)] mt-0.5 shrink-0" /> Faster turnaround — no new design work needed</li>
+            <li class="flex gap-2"><Icon name="check" size={14} class="text-[var(--color-wood)] mt-0.5 shrink-0" /> Lower development cost</li>
+          </ul>
+          <p class="text-xs font-semibold text-[var(--color-navy)]">Best for: wholesalers, online sellers, retailers with existing product designs</p>
+        </article>
+        <article class="soft-card p-8 border-t-4 border-[var(--color-navy)] shadow-md">
+          <span class="inline-block text-xs font-extrabold text-white bg-[var(--color-navy)] px-3 py-1 rounded-full mb-3">ODM</span>
+          <h3 class="text-2xl font-bold text-[var(--color-navy)] mt-1 mb-1">You Tell Us the Concept</h3>
+          <p class="text-xs text-[var(--color-muted)] mb-4">Your idea → we design it and produce it</p>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-4">You share a concept, reference image or market requirement. We develop the product — design responsibility, revisions and exclusivity agreed before work starts.</p>
+          <ul class="text-sm text-[var(--color-muted)] space-y-2 mb-6">
+            <li class="flex gap-2"><Icon name="check" size={14} class="text-[var(--color-wood)] mt-0.5 shrink-0" /> New design development based on your idea</li>
+            <li class="flex gap-2"><Icon name="check" size={14} class="text-[var(--color-wood)] mt-0.5 shrink-0" /> Custom size, shape, structure and materials</li>
+            <li class="flex gap-2"><Icon name="check" size={14} class="text-[var(--color-wood)] mt-0.5 shrink-0" /> Exclusive product solution for your market</li>
+            <li class="flex gap-2"><Icon name="check" size={14} class="text-[var(--color-wood)] mt-0.5 shrink-0" /> Packaging and branding fully customized</li>
+          </ul>
+          <p class="text-xs font-semibold text-[var(--color-navy)]">Best for: growing brands, private label, new product line development</p>
+        </article>
+      </div>
+      <p class="text-center text-xs text-[var(--color-muted)] mt-8 mb-4 font-semibold uppercase tracking-wider">Both models also include the following services</p>
+      <div class="grid sm:grid-cols-2 gap-6 mt-6">
+        <article class="soft-card p-6">
+          <h3 class="font-bold text-[var(--color-navy)] mb-2 text-sm">Private Label</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">We put your brand on the product — your logo, brand colors, hangtags, barcode labels and retail packaging. Your customer sees your brand, not ours. Works with both OEM and ODM.</p>
+        </article>
+        <article class="soft-card p-6">
+          <h3 class="font-bold text-[var(--color-navy)] mb-2 text-sm">Full-Order Coordination</h3>
+          <p class="text-sm leading-relaxed text-[var(--color-muted)]">One quotation, one contact, one shipment. We combine multiple product designs, mix cartons by your SKU plan, handle in-line inspection and export paperwork. You don't chase 5 different suppliers for one container.</p>
+        </article>
+      </div>
     </div>
   </section>
 
