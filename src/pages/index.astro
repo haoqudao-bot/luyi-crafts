@@ -150,27 +150,29 @@ const logos = [
 >
 
   <!-- HERO -->
-  <section class="relative bg-[#f3eadf] overflow-hidden">
+  <section class="relative bg-[#f3eadf] overflow-hidden lg:max-h-[600px]">
     <div class="absolute inset-0">
       <img src="/images/hero-seasonal.webp" alt="Wooden Christmas, Halloween, Easter and spring decorations made by Luyi Crafts" class="w-full h-full object-cover object-center" fetchpriority="high" width="2400" height="960" />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#f8f2e9] via-[#f8f2e9]/95 lg:via-[#f8f2e9]/85 to-transparent"></div>
+      <!-- Mobile: custom gradient (70% text, 70-100% product); Desktop: custom gradient (45% text, 45-68% transition, 68%+ product) -->
+      <div class="absolute inset-0 lg:hidden" style="background: linear-gradient(to right, #f8f2e9 0%, rgba(248,242,233,1) 70%, transparent 100%)"></div>
+      <div class="absolute inset-0 hidden lg:block" style="background: linear-gradient(to right, #f8f2e9 0%, rgba(248,242,233,0.95) 45%, transparent 68%)"></div>
     </div>
 
     <div class="site-container relative">
-      <div class="max-w-[650px] py-20 lg:py-28 xl:py-32">
+      <div class="max-w-[650px] py-10 lg:py-12">
         <p class="eyebrow mb-5">Custom manufacturer · Est. 1988</p>
-        <h1 class="text-[2.65rem] leading-[1.08] sm:text-5xl lg:text-[4.1rem] font-extrabold text-[var(--color-navy)] mb-6">
+        <h1 class="text-[2.65rem] leading-[1.08] sm:text-5xl lg:text-[3.2rem] font-extrabold text-[var(--color-navy)] mb-6">
           Custom Wooden Crafts &amp; Seasonal Decorations <span class="text-[var(--color-wood)]">Manufacturer</span>
         </h1>
         <p class="text-lg leading-relaxed text-[#4f6056] mb-8 max-w-[570px]">
           Wholesale <strong class="text-[var(--color-navy)]">Christmas ornaments, LED village scenes and advent calendars</strong> — plus Easter, Halloween and tabletop decor, with <strong class="text-[var(--color-navy)]">private label and OEM/ODM programs</strong>. From your drawing or sample to retail-ready production, shipped worldwide from our Caoxian, Shandong factory.
         </p>
-        <div class="flex flex-wrap items-center gap-4 mb-9">
-          <a href="/products/" class="btn-primary">Explore Our Products <Icon name="arrow" size={18} /></a>
-          <a href="/contact/" class="btn-outline">Start a Custom Project</a>
-          <a href="#factory-video" class="inline-flex items-center gap-2 text-sm font-bold text-[var(--color-navy)] hover:text-[var(--color-wood)] transition-colors">
-            <span class="w-9 h-9 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center"><Icon name="arrow" size={14} /></span>
-            Watch factory tour
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4 mb-9">
+          <a href="/products/" class="btn-primary !px-4 sm:!px-6 !py-2.5 sm:!py-3">Browse Products <Icon name="arrow" size={18} /></a>
+          <a href="/contact/" class="btn-outline !px-4 sm:!px-6 !py-2.5 sm:!py-3">Get a Quote</a>
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 font-semibold text-white" style="background-color:#1ebe5b;" onmouseover="this.style.backgroundColor='#17a84d'" onmouseout="this.style.backgroundColor='#1ebe5b'">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+            WhatsApp
           </a>
         </div>
         <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[var(--color-navy)]/75">
@@ -374,13 +376,25 @@ const logos = [
       <div>
         <p class="eyebrow mb-4">07 — Get a Quote</p>
         <h2 class="section-heading mb-5">Have a Design or Product Idea?</h2>
-        <p class="body-large max-w-2xl mb-7">Send your drawings, reference photos, target quantity and destination. Replies come from the factory, usually within 1–2 business days.</p>
-        <ul class="space-y-2.5 mb-8 text-sm leading-relaxed text-[var(--color-navy)]">
-          <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">1</span> Design proof or sample recommendation based on your drawing or reference photo</li>
-          <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">2</span> FOB Qingdao price and production lead time per quantity tier</li>
-          <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">3</span> Sample plan — what we make first, how it is shipped, and approval steps</li>
-          <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">4</span> Free consultation — no obligation, factory-direct pricing</li>
-        </ul>
+        <p class="text-base sm:text-lg leading-relaxed text-[#3d4f44] mb-7">Send your drawings, reference photos, target quantity and destination. Replies come from the factory, usually within 1–2 business days.</p>
+        <div class="grid sm:grid-cols-2 gap-3 sm:gap-4 mb-8">
+          <div class="bg-white rounded-lg p-4 flex items-start gap-3 shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">1</span>
+            <p class="text-base font-medium text-[var(--color-navy)] leading-relaxed">Design proof or sample recommendation based on your drawing or reference photo</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 flex items-start gap-3 shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">2</span>
+            <p class="text-base font-medium text-[var(--color-navy)] leading-relaxed">FOB Qingdao price and production lead time per quantity tier</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 flex items-start gap-3 shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">3</span>
+            <p class="text-base font-medium text-[var(--color-navy)] leading-relaxed">Sample plan — what we make first, how it is shipped, and approval steps</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 flex items-start gap-3 shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-[var(--color-wood)] text-white flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">4</span>
+            <p class="text-base font-medium text-[var(--color-navy)] leading-relaxed">Free consultation — no obligation, factory-direct pricing</p>
+          </div>
+        </div>
         <div class="flex flex-wrap gap-4">
           <a href="/contact/" class="btn-primary">Request a Wholesale Quote <Icon name="arrow" size={18} /></a>
           <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold text-white" style="background-color:#1ebe5b;" onmouseover="this.style.backgroundColor='#17a84d'" onmouseout="this.style.backgroundColor='#1ebe5b'">
