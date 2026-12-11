@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# archived data (competitor research, not used in site)
+src/data/_archive/
