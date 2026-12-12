@@ -56,8 +56,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: 'Luyi Crafts Website <inquiry@luyicrafts.com>',
-          to: [env.INQUIRY_TO || 'info@luyicrafts.com'],
+          from: 'Luyi Crafts Website <inquiry@woodcraftsfactory.com>',
+          to: [env.INQUIRY_TO || 'info@woodcraftsfactory.com'],
           reply_to: email,
           subject: `New Inquiry: ${category || 'General'} — ${company}`,
           html: `
