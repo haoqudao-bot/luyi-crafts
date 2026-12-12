@@ -350,11 +350,15 @@ const faqSchema = {
   </section>
 
   {timeline && (
-    <section class="py-10 bg-[#e8f0e9] border-y border-[var(--color-border)]">
-      <div class="site-container flex flex-col md:flex-row gap-4 md:items-center">
-        <p class="text-sm font-extrabold uppercase tracking-wider text-[var(--color-wood)] shrink-0">Custom program</p>
-        <p class="text-sm leading-relaxed text-[var(--color-navy)]"><strong>{timeline.title}</strong> {timeline.text}</p>
-        <a href="/custom-manufacturing/" class="text-sm font-bold text-[var(--color-wood)] md:ml-auto whitespace-nowrap">Start your custom project →</a>
+    <section class="py-10 bg-[var(--color-navy)] text-white">
+      <div class="site-container flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+        <div class="flex-1">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#a9cfb7] mb-1.5">Custom program</p>
+          <p class="text-base lg:text-lg leading-relaxed"><strong class="text-white">{timeline.title}</strong> <span class="text-white/75">{timeline.text}</span></p>
+        </div>
+        <a href="/custom-manufacturing/" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-[var(--color-navy)] font-bold hover:bg-[#a9cfb7] transition-colors whitespace-nowrap shrink-0">
+          Start a Custom Project <Icon name="arrow" size={17} />
+        </a>
       </div>
     </section>
   )}

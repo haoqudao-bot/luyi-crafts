@@ -76,12 +76,23 @@ const navItems = [
         ))}
       </nav>
 
-      <!-- Right: Quote button (icon-only on mobile) + hamburger -->
+      <!-- Right: Quote button + WhatsApp icon (PC only) + hamburger -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <a href="/contact/" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2 sm:px-5 bg-[var(--color-wood)] text-white rounded hover:bg-[var(--color-navy)] transition-colors" aria-label="Get a quote">
           <Icon name="arrow" size={16} />
           <span class="hidden sm:inline ml-1 text-sm font-semibold">Get a Quote</span>
         </a>
+        {site.whatsapp && (
+          <a
+            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Luyi Crafts, I would like to request a quote.')}`}
+            target="_blank" rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center justify-center min-h-[44px] min-w-[44px] w-11 h-11 rounded-full bg-[#1ebe5b] hover:bg-[#17a84d] text-white transition-colors"
+            aria-label="Chat on WhatsApp"
+            title="WhatsApp"
+          >
+            <Icon name="whatsapp" size={20} />
+          </a>
+        )}
         <button id="mobile-menu-btn" class="xl:hidden flex flex-col justify-center items-center w-11 h-11 min-h-[44px] rounded hover:bg-[var(--color-cream)]" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
           <span class="block w-5 h-0.5 bg-[var(--color-navy)] mb-1.5 transition-transform"></span>
           <span class="block w-5 h-0.5 bg-[var(--color-navy)] mb-1.5 transition-opacity"></span>

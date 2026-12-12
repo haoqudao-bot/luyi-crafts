@@ -127,7 +127,7 @@ const categories = [
   { name: 'Halloween & Autumn', image: '/images/halloween/dark-haunted-house-crow-cat-table-decor/dark-haunted-house-crow-cat-table-decor-1.webp', href: '/wooden-halloween-autumn-decorations/', span: '', description: 'Pumpkins, ghosts, leaves and harvest decorations', alt: 'Wholesale wooden Halloween decorations, pumpkin cut-outs and autumn door hangers — Luyi Crafts' },
   { name: 'Signs, Clocks & Photo Frames', image: '/images/signs-wall-art/laser-cut-rose-guest-book/laser-cut-rose-guest-book-1.webp', href: '/wooden-signs/', span: '', description: 'Wedding signs, wall clocks, photo frames and guest books', alt: 'Custom wooden signs, wall clocks and photo frames wholesale — Luyi Crafts Caoxian' },
   { name: 'Tabletop Decor', image: '/images/homedecor/newborn-baby-photo-frame-bamboo/newborn-baby-photo-frame-bamboo-1.webp', href: '/wooden-tabletop-decorations/', span: '', description: 'Centerpieces, figurines and seasonal displays', alt: 'Wooden tabletop decorations, baby milestone discs and perpetual calendars wholesale — Luyi Crafts' },
-  { name: 'Unfinished Craft Blanks', image: '/images/craft-blanks/dinosaur-cutout.webp', href: '/wooden-craft-blanks/', span: '', description: 'Laser-cut unpainted shapes for craft studios, schools and DIY workshops', alt: 'Laser-cut unfinished wooden craft blanks and DIY shapes wholesale — Luyi Crafts' },
+  { name: 'Unfinished Craft Blanks', image: '/images/craft-blanks/trex-cutout.webp', href: '/wooden-craft-blanks/', span: '', description: 'Laser-cut unpainted shapes for craft studios, schools and DIY workshops', alt: 'Laser-cut unfinished wooden craft blanks and DIY shapes wholesale — Luyi Crafts' },
   { name: 'Custom Manufacturing', image: '/images/homedecor/laser-cut-sacred-geometry-wall-decor/laser-cut-sacred-geometry-wall-decor-1.webp', href: '/custom-manufacturing/', span: '', description: 'Laser cutting, engraving, UV printing and private label', alt: 'Custom OEM wooden crafts manufacturing, laser cutting and UV printing — Luyi Crafts Caoxian factory' },
 ];
 
@@ -293,7 +293,7 @@ const logos = [
         <p class="eyebrow !text-[#a9cfb7] mb-4">04 — Factory Direct</p>
         <h2 class="text-3xl lg:text-5xl font-bold leading-tight mb-6">From Raw Wood to Export-Ready Packaging</h2>
         <p class="text-white/70 text-lg leading-relaxed mb-6">
-          Our teams handle material preparation, laser cutting, engraving, printing, assembly, quality inspection and packing. This integrated process gives buyers more control over product details and delivery schedules.
+          Our teams handle material preparation, <a href="/laser-cutting-engraving/" class="text-[#a9cfb7] underline underline-offset-2 hover:text-white">laser cutting and engraving</a>, printing, assembly, quality inspection and packing. This integrated process gives buyers more control over product details and delivery schedules.
         </p>
         <ul class="space-y-4 mb-9">
           {['200,000 m² production and storage facilities', '2,000+ skilled workers and 20 R&D designers', '240+ containers exported each month — including to Walmart, Target and Walgreens', 'ISO 9001, BSCI, FSC, SEDEX and SCAN audits', 'US ASTM F963 / CPSIA compliance available for child-facing products'].map((text) => (
@@ -311,7 +311,7 @@ const logos = [
           Your browser does not support the video tag.
         </video>
         <div class="grid grid-cols-2 gap-4">
-          <img src="/images/factory/workshop-production-line.webp" alt="Luyi workshop production line" width="800" height="600" class="w-full h-full object-cover rounded-xl aspect-[4/3]" loading="lazy" />
+          <img src="/images/factory/laser-cut-edge-closeup.png" alt="CNC carving detail in solid wood — visible wood shavings and fine grain" width="800" height="600" class="w-full h-full object-cover rounded-xl aspect-[4/3]" loading="lazy" />
           <img src="/images/factory/about-factory-01.webp" alt="Luyi production floor — workers assembling wooden crafts" width="800" height="600" class="w-full h-full object-cover rounded-xl aspect-[4/3]" loading="lazy" />
         </div>
       </div>
@@ -324,7 +324,7 @@ const logos = [
       <div class="max-w-3xl">
         <p class="eyebrow mb-3">05 — Order information</p>
         <h2 class="text-xl lg:text-2xl font-bold text-[var(--color-navy)] mb-2">Orders start from 500 pieces per single product/design.</h2>
-        <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-3">Typical wholesale FOB Qingdao range: <strong class="text-[var(--color-navy)]">US$0.5–2.5 per hanging ornament</strong>, <strong class="text-[var(--color-navy)]">US$5–15 per LED village piece</strong> — final price depends on size, material, print method and quantity. Mixed designs may be discussed for qualifying bulk orders of 3,000 pieces or more, subject to compatibility and production scheduling.</p>
+        <p class="text-sm leading-relaxed text-[var(--color-muted)] mb-3">Typical wholesale FOB Qingdao range: <strong class="text-[var(--color-navy)]">US$0.5–2.5 per hanging ornament</strong>, <strong class="text-[var(--color-navy)]">US$5–15 per LED village piece</strong> — final price depends on size, material, print method and quantity. Mixed designs may be discussed for qualifying bulk orders of 3,000 pieces or more, subject to compatibility and production scheduling. For lower-trial quantities, our <a href="/wooden-craft-blanks/" class="text-[var(--color-wood)] font-semibold underline">unfinished craft blanks</a> start from 200 pieces per design.</p>
       </div>
       <a href="/resources/moq-and-mixed-orders-guide/" class="btn-outline whitespace-nowrap">Mixed-Order Rules <Icon name="arrow" size={17} /></a>
     </div>
@@ -402,10 +402,10 @@ const logos = [
             WhatsApp
           </a>
         </div>
-        <p class="text-sm text-[var(--color-muted)] mt-4">Phone: {site.phone} · Email: <a href={`mailto:${site.email}`} class="text-[var(--color-wood)] font-semibold">{site.email}</a></p>
+        <p class="text-sm text-[var(--color-muted)] mt-4">WhatsApp: {site.phone} · Email: <a href={`mailto:${site.email}`} class="text-[var(--color-wood)] font-semibold">{site.email}</a></p>
       </div>
       <div class="relative hidden lg:block">
-        <img src="/images/factory/container-loading-cosco.webp" alt="COSCO shipping container being loaded at the Luyi export yard in Caoxian, Shandong" width="800" height="600" class="w-full aspect-[4/3] object-cover rounded-xl shadow-xl" loading="lazy" />
+        <img src="/images/factory/luyi-building-truck.png" alt="Luyi factory building with red container truck parked at the export yard in Caoxian, Shandong" width="800" height="600" class="w-full aspect-[4/3] object-cover rounded-xl shadow-xl" loading="lazy" />
       </div>
     </div>
   </section>

@@ -23,7 +23,6 @@ const contactSchema = {
   <InnerHero eyebrow="Contact us" title="Send Your Product Requirements" description="For wholesale, OEM/ODM and custom packaging projects, include as much specification detail as possible. Our sales team will review feasibility and quotation inputs." crumbs={[{ label: 'Contact Us' }]}>
     <div class="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-sm text-[var(--color-navy)]/80">
       <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 font-semibold hover:text-[var(--color-wood)]"><Icon name="mail" size={17} />{site.email}</a>
-      {site.phone && <a href={site.phoneHref} class="inline-flex items-center gap-2 font-semibold hover:text-[var(--color-wood)]"><Icon name="phone" size={17} />{site.phone}</a>}
       {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-semibold hover:text-[var(--color-wood)]"><Icon name="whatsapp" size={17} />WhatsApp</a>}
     </div>
   </InnerHero>
@@ -52,17 +51,11 @@ const contactSchema = {
               <div class="flex gap-3 items-start">
                 <Icon name="phone" size={18} class="text-[var(--color-wood)] mt-0.5 shrink-0" />
                 <div>
-                  <dt class="text-xs uppercase tracking-wider text-[var(--color-muted)] mb-1">Phone</dt>
-                  <dd><a href={site.phoneHref} class="text-[var(--color-charcoal)] hover:text-[var(--color-wood)]">{site.phone}</a></dd>
-                </div>
-              </div>
-            )}
-            {site.whatsapp && (
-              <div class="flex gap-3 items-start">
-                <Icon name="whatsapp" size={18} class="text-[var(--color-wood)] mt-0.5 shrink-0" />
-                <div>
-                  <dt class="text-xs uppercase tracking-wider text-[var(--color-muted)] mb-1">WhatsApp</dt>
-                  <dd><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="text-[var(--color-wood)] font-semibold">{site.whatsappDisplay}</a></dd>
+                  <dt class="text-xs uppercase tracking-wider text-[var(--color-muted)] mb-1">WhatsApp / Phone</dt>
+                  <dd>
+                    <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" class="text-[var(--color-wood)] font-semibold">{site.whatsappDisplay}</a>
+                    <span class="text-[var(--color-muted)] text-xs block mt-1">Prefer WhatsApp — we reply in text, no language barrier.</span>
+                  </dd>
                 </div>
               </div>
             )}

@@ -3,6 +3,8 @@ import CategoryPage from '../../components/CategoryPage.astro';
 
 // 33 个白胚形状（从鲁艺画册实拍裁剪，全部为成品页未出现的通用形状）
 const blanks = [
+  { title: 'Diamond Lattice Round Cutout (Unpainted)', image: '/images/craft-blanks/diamond-lattice-round-cutout/diamond-lattice-round-cutout-1.webp' },
+  { title: 'Flower of Life Round Cutout (Unpainted)', image: '/images/craft-blanks/flower-of-life-round-cutout/flower-of-life-round-cutout-1.webp' },
   { title: 'Blank Wooden Round Discs Set (Unpainted)', image: '/images/craft-blanks/blank-wooden-round-discs-set/blank-wooden-round-discs-set-1.webp' },
   { title: 'Heart Wood Cutouts Bulk (Unpainted)', image: '/images/craft-blanks/heart-wood-cutouts-bulk/heart-wood-cutouts-bulk-1.webp' },
   { title: 'Pumpkin Wood Cutouts Variety (Unpainted)', image: '/images/craft-blanks/pumpkin-wood-cutouts-variety/pumpkin-wood-cutouts-variety-1.webp' },
@@ -18,40 +20,25 @@ const blanks = [
   { title: 'Engraved Poison Bottle Wood Cutout', image: '/images/craft-blanks/engraved-poison-bottle-wood-cutout/engraved-poison-bottle-wood-cutout-1.webp' },
   { title: 'Christmas Wood Cutouts Assorted Box', image: '/images/craft-blanks/christmas-wood-cutouts-assorted-box/christmas-wood-cutouts-assorted-box-1.webp' },
   // 动物剪影
-  { title: 'Rocking Horse Cutout (Unpainted)', image: '/images/craft-blanks/rocking-horse-cutout.webp' },
   { title: 'Elephant Cutout (Unpainted)', image: '/images/craft-blanks/elephant-cutout.webp' },
   { title: 'Sitting Cat Cutout (Unpainted)', image: '/images/craft-blanks/sitting-cat-cutout.webp' },
   { title: 'Bunny Cutout (Unpainted)', image: '/images/craft-blanks/bunny-cutout.webp' },
-  { title: 'Dinosaur Cutout (Unpainted)', image: '/images/craft-blanks/dinosaur-cutout.webp' },
   { title: 'T-Rex Cutout (Unpainted)', image: '/images/craft-blanks/trex-cutout.webp' },
   { title: 'Stegosaurus Cutout (Unpainted)', image: '/images/craft-blanks/stegosaurus-cutout.webp' },
-  { title: 'Turtle Cutout (Unpainted)', image: '/images/craft-blanks/turtle-cutout.webp' },
+  { title: 'Turtle Cutout (Unpainted)', image: '/images/craft-blanks/turtle-cutout-hd.webp' },
   { title: 'Owl Cutout (Unpainted)', image: '/images/craft-blanks/owl-cutout.webp' },
   { title: 'Butterfly Cutout (Unpainted)', image: '/images/craft-blanks/butterfly-cutout.webp' },
   { title: 'Unicorn Cutout (Unpainted)', image: '/images/craft-blanks/unicorn-cutout.webp' },
   // 木圆片/形状片
-  { title: 'Cloud Wood Shape', image: '/images/craft-blanks/cloud-wood-shape.webp' },
   { title: 'Cloud Cutout', image: '/images/craft-blanks/cloud-cutout.webp' },
-  { title: 'Mountain Wood Shape', image: '/images/craft-blanks/mountain-wood-shape.webp' },
-  { title: 'Unfinished Round Plaque', image: '/images/craft-blanks/unfinished-round-plaque.webp' },
   { title: 'Clover Wood Shape', image: '/images/craft-blanks/clover-wood-shape.webp' },
-  { title: 'Handprint Wood Shape', image: '/images/craft-blanks/handprint-wood-shape.webp' },
   // 通用季节形状
-  { title: '3D Star Cutout', image: '/images/craft-blanks/3d-star-cutout.webp' },
-  { title: '3D Heart Cutout', image: '/images/craft-blanks/3d-heart-cutout.webp' },
   { title: 'Plain Star Cutout', image: '/images/craft-blanks/plain-star-cutout.webp' },
-  { title: 'Mini Star Set', image: '/images/craft-blanks/mini-star-set.webp' },
   { title: 'Reindeer Head Cutout', image: '/images/craft-blanks/reindeer-head-cutout.webp' },
-  { title: 'Layered Round Plaque', image: '/images/craft-blanks/layered-round-plaque.webp' },
-  { title: 'Layered Star Plaque', image: '/images/craft-blanks/layered-star-plaque.webp' },
   // 字母/词句块
   { title: '"Sweet" Wooden Word Sign', image: '/images/craft-blanks/sweet-wooden-word-sign.webp' },
   { title: '"Merci" Wooden Word Sign', image: '/images/craft-blanks/merci-wooden-word-sign.webp' },
-  { title: '"Home" Wooden Word Sign', image: '/images/craft-blanks/home-wooden-word-sign.webp' },
   { title: '"HELLO" Wooden Word Sign', image: '/images/craft-blanks/hello-wooden-word-sign.webp' },
-  { title: '"Love" Wooden Word Sign', image: '/images/craft-blanks/love-wooden-word-sign.webp' },
-  { title: '"Welcome" Wooden Word Sign', image: '/images/craft-blanks/welcome-wooden-word-sign.webp' },
-  { title: 'Capital Letter "L"', image: '/images/craft-blanks/capital-letter-l.webp' },
   { title: 'Capital Letter "Z"', image: '/images/craft-blanks/capital-letter-z.webp' },
   { title: 'Unfinished Christmas Tree Cutout', image: '/images/craft-blanks/unfinished-xmas-tree-window.webp' },
   { title: 'Bird House', image: '/images/craft-blanks/bird-house/bird-house-1.webp' },
@@ -90,7 +77,6 @@ const blanks = [
   { title: 'Wooden Farm Set House Animals 3D Kit', image: '/images/craft-blanks/wooden-farm-set-house-animals-3d-kit/farm-file-cdr-and-dxf-free-vector-download-for-laser-cut-1.webp' },
   { title: 'Wooden Storage Crate Paper Holder', image: '/images/craft-blanks/wooden-storage-crate-paper-holder/boxfile-cdr-1.webp' },
   { title: 'Zoo Model', image: '/images/craft-blanks/zoo-enclosure-wooden-model-kit/zoo-enclosure-wooden-model-kit-1.webp' },
-  { title: 'Blank Wooden Round Discs Set', images: ['/images/craft-blanks/blank-wooden-round-discs-set/blank-wooden-round-discs-set-1.webp', '/images/craft-blanks/blank-wooden-round-discs-set/blank-wooden-round-discs-set-2.webp', '/images/craft-blanks/blank-wooden-round-discs-set/blank-wooden-round-discs-set-3.webp', '/images/craft-blanks/blank-wooden-round-discs-set/blank-wooden-round-discs-set-4.webp', '/images/craft-blanks/blank-wooden-round-discs-set/blank-wooden-round-discs-set-5.webp', '/images/craft-blanks/blank-wooden-round-discs-set/blank-wooden-round-discs-set-6.webp'] },
   { title: 'Custom Name Bauble Ornaments Blank', images: ['/images/christmas/custom-name-bauble-ornaments-blank/custom-name-bauble-ornaments-blank-1.webp', '/images/christmas/bow-name-round-wooden-ornament/bow-name-round-wooden-ornament-1.webp', '/images/christmas/crescent-moon-tree-candle-ornament/crescent-moon-tree-candle-ornament-1.webp', '/images/christmas/merry-christmas-star-round-ornament/merry-christmas-star-round-ornament-1.webp', '/images/christmas/wooden-christmas-tree-shape-ornament/wooden-christmas-tree-shape-ornament-1.webp', '/images/christmas/star-shaped-blank-wooden-ornament/star-shaped-blank-wooden-ornament-1.webp'] },
   // 新增白坯（2026-12）
 ];
@@ -115,7 +101,7 @@ const related = [
   eyebrow="Products · Craft Blanks"
   h1="Unfinished Wooden Craft Blanks — Laser-Cut Shapes in Bulk"
   intro="We supply laser-cut plywood and MDF shapes delivered unpainted, for craft supply wholesalers, school art programs, paint-your-own workshop retailers and event buyers. The range includes animal silhouettes, plain rounds and squares, unfinished letters and word signs, and generic seasonal shapes. Every finished shape in our Christmas, Easter, Halloween, wall-art and tabletop ranges can also be supplied as an unpainted blank — it is the same laser-cut wooden part, just delivered before painting."
-  image="/images/craft-blanks/dinosaur-cutout.webp"
+  image="/images/craft-blanks/turtle-cutout-hd.webp"
   crumb="Wooden Craft Blanks"
   productsTitle="Unfinished Shape Examples"
   products={blanks}

@@ -19,8 +19,8 @@ const sections = [
     id: 'order-moq',
     category: 'Order & MOQ',
     questions: [
-      { q: 'What is your minimum order quantity?', a: 'The starting minimum is 500 pieces per single product/design. Orders below 3,000 pieces are single-product/design only and cannot mix designs. For 3,000 pieces or more, different eligible designs and categories may be combined subject to product compatibility, packaging and production scheduling. Wedding, event and small decorative ranges may start at 200 pieces per design depending on construction complexity.' },
-      { q: 'Can I mix different products in one order?', a: 'Yes, mixed orders may be reviewed from 3,000 pieces total. Send the product list with quantity per design, color, logo and packaging version. The final per-design quantities and mixing eligibility are confirmed during quotation. More details in our mixed-order guide.' },
+      { q: 'What is your minimum order quantity?', a: 'The starting minimum is 500 pieces per single product/design. Orders below 3,000 pieces are single-product/design only and cannot mix designs. For 3,000 pieces or more, different eligible designs and categories may be combined subject to product compatibility, packaging and production scheduling. Wedding, event and small decorative ranges may start at 200 pieces per design depending on construction complexity. See our <a href="/resources/moq-and-mixed-orders-guide/" class="text-[var(--color-wood)] font-semibold underline">MOQ &amp; mixed-order guide</a> for line-item planning tips.' },
+      { q: 'Can I mix different products in one order?', a: 'Yes, mixed orders may be reviewed from 3,000 pieces total. Send the product list with quantity per design, color, logo and packaging version. The final per-design quantities and mixing eligibility are confirmed during quotation. More details in our <a href="/resources/moq-and-mixed-orders-guide/" class="text-[var(--color-wood)] font-semibold underline">mixed-order guide</a>.' },
       { q: 'What is the typical order process?', a: '1) Send specifications or reference images. 2) We review feasibility and quotation inputs. 3) Confirm sample terms and develop the sample. 4) Approve the production reference. 5) Confirm bulk schedule and inspection. 6) Produce, inspect, pack and arrange shipment. Timing for each stage is project-specific.' },
     ],
   },
@@ -29,7 +29,7 @@ const sections = [
     category: 'Customization & OEM',
     questions: [
       { q: 'Can you work with our custom drawings?', a: 'Yes. Send PDF, AI, EPS, DXF or other available files with dimensions and material notes. If you only have a concept or reference sample, we can discuss co-development and clarify what production information is missing.' },
-      { q: 'What customization options are available?', a: 'Custom shapes and sizes, laser cutting, engraving, UV color printing, selected painting and finishing, layered assembly, logo treatments, hangtags, labels and retail packaging. Options depend on material, artwork, structure and order quantity. See our laser cutting & engraving page for technical details.' },
+      { q: 'What customization options are available?', a: 'Custom shapes and sizes, laser cutting, engraving, UV color printing, selected painting and finishing, layered assembly, logo treatments, hangtags, labels and retail packaging. Options depend on material, artwork, structure and order quantity. See our <a href="/laser-cutting-engraving/" class="text-[var(--color-wood)] font-semibold underline">laser cutting &amp; engraving page</a> for technical details, or review the <a href="/custom-manufacturing/" class="text-[var(--color-wood)] font-semibold underline">custom manufacturing process</a>.' },
       { q: 'Do you offer private label services?', a: 'Yes. Your logo, brand artwork, hangtags, labels, barcode and packaging can be applied to eligible designs. Each version should be listed separately because artwork and packing changes may affect setup and unit cost.' },
       { q: 'Can I get exclusive rights to a design?', a: 'Exclusivity, confidentiality and intellectual-property ownership should be agreed before development. We sign an NDA with every custom project, list your design under a project ID and PO number, and clarify tooling ownership in the quotation. Customers remain responsible for confirming they have the right to use supplied artwork.' },
     ],
@@ -72,13 +72,16 @@ const sections = [
 ];
 
 const flatFaqs = sections.flatMap((section) => section.questions);
+function stripHtml(text: string): string {
+  return text.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: flatFaqs.map((item) => ({
     '@type': 'Question',
     name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
+    acceptedAnswer: { '@type': 'Answer', text: stripHtml(item.a) },
   })),
 };
 ---
@@ -160,7 +163,7 @@ const faqSchema = {
                     <summary class="cursor-pointer list-none flex items-start justify-between gap-6 font-bold text-[var(--color-navy)]">
                       <span>{item.q}</span><span class="text-[var(--color-wood)] text-xl group-open:rotate-45 transition-transform shrink-0">+</span>
                     </summary>
-                    <p class="text-sm leading-relaxed text-[var(--color-muted)] mt-4">{item.a}</p>
+                    <p class="text-sm leading-relaxed text-[var(--color-muted)] mt-4" set:html={item.a} />
                   </details>
                 ))}
               </div>
